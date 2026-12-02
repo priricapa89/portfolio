@@ -1,0 +1,128 @@
+/* Homepage Infrastructure card: links to /AIinfra. Inherits .thread-pillar layout. */
+.infra-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+.infra-card:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+}
+.infra-card-media {
+  isolation: isolate;
+}
+.infra-card-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.infra-card-sat {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: infra-orbit 14s linear infinite;
+}
+@keyframes infra-orbit {
+  to { transform: rotate(360deg); }
+}
+.infra-card-halo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.infra-card:hover .infra-card-halo,
+.infra-card:focus-visible .infra-card-halo {
+  animation: infra-halo 1.6s ease-out infinite;
+}
+@keyframes infra-halo {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+.infra-card-signal {
+  animation: infra-signal 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes infra-signal {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(352px); opacity: 0; }
+}
+.infra-card-badge {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  background: rgba(11, 9, 8, 0.66);
+  backdrop-filter: blur(6px);
+  color: #f3e6da;
+  font: 400 0.62rem "DM Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.infra-card-label {
+  font: 400 0.66rem "DM Mono", monospace !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--purple) !important;
+  margin-bottom: 6px;
+}
+.infra-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font: 600 0.86rem "DM Sans", sans-serif;
+  color: var(--purple);
+}
+.infra-card-cta-text {
+  background-image: linear-gradient(var(--purple), var(--purple));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s ease;
+}
+.infra-card:hover .infra-card-cta-text,
+.infra-card:focus-visible .infra-card-cta-text {
+  background-size: 100% 1px;
+}
+.infra-card-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.infra-card:hover .infra-card-arrow,
+.infra-card:focus-visible .infra-card-arrow {
+  transform: translateX(5px);
+}
+
+/* Page transition into /AIinfra, where the browser supports it */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infra-card-sat,
+  .infra-card-signal,
+  .infra-card-halo,
+  .infra-card .infra-card-halo {
+    animation: none !important;
+  }
+  .infra-card-signal {
+    opacity: 0;
+  }
+  .infra-card-cta-text,
+  .infra-card-arrow {
+    transition: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

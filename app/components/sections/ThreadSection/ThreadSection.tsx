@@ -3,6 +3,7 @@ import "./ThreadSection.css";
 import "../RoomSection/RoomSection.css";
 import { SectionPill } from "../../ui/SectionPill/SectionPill";
 import { useLang } from "~/i18n/LanguageContext";
+import { InfrastructureCard } from "~/components/aiinfra/InfrastructureCard";
 
 type Pair = [en: string, es: string];
 
@@ -11,6 +12,9 @@ interface Pillar {
   body: Pair;
   /** Optional photo for the card, e.g. "/my-photo.jpg". Without it the card shows a tinted panel. */
   image?: string;
+  /** When set, the card links to this route (used for the Infrastructure research page). */
+  to?: string;
+  cta?: Pair;
 }
 
 const PILLARS: Pillar[] = [
@@ -27,9 +31,12 @@ const PILLARS: Pillar[] = [
   {
     title: ["Infrastructure", "Infraestructura"],
     body: [
-      "Deep tech, photonics and the future of intelligence, including the economics of AI infrastructure from data centers to orbit.", "Deep tech, fotónica y el futuro de la inteligencia, incluida la economía de la infraestructura de IA, de los data centers a la órbita.",
+      "The physical systems powering intelligence: data centers, photonics and the economics of computing in orbit.",
+      "Los sistemas físicos que impulsan la inteligencia: data centers, fotónica y la economía de computar en órbita.",
     ],
     image: "/pillars/infrastructure.jpg",
+    to: "/AIinfra",
+    cta: ["Explore the infrastructure", "Explora la infraestructura"],
   },
 ];
 
@@ -79,7 +86,18 @@ export function ThreadSection() {
         </div>
       </div>
       <div className="thread-pillars">
-        {PILLARS.map((pillar, i) => (
+        {PILLARS.map((pillar, i) =>
+          pillar.to && pillar.image && pillar.cta ? (
+            <InfrastructureCard
+              key={pillar.title[0]}
+              to={pillar.to}
+              image={pillar.image}
+              label={t("Research", "Investigación")}
+              title={t(...pillar.title)}
+              body={t(...pillar.body)}
+              cta={t(...pillar.cta)}
+            />
+          ) : (
           <div className="thread-pillar" key={pillar.title[0]}>
             <div className="thread-media">
               {pillar.image ? (
@@ -93,7 +111,8 @@ export function ThreadSection() {
               <p>{t(...pillar.body)}</p>
             </div>
           </div>
-        ))}
+          ),
+        )}
       </div>
       <p className="swipe-hint" aria-hidden="true">{t("Swipe for more →", "Desliza para ver más →")}</p>
     </section>

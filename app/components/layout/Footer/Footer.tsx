@@ -29,6 +29,7 @@ export function Footer() {
         </div>
         <div className="footer-col">
           <h2>Research</h2>
+          <Link to="/AIinfra">{t("AI Infrastructure", "Infraestructura de IA")}</Link>
           <a href="https://pricapa.substack.com" target="_blank" rel="noreferrer">
             Substack
           </a>

@@ -16,6 +16,8 @@ interface MenuLink {
   external?: boolean;
   /** Set to false to keep an entry in the file but hide it from the menu. */
   visible?: boolean;
+  /** Highlighted entry with a small live indicator and animated underline. */
+  featured?: boolean;
 }
 
 interface MenuGroup {
@@ -41,6 +43,7 @@ const MENU: MenuGroup[] = [
     en: "Research",
     es: "Research",
     links: [
+      { en: "AI Infrastructure", es: "Infraestructura de IA", href: "/AIinfra", route: true, featured: true },
       { en: "Research & writing", es: "Investigación y escritura", href: "/#topics" },
       { en: "Substack", es: "Substack", href: "https://pricapa.substack.com", external: true },
       { en: "LinkedIn", es: "LinkedIn", href: "https://www.linkedin.com/in/pricilla-ricapa/", external: true },
@@ -139,8 +142,16 @@ export function Nav() {
                 .filter((link) => link.visible !== false)
                 .map((link) =>
                   link.route ? (
-                    <Link key={link.href} to={link.href} onClick={close}>
-                      {t(link.en, link.es)}
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      onClick={close}
+                      viewTransition={link.featured || undefined}
+                      className={link.featured ? "nav-featured" : undefined}
+                    >
+                      {link.featured && <span className="nav-featured-dot" aria-hidden="true" />}
+                      <span className="nav-featured-text">{t(link.en, link.es)}</span>
+                      {link.featured && <span className="nav-featured-tag">{t("New research", "Investigación nueva")}</span>}
                     </Link>
                   ) : (
                     <a
