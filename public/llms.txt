@@ -25,6 +25,7 @@ Weekly written and video analysis on these topics is published on LinkedIn: http
 
 ## Pages
 - [Home](https://pricapa.com/): biography, topics, services, events, credentials, contact.
+- [AI Infrastructure](https://pricapa.com/AIinfra): independent research on the economics and technologies of AI infrastructure, from data centers and photonics to orbital computing. Work in development; every claim is labeled by evidence type. No orbital hardware prototype exists.
 - [Gallery](https://pricapa.com/gallery): photo diary of AI/quantum industry events with attendee and topic context.
 - [Claude Community Boston](https://pricapa.com/claude-community-boston): community for builders and operators exploring Claude, curated by Pricilla in her role as Claude Community Ambassador.
 - [NEMBC 2026](https://pricapa.com/nembc): AI Chief of Staff resources — Claude Skills and agent-orchestration blueprint shared from a conference talk.
