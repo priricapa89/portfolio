@@ -51,3 +51,22 @@ No new dependencies. The page chunk is about 23 KB of JavaScript and 7 KB of CSS
 - Authentic public-domain Earth photography and terrestrial infrastructure photos are not yet included. The sandbox could not download them; add them under `public/aiinfra/` with license notes.
 - The Substack link (pricapa.substack.com) is the one already used across the site; confirm it accepts subscriptions. No email form was added, because the existing `EmailSubscribeForm` does not submit anywhere.
 - The page is English only; the rest of the site has a Spanish toggle.
+
+## December 3, 2026: 3D orbital sunlight and spacecraft panels
+
+The two flat diagrams in "From Earth to orbit" are replaced by two full-width interactive 3D panels.
+
+| File | What it does |
+|---|---|
+| `app/data/aiinfra/orbit.ts` | Sun-synchronous inclination (J2), solar declination, beta angle, eclipse fraction per orbit, eclipse season and yearly shadow. Matches an independent Python check. |
+| `app/components/aiinfra/OrbitalSunlight.tsx` | Date and altitude controls, live sunlight/shadow status, readouts, methodology. |
+| `app/components/aiinfra/SpacecraftExplorer.tsx` | Clickable conceptual spacecraft with pins and a part list; each part separates what has been shown (with sources) from what is open. |
+| `app/components/aiinfra/three/` | three.js scenes: shared Earth shader (`earth.ts`), sunlight scene, spacecraft model built from procedural textures, lazy-loading hook. |
+| `public/aiinfra/textures/` | NASA Blue Marble and Black Marble imagery (public domain), 2048 px, about 490 KB total. |
+| `public/aiinfra/posters/` | Rendered stills shown while the 3D loads and when WebGL is unavailable. |
+
+New dependency: `three` (0.181). Needed for real 3D lighting, an orbit and a rotatable model; SVG cannot do it. It loads only when a visitor scrolls near the panels, as a separate 136 KB gzipped file; the page's own code grew by about 4 KB.
+
+Corrected claim: a reference mockup gave "<1% eclipse fraction" for a dawn-dusk orbit. The calculation gives about 3.9% of the year in shadow at 650 km, in an eclipse season from about May 7 to Aug 3 (node at 18:00), with up to about 20 minutes of shadow per orbit.
+
+Tested: typecheck and build pass; both scenes render; date, altitude, presets, part tabs and pins update correctly; reduced motion starts both scenes paused; no 3D files load before the panels approach the viewport.

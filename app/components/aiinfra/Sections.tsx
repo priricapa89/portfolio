@@ -105,70 +105,8 @@ export function EarthToOrbit() {
   );
 }
 
-/** Dawn-dusk orbit geometry: why the orbit sees near-continuous sunlight. */
-export function DawnDuskDiagram() {
-  return (
-    <figure className="aii-diagram">
-      <svg viewBox="0 0 520 340" role="img" aria-label="Diagram: the Sun to the right, Earth half lit, and a dawn-dusk orbit seen edge-on along the boundary between day and night, so the satellite stays in sunlight for most of each orbit.">
-        <defs>
-          <linearGradient id="aii-dd-earth" x1="0" x2="1">
-            <stop offset="0.5" stopColor="#1b2531" />
-            <stop offset="0.5" stopColor="#6d879b" />
-          </linearGradient>
-        </defs>
-        <g stroke="#c68f71" strokeWidth="1.2" opacity="0.8">
-          {[90, 130, 170, 210, 250].map((y) => (
-            <line key={y} x1="500" y1={y} x2="410" y2={y}/>
-          ))}
-        </g>
-        <text x="458" y="70" className="aii-svg-label" textAnchor="middle">SUNLIGHT</text>
-        <circle cx="230" cy="170" r="92" fill="url(#aii-dd-earth)" stroke="rgba(226,195,175,.4)" />
-        <ellipse cx="230" cy="170" rx="22" ry="140" fill="none" stroke="#e2c3af" strokeDasharray="5 4" />
-        <rect x="222" y="22" width="16" height="8" fill="#efe3d6" />
-        <text x="252" y="30" className="aii-svg-label">SATELLITE</text>
-        <text x="138" y="320" className="aii-svg-label" textAnchor="middle">NIGHT</text>
-        <text x="322" y="320" className="aii-svg-label" textAnchor="middle">DAY</text>
-        <text x="230" y="335" className="aii-svg-note" textAnchor="middle">Orbit seen edge-on, following the day-night line</text>
-      </svg>
-      <figcaption className="aii-caption">
-        Simplified geometry, not to scale. Near-continuous sunlight is a property of this orbit, though orbits near 650 km are not entirely free of eclipse. <Cite ids={["google-suncatcher-paper", "researchsquare"]} />
-      </figcaption>
-    </figure>
-  );
-}
-
-/** Generic compute satellite parts, drawn from public descriptions. */
-export function ArchitectureDiagram() {
-  return (
-    <figure className="aii-diagram">
-      <svg viewBox="0 0 520 340" role="img" aria-label="Conceptual diagram of a compute satellite: solar arrays facing the Sun, a compute module in the middle, a radiator edge-on to the Sun, and optical terminals linking to a neighbor.">
-        <g>
-          <rect x="30" y="140" width="130" height="44" fill="rgba(198,143,113,.35)" stroke="#e2c3af" />
-          <rect x="360" y="140" width="130" height="44" fill="rgba(198,143,113,.35)" stroke="#e2c3af" />
-          {[0, 1, 2, 3].map((i) => (
-            <line key={`a${i}`} x1={56 + i * 26} y1="140" x2={56 + i * 26} y2="184" stroke="rgba(226,195,175,.4)" />
-          ))}
-          {[0, 1, 2, 3].map((i) => (
-            <line key={`b${i}`} x1={386 + i * 26} y1="140" x2={386 + i * 26} y2="184" stroke="rgba(226,195,175,.4)" />
-          ))}
-          <line x1="160" y1="162" x2="215" y2="162" stroke="#e2c3af" />
-          <line x1="305" y1="162" x2="360" y2="162" stroke="#e2c3af" />
-          <rect x="215" y="128" width="90" height="68" fill="#efe3d6" />
-          <rect x="250" y="196" width="20" height="90" fill="#3c2c26" stroke="#e2c3af" />
-          <circle cx="215" cy="128" r="6" fill="#2b211d" stroke="#e2c3af" />
-          <circle cx="305" cy="128" r="6" fill="#2b211d" stroke="#e2c3af" />
-        </g>
-        <text x="95" y="128" className="aii-svg-label" textAnchor="middle">SOLAR ARRAY</text>
-        <text x="425" y="128" className="aii-svg-label" textAnchor="middle">SOLAR ARRAY</text>
-        <text x="260" y="168" className="aii-svg-label aii-svg-dark" textAnchor="middle">COMPUTE</text>
-        <text x="300" y="256" className="aii-svg-label">RADIATOR, EDGE-ON TO SUN</text>
-        <text x="260" y="104" className="aii-svg-label" textAnchor="middle">OPTICAL TERMINALS</text>
-        <text x="260" y="330" className="aii-svg-note" textAnchor="middle">Generic parts, not any company's design</text>
-      </svg>
-      <figcaption className="aii-caption">{CONCEPT_CAPTION}</figcaption>
-    </figure>
-  );
-}
+export { OrbitalSunlight } from "./OrbitalSunlight";
+export { SpacecraftExplorer } from "./SpacecraftExplorer";
 
 /* ── 03 · Research questions ────────────────────────────────────────── */
 

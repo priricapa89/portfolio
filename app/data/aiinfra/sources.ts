@@ -104,6 +104,14 @@ export const SOURCES: Source[] = [
     kind: "press",
   },
   {
+    id: "starcloud-whitepaper",
+    title: "Why we should train AI in space (white paper v1.03)",
+    publisher: "Lumen Orbit, now Starcloud",
+    date: "2024-09",
+    url: "https://starcloudinc.github.io/wp.pdf",
+    kind: "company",
+  },
+  {
     id: "register-sunrise",
     title: "Blue Origin applies to launch 51,000 datacenter satellites",
     publisher: "The Register",

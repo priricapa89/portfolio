@@ -8,8 +8,8 @@ import { ClaimsLedger } from "~/components/aiinfra/ClaimsLedger";
 import { FollowCTA, ResearchArticle, ResearchTimeline, SourceList } from "~/components/aiinfra/ResearchBlocks";
 import {
   AboutResearch,
-  ArchitectureDiagram,
-  DawnDuskDiagram,
+  OrbitalSunlight,
+  SpacecraftExplorer,
   EarthToOrbit,
   EconomicsBlock,
   EnvironmentBlock,
@@ -173,11 +173,12 @@ export default function AIInfra() {
                 </p>
               </Reveal>
               <EarthToOrbit />
-              <div className="aii-diagrams">
-                <DawnDuskDiagram />
-                <ArchitectureDiagram />
-              </div>
             </div>
+          </section>
+
+          <section className="aii-sec aii-viz-sec" id="orbital-systems" aria-label="Orbital sunlight and spacecraft architecture">
+            <OrbitalSunlight />
+            <SpacecraftExplorer />
           </section>
 
           <section className="aii-sec aii-dark" id="research" aria-labelledby="aii-s3-title">
