@@ -270,3 +270,10 @@ nav.topnav {
     animation: none;
   }
 }
+
+/* Top bar: AI Infrastructure link with a live dot */
+.nav-links a.nav-top-featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
