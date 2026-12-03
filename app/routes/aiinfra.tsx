@@ -16,6 +16,8 @@ import {
   InfrastructureLayers,
   ResearchQuestions,
 } from "~/components/aiinfra/Sections";
+import { ArchitectureCompare, IntelTimeline, KyberFeature, Landscape } from "~/components/aiinfra/IndustryIntel";
+import { Collaborate, ValidationRoadmap } from "~/components/aiinfra/Validation";
 import { Eyebrow, Reveal } from "~/components/aiinfra/primitives";
 import { SectionMenu, type SectionLink } from "~/components/aiinfra/SectionMenu";
 import { CENTRAL_QUESTION, STATUS_LINE, WHITE_PAPER } from "~/data/aiinfra/content";
@@ -34,12 +36,14 @@ const SECTIONS: SectionLink[] = [
   { id: "research", n: "03", label: "The research project" },
   { id: "white-paper", n: "04", label: "Featured white paper" },
   { id: "ledger", n: "05", label: "Claims ledger" },
-  { id: "explainer", n: "06", label: "Beam explainer", sub: "Interactive" },
-  { id: "economics", n: "07", label: "Economics" },
-  { id: "environment", n: "08", label: "Reduction or relocation?" },
-  { id: "roadmap", n: "09", label: "Research roadmap" },
-  { id: "about-research", n: "10", label: "About the research" },
-  { id: "follow", n: "11", label: "Follow the research" },
+  { id: "industry", n: "06", label: "Industry intelligence", sub: "NVIDIA Kyber Galaxy, landscape" },
+  { id: "explainer", n: "07", label: "Beam explainer", sub: "Interactive" },
+  { id: "economics", n: "08", label: "Economics" },
+  { id: "environment", n: "09", label: "Reduction or relocation?" },
+  { id: "roadmap", n: "10", label: "Roadmap and validation" },
+  { id: "about-research", n: "11", label: "About the research", sub: "Scope and limitations" },
+  { id: "collaborate", n: "12", label: "Collaborate" },
+  { id: "follow", n: "13", label: "Follow the research" },
   { id: "sources", n: "·", label: "Sources" },
 ];
 
@@ -106,7 +110,7 @@ export function meta({}: Route.MetaArgs) {
             headline: WHITE_PAPER.title,
             description: WHITE_PAPER.subtitle,
             author: { "@type": "Person", name: "Pricilla Ricapa", url: "https://pricapa.com/" },
-            dateModified: "2026-12-02",
+            dateModified: "2026-12-03",
             creativeWorkStatus: "Draft",
             isAccessibleForFree: true,
             mainEntityOfPage: PAGE_URL,
@@ -239,10 +243,30 @@ export default function AIInfra() {
             </div>
           </section>
 
+          <section className="aii-sec aii-dark aii-intel-sec" id="industry" aria-labelledby="aii-si-title">
+            <div className="aii-wrap">
+              <Reveal className="aii-sec-head">
+                <Eyebrow>06 · Industry intelligence</Eyebrow>
+                <h2 id="aii-si-title">
+                  What the industry announced, <em>and what it shows.</em>
+                </h2>
+                <p className="aii-lede">
+                  Major developments, dated and labeled the same way as the ledger. An announcement stays an announcement until something independent shows it working. Each entry is reviewed before it appears here.
+                </p>
+              </Reveal>
+              <KyberFeature />
+              <ArchitectureCompare />
+              <div className="aii-intel-lower">
+                <IntelTimeline />
+                <Landscape />
+              </div>
+            </div>
+          </section>
+
           <section className="aii-sec aii-dark" id="explainer" aria-labelledby="aii-s6-title">
             <div className="aii-wrap">
               <Reveal className="aii-sec-head">
-                <Eyebrow>06 · Visual explainer</Eyebrow>
+                <Eyebrow>07 · Visual explainer</Eyebrow>
                 <h2 id="aii-s6-title">
                   Why optical interconnects matter <em>in orbital computing.</em>
                 </h2>
@@ -257,7 +281,7 @@ export default function AIInfra() {
           <section className="aii-sec aii-light" id="economics" aria-labelledby="aii-s7-title">
             <div className="aii-wrap">
               <Reveal className="aii-sec-head">
-                <Eyebrow>07 · The economics</Eyebrow>
+                <Eyebrow>08 · The economics</Eyebrow>
                 <h2 id="aii-s7-title">
                   The question is not only whether it works. <em>It is whether it makes economic sense.</em>
                 </h2>
@@ -269,7 +293,7 @@ export default function AIInfra() {
           <section className="aii-sec aii-light2" id="environment" aria-labelledby="aii-s8-title">
             <div className="aii-wrap">
               <Reveal className="aii-sec-head">
-                <Eyebrow>08 · Environmental impact</Eyebrow>
+                <Eyebrow>09 · Environmental impact</Eyebrow>
                 <h2 id="aii-s8-title">
                   Reduction <em>or relocation?</em>
                 </h2>
@@ -284,19 +308,26 @@ export default function AIInfra() {
           <section className="aii-sec aii-light" id="roadmap" aria-labelledby="aii-s9-title">
             <div className="aii-wrap aii-wrap-narrow">
               <Reveal className="aii-sec-head">
-                <Eyebrow>09 · Research roadmap</Eyebrow>
+                <Eyebrow>10 · Research roadmap</Eyebrow>
                 <h2 id="aii-s9-title">
                   What is done, <em>and what is next.</em>
                 </h2>
                 <p className="aii-lede">Statuses are kept honest: nothing is marked under review until a reviewer has it, and nothing is marked published until it is on this page.</p>
               </Reveal>
               <ResearchTimeline />
+              <ValidationRoadmap />
             </div>
           </section>
 
           <section className="aii-sec aii-light2" id="about-research" aria-labelledby="aii-about-title">
             <div className="aii-wrap">
               <AboutResearch />
+            </div>
+          </section>
+
+          <section className="aii-sec aii-light aii-collab-sec" id="collaborate" aria-labelledby="aii-collab-title">
+            <div className="aii-wrap">
+              <Collaborate />
             </div>
           </section>
 

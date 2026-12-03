@@ -255,6 +255,46 @@ export const SOURCES: Source[] = [
     url: "https://www.tomshardware.com/tech-industry/a-deeper-look-at-the-tightened-chipmaking-supply-chain-and-where-it-may-be-headed-in-2026-nobodys-scaling-up-says-analyst-as-industry-remains-conservative-on-capacity",
     kind: "press",
   },
+  {
+    id: "nvidia-kyber-release",
+    title: "NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX",
+    publisher: "NVIDIA",
+    date: "2026-12-01",
+    url: "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+    kind: "company",
+  },
+  {
+    id: "nvidia-kyber-blog",
+    title: "NVIDIA Space Computing Platform Expands Computing in Orbit and Accelerates Geospatial Agents",
+    publisher: "NVIDIA Technical Blog",
+    date: "2026-12-01",
+    url: "https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/",
+    kind: "company",
+  },
+  {
+    id: "spacecom-kyber",
+    title: "The heart of Starmind: NVIDIA announces new computing platform for SpaceX AI satellites",
+    publisher: "Space.com",
+    date: "2026-12-01",
+    url: "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites",
+    kind: "press",
+  },
+  {
+    id: "bloomberg-dominion",
+    title: "Data Centers Face Seven-Year Wait for Dominion Power Hookups",
+    publisher: "Bloomberg",
+    date: "2024-08-29",
+    url: "https://www.bloomberg.com/news/articles/2024-08-29/data-centers-face-seven-year-wait-for-power-hookups-in-virginia",
+    kind: "press",
+  },
+  {
+    id: "fortune-depreciation",
+    title: "Hyperscalers are spending billions on hardware that's worthless in 3 years",
+    publisher: "Fortune",
+    date: "2026-04-15",
+    url: "https://fortune.com/2026/04/15/data-centers-hyperscalers-spending-billions-on-hardware-thats-worthless-in-3-years/",
+    kind: "press",
+  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));

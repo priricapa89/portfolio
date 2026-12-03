@@ -3,10 +3,8 @@
  * revised without touching layout code. Every factual sentence carries source
  * ids from ./sources.ts. Labels follow ./claims.ts (VF, CC, IA, H).
  *
- * Disclosure rules (do not relax without Pricilla's approval):
- * no pointing, acquisition or tracking method; no terminal prices; no market
- * scenarios or funding plans; no private conversations or contact names;
- * no non-public Lumentum information; no unverified claim presented as a finding.
+ * Only published, sourced material belongs here. No unverified claim is
+ * presented as a finding. Changes to what is public need Pricilla's approval.
  */
 import type { Evidence } from "./claims";
 
@@ -323,7 +321,7 @@ export const KEY_FINDINGS: Finding[] = [
 ];
 
 export const LIMITATIONS = [
-  "The author is an economist and strategist, not an optical or aerospace engineer. Engineering estimates are first-principles approximations awaiting review.",
+  "Engineering estimates are first-principles approximations and have not yet been reviewed by optical or aerospace specialists.",
   "The interconnect derivation and the link-budget model have been checked by independent calculation, not yet by an outside specialist.",
   "Regulatory details come from press reports of FCC filings; the dockets themselves have not yet been read.",
   "Most results about orbital hardware are reported by the companies involved and have not been replicated.",
@@ -360,24 +358,83 @@ export const COST_VIEWS = [
   },
 ];
 
-export const ECON_FACTORS = [
-  { name: "Terrestrial data center costs", note: "The baseline orbit must beat, including power and cooling." },
-  { name: "Grid connection delays", note: "Years of waiting that ground cost models rarely price." },
-  { name: "Launch costs", note: "The dominant uncertainty; estimates of today's price differ by definition." },
-  { name: "Satellite mass", note: "Mass per kilowatt sets how much launch each unit of compute needs." },
-  { name: "Thermal management", note: "Radiator area and mass grow with power." },
-  { name: "Reliability", note: "Failed hardware cannot be repaired, so spares fly from the start." },
-  { name: "Hardware lifetime", note: "Satellites last years; accelerators depreciate faster." },
-  { name: "Cost per usable unit of compute", note: "The comparison that matters, after failures and idle time." },
-  { name: "Environmental externalities", note: "Costs that fall on others and are not priced." },
+export interface EconVariable {
+  name: string;
+  why: string;
+  reference: string;
+  sources: string[];
+}
+
+/** Variables for the time-to-first-usable-megawatt question. Reference points only; the model itself is unpublished. */
+export const ECON_VARIABLES: EconVariable[] = [
+  {
+    name: "Grid interconnection delays",
+    why: "Years in which a ground facility earns nothing. Cost-per-megawatt comparisons rarely price the wait.",
+    reference: "Dominion Energy expected waits of up to seven years to connect large data centers in Virginia. Standard power transformers now take two to three years to arrive.",
+    sources: ["bloomberg-dominion", "utilitydive"],
+  },
+  {
+    name: "Cost of capital",
+    why: "Money spent before the first megawatt runs earns no return. The higher the cost of capital, the more each year of delay costs.",
+    reference: "Depends on who is investing. Each scenario will state its rate.",
+    sources: [],
+  },
+  {
+    name: "Accelerator depreciation",
+    why: "Chips lose value whether they run or wait. A delay uses up part of their useful life.",
+    reference: "Large cloud providers depreciate servers over about five to six years. One analysis argues the economic life of AI hardware is closer to three.",
+    sources: ["fortune-depreciation"],
+  },
+  {
+    name: "Launch costs",
+    why: "The largest cost that exists only in orbit.",
+    reference: "Published assessments put the level where orbit becomes competitive, or launch stops being the limiting cost, between about $50 and $200 per kg.",
+    sources: ["bain", "forethought", "google-suncatcher-paper"],
+  },
+  {
+    name: "Satellite mass per kilowatt",
+    why: "Sets how much launch each unit of compute needs.",
+    reference: "No operator has published it for a compute satellite. NVIDIA targets one-third the mass of the ground rack without giving a figure.",
+    sources: ["nvidia-kyber-blog"],
+  },
+  {
+    name: "Thermal infrastructure",
+    why: "Radiator area and mass grow with power, and all of it is launched.",
+    reference: "Published radiator estimates differ by about 2.5 times: about 633 W per square metre in Starcloud's model, about 250 W implied by BCG's.",
+    sources: ["starcloud-whitepaper", "bcg"],
+  },
+  {
+    name: "Hardware replacement",
+    why: "Failed hardware cannot be repaired in orbit. Spares fly from the start, or whole satellites are replaced.",
+    reference: "No operator has published a replacement cycle for a compute satellite.",
+    sources: [],
+  },
+  {
+    name: "Reliability and downtime",
+    why: "Usable compute is lower than installed compute when hardware fails or power drops.",
+    reference: "A dawn-dusk orbit at 650 km has up to about 20 minutes of shadow per orbit for about three months a year (simulator above). Google's TPU showed no hard failure in ground tests to about 20 times its expected five-year dose.",
+    sources: ["google-suncatcher-paper"],
+  },
+  {
+    name: "Cost per usable unit of compute",
+    why: "The comparison that matters, after failures, idle time and waiting are counted.",
+    reference: "Independent assessments find orbit costs more today: 2.5 to 3 times (BCG) or about 50% more per kW (Bain).",
+    sources: ["bcg", "bain"],
+  },
+  {
+    name: "Lifecycle environmental costs",
+    why: "Costs that fall on others and are not priced, on the ground and in orbit.",
+    reference: "Both lifecycle studies read report higher carbon intensity in orbit, 1.5 to 5.8 times the ground baseline.",
+    sources: ["saarland", "indiana"],
+  },
 ];
 
-export const TIME_MODEL_INPUTS = [
-  "Grid connection wait, by market",
-  "Cost of capital and accelerator depreciation",
-  "Launch price scenarios from published sources",
-  "Satellite mass per kilowatt and expected failure rates",
-  "Ground cost per MW from published assessments",
+/** Scenarios the unpublished model compares. Names only; assumptions stay private until review. */
+export const ECON_SCENARIOS = [
+  { name: "Ground, fast connection", note: "A site where grid capacity is available now." },
+  { name: "Ground, long connection wait", note: "A constrained market where the queue sets the start date." },
+  { name: "Orbit at today's launch prices", note: "Launch at currently reported prices." },
+  { name: "Orbit at target launch prices", note: "Launch near the levels published assessments call competitive." },
 ];
 
 /* ── Section 08: environment ────────────────────────────────────────── */
@@ -479,13 +536,13 @@ export const ROADMAP: { title: string; text: string; status: MilestoneStatus }[]
     status: "in-progress",
   },
   {
-    title: "Technical review",
-    text: "Review of the derivation and link model by people who build optical and distributed-training systems.",
+    title: "Independent validation",
+    text: "Six reviews by outside specialists, from orbital mechanics to lifecycle assessment. The status of each is shown below.",
     status: "planned",
   },
   {
     title: "Grid-wait-adjusted economic model",
-    text: "The value of time to first usable megawatt, with every input sourced and every assumption visible.",
+    text: "The value of time to first usable megawatt. The model stays unpublished until it has been reviewed; the question, the variables and their sourced reference points are public now.",
     status: "planned",
   },
   {
@@ -494,8 +551,22 @@ export const ROADMAP: { title: string; text: string; status: MilestoneStatus }[]
     status: "planned",
   },
   {
+    title: "Industry intelligence",
+    text: "Dated entries on major announcements, each labeled by evidence and reviewed before it appears here.",
+    status: "in-progress",
+  },
+  {
     title: "Future research updates",
     text: "Dated updates as programs launch, file or publish results.",
     status: "planned",
   },
+];
+
+/* ── About: scope and limitations ───────────────────────────────────── */
+
+export const SCOPE_LIMITS = [
+  "Engineering estimates on this page are first-principles approximations and remain preliminary.",
+  "Specialist validation is pending. No part of the analysis has been independently reviewed yet; the validation roadmap shows the status of each.",
+  "No orbital hardware prototype exists. The spacecraft shown is a conceptual model.",
+  "Results from companies are reported by the companies involved and have not been independently replicated.",
 ];

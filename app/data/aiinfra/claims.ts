@@ -57,7 +57,7 @@ export const STAGE_LABEL: Record<Stage, string> = {
   open: "Open question",
 };
 
-export const LEDGER_LAST_CHECKED = "2026-12-02";
+export const LEDGER_LAST_CHECKED = "2026-12-03";
 
 export const CLAIMS: Claim[] = [
   {
@@ -127,6 +127,36 @@ export const CLAIMS: Claim[] = [
     date: "2026-11-25",
     note: "SpaceX's description as reported. A secondary summary reports much smaller figures; the conflict is unresolved.",
     sources: ["sattoday-starmind"],
+  },
+  {
+    id: "kyber-announce",
+    program: "NVIDIA Space Computing",
+    claim: "NVIDIA announced Kyber Galaxy, a space-qualified version of its Vera Rubin NVL72 system: 72 Rubin GPUs and 36 Vera CPUs working as one system over NVLink, targeted at one-third the mass and volume of the ground version.",
+    evidence: "CC",
+    stage: "announced",
+    date: "2026-12-01",
+    note: "An announcement, not a deployment. No mass, power figure or availability date was given, and no system has flown. Named workloads are agentic inference and Earth-observation processing; training across satellites and links between satellites are not described.",
+    sources: ["nvidia-kyber-release", "nvidia-kyber-blog"],
+  },
+  {
+    id: "kyber-thermal",
+    program: "NVIDIA Space Computing",
+    claim: "Liquid cooling loops carry heat from cold plates on each compute blade to deployable radiators on the host satellite, which reject it as infrared.",
+    evidence: "CC",
+    stage: "announced",
+    date: "2026-12-01",
+    note: "Design description. No heat load or radiator area was published, so the radiator size cannot be checked.",
+    sources: ["nvidia-kyber-release", "nvidia-kyber-blog"],
+  },
+  {
+    id: "kyber-spacex",
+    program: "NVIDIA Space Computing",
+    claim: "Kyber Galaxy was co-designed with SpaceX for its Starmind satellites, and the two companies plan a reference architecture for space-qualified NVIDIA systems.",
+    evidence: "CC",
+    stage: "announced",
+    date: "2026-12-01",
+    note: "No contract terms or launch dates in the release. Press reports say SpaceX expects the first Starmind launch in 2027.",
+    sources: ["nvidia-kyber-release", "spacecom-kyber"],
   },
   {
     id: "gen3-10tbps",

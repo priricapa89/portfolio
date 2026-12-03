@@ -2,14 +2,15 @@ import { useState } from "react";
 import {
   CONCEPT_CAPTION,
   COST_VIEWS,
-  ECON_FACTORS,
+  ECON_SCENARIOS,
+  ECON_VARIABLES,
   GROUND_CONSTRAINTS,
   IMPACT_ROWS,
   INTENSITY,
   LAYERS,
   ORBITAL_FACTORS,
   RESEARCH_QUESTIONS,
-  TIME_MODEL_INPUTS,
+  SCOPE_LIMITS,
   type Factor,
 } from "~/data/aiinfra/content";
 import { Cite, EvidenceLabel, Reveal } from "./primitives";
@@ -132,34 +133,21 @@ export function ResearchQuestions() {
 export function EconomicsBlock() {
   return (
     <div className="aii-econ">
-      <div className="aii-econ-grid">
-        <Reveal className="aii-econ-factors">
-          <h3>What goes into the comparison</h3>
-          <ul>
-            {ECON_FACTORS.map((f) => (
-              <li key={f.name}>
-                <span>{f.name}</span>
-                <small>{f.note}</small>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal className="aii-econ-views">
-          <h3>What independent and company analyses say</h3>
-          <ul>
-            {COST_VIEWS.map((v) => (
-              <li key={v.who}>
-                <p className="aii-econ-who">{v.who}</p>
-                <p>{v.view}</p>
-                <Cite ids={v.sources} />
-              </li>
-            ))}
-          </ul>
-          <p className="aii-econ-note">
-            Estimates of today's launch price range from about $600 to $3,600 per kg, depending on whether they use list price at full payload or price per kilogram actually flown.
-          </p>
-        </Reveal>
-      </div>
+      <Reveal className="aii-econ-views aii-econ-views-wide">
+        <h3>What independent and company analyses say</h3>
+        <ul>
+          {COST_VIEWS.map((v) => (
+            <li key={v.who}>
+              <p className="aii-econ-who">{v.who}</p>
+              <p>{v.view}</p>
+              <Cite ids={v.sources} />
+            </li>
+          ))}
+        </ul>
+        <p className="aii-econ-note">
+          Estimates of today's launch price range from about $600 to $3,600 per kg, depending on whether they use list price at full payload or price per kilogram actually flown.
+        </p>
+      </Reveal>
 
       <Reveal className="aii-time">
         <p className="aii-eyebrow">The differentiated question</p>
@@ -170,15 +158,45 @@ export function EconomicsBlock() {
         <div className="aii-model-card" role="note" aria-label="Economic model status">
           <div className="aii-model-head">
             <span className="aii-model-title">Grid-wait-adjusted economic model</span>
-            <span className="aii-tl-status aii-tl-status-planned">Planned</span>
+            <span className="aii-tl-status aii-tl-status-planned">Unpublished until reviewed</span>
           </div>
-          <p>This interactive model will be published only after validation, with every input sourced and every assumption visible. Planned inputs:</p>
+          <p>
+            The detailed model, its assumptions and sensitivity analyses stay unpublished until outside reviewers have checked them. What is public: the question, the variables below with sourced reference points, and the scenarios the model compares.
+          </p>
+          <p className="aii-model-scen-k">Scenarios compared</p>
           <ul>
-            {TIME_MODEL_INPUTS.map((i) => (
-              <li key={i}>{i}</li>
+            {ECON_SCENARIOS.map((sc) => (
+              <li key={sc.name}>
+                <strong>{sc.name}.</strong> {sc.note}
+              </li>
             ))}
           </ul>
         </div>
+      </Reveal>
+
+      <Reveal className="aii-econ-vars">
+        <div className="aii-econ-vars-head">
+          <h3>The variables</h3>
+          <p>
+            What the comparison has to account for, with public reference points. These are inputs, not results: nothing here shows that orbital computing is cheaper, and the published assessments above find it is not today.
+          </p>
+        </div>
+        <ol className="aii-vars">
+          {ECON_VARIABLES.map((v, i) => (
+            <li key={v.name}>
+              <span className="aii-vars-n">{String(i + 1).padStart(2, "0")}</span>
+              <div className="aii-vars-name">
+                <h4>{v.name}</h4>
+                <p>{v.why}</p>
+              </div>
+              <div className="aii-vars-ref">
+                <p className="aii-vars-k">Public reference point</p>
+                <p>{v.reference}</p>
+                {v.sources.length > 0 && <Cite ids={v.sources} />}
+              </div>
+            </li>
+          ))}
+        </ol>
       </Reveal>
     </div>
   );
@@ -253,36 +271,48 @@ export function EnvironmentBlock() {
 
 export function AboutResearch() {
   return (
-    <div className="aii-about">
-      <div className="aii-about-photo">
-        <img
-          src="/IIA-04-15-2025 - Profilepic.JPG"
-          alt="Portrait of Pricilla Ricapa"
-          loading="lazy"
-          decoding="async"
-          width={640}
-          height={800}
-        />
+    <>
+      <div className="aii-about">
+        <div className="aii-about-photo">
+          <img
+            src="/IIA-04-15-2025 - Profilepic.JPG"
+            alt="Portrait of Pricilla Ricapa"
+            loading="lazy"
+            decoding="async"
+            width={640}
+            height={800}
+          />
+        </div>
+        <div className="aii-about-copy">
+          <p className="aii-eyebrow">Founder &amp; Research Lead</p>
+          <h2 id="aii-about-title">Pricilla Ricapa</h2>
+          <p className="aii-about-lead">
+            Pricilla Ricapa is an economist and technology strategist working at the intersection of AI infrastructure, photonics, energy economics and emerging computing architectures.
+          </p>
+          <p>Her experience spans enterprise AI transformation, photonics, multinational finance and strategic development.</p>
+          <p>
+            This independent research initiative examines the technical, economic and environmental conditions that could shape the next generation of AI infrastructure, including computing beyond Earth.
+          </p>
+          <p>
+            The research combines published engineering findings, first-principles analysis and economic modeling, with interdisciplinary technical validation as a core part of its development.
+          </p>
+          <a className="aii-btn aii-btn-outline" href="/about">
+            More about Pricilla
+          </a>
+        </div>
       </div>
-      <div className="aii-about-copy">
-        <p className="aii-eyebrow">Founder and researcher</p>
-        <h2 id="aii-about-title">Pricilla Ricapa</h2>
-        <p className="aii-about-lead">
-          I approach AI infrastructure through the lens of economics, finance and business strategy, informed by experience in photonics and enterprise AI transformation.
+
+      <div className="aii-scope" id="scope" aria-labelledby="aii-scope-title">
+        <h3 id="aii-scope-title">Research scope &amp; limitations</h3>
+        <ul className="aii-limits">
+          {SCOPE_LIMITS.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+        <p className="aii-scope-link">
+          <a href="#validation">See the validation roadmap</a>
         </p>
-        <p>
-          My interest lies in understanding not only what emerging technologies can do, but the economic systems, infrastructure and capital allocation decisions required to make them viable.
-        </p>
-        <p>
-          This initiative is built to combine independent research with technical review from people working closer to the engineering. That review has not started yet, which is why some findings on this page are marked preliminary.
-        </p>
-        <p className="aii-about-note">
-          I am an economist and strategic researcher, not an aerospace or optical engineer. There is no research team, company or prototype behind this page.
-        </p>
-        <a className="aii-btn aii-btn-outline" href="/about">
-          More about me
-        </a>
       </div>
-    </div>
+    </>
   );
 }
