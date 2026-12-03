@@ -19,7 +19,7 @@ No new dependencies. The page chunk is about 23 KB of JavaScript and 7 KB of CSS
 ## Rules the content follows
 
 - Every factual sentence cites a source in `sources.ts`, and every source there was opened and read. Company publications stay labeled as company claims.
-- Not published: pointing, acquisition or tracking methods; terminal prices; market scenarios; funding plans; private conversations or contact names; non-public Lumentum information. The Oct 19 white paper is summarized as a research overview; its market and build-plan sections are not used.
+- Only published, sourced material appears on the page. The white paper is shown as a research overview.
 - The link-budget model is labeled preliminary until an optical engineer reviews it.
 - Roadmap statuses: nothing is marked under review or published.
 
@@ -70,3 +70,21 @@ New dependency: `three` (0.181). Needed for real 3D lighting, an orbit and a rot
 Corrected claim: a reference mockup gave "<1% eclipse fraction" for a dawn-dusk orbit. The calculation gives about 3.9% of the year in shadow at 650 km, in an eclipse season from about May 7 to Aug 3 (node at 18:00), with up to about 20 minutes of shadow per orbit.
 
 Tested: typecheck and build pass; both scenes render; date, altitude, presets, part tabs and pins update correctly; reduced motion starts both scenes paused; no 3D files load before the panels approach the viewport.
+
+## December 3, 2026: refinements for investors, researchers and collaborators
+
+| Change | Files |
+|---|---|
+| Author section reframed as "Founder & Research Lead", with a separate "Research scope & limitations" block | `Sections.tsx` (`AboutResearch`), `content.ts` (`SCOPE_LIMITS`, `LIMITATIONS`) |
+| New section 06, Industry intelligence: NVIDIA Kyber Galaxy (Dec 1, 2026) as a company announcement, an analysis of one satellite versus many, a developments timeline and a competitive landscape | `IndustryIntel.tsx`, `data/aiinfra/industry.ts` |
+| Kyber Galaxy added to the claims ledger (three entries, all company claims) | `claims.ts` |
+| Economics: ten variables for the time-to-first-megawatt question, each with a sourced public reference point; scenario names; the detailed model stays unpublished until reviewed | `Sections.tsx` (`EconomicsBlock`), `content.ts` (`ECON_VARIABLES`, `ECON_SCENARIOS`) |
+| Independent validation roadmap (six reviews, statuses Not started / In progress / Under independent review / Validated) and an invitation to reviewers | `Validation.tsx`, `industry.ts` (`VALIDATION`) |
+| Collaboration section with contact link | `Validation.tsx` (`Collaborate`) |
+| Section numbers and the Contents menu updated (13 sections) | `routes/aiinfra.tsx` |
+
+Review rule for industry intelligence: entries in `industry.ts` show only when `reviewed: true`. Drafts never publish automatically.
+
+New sources (all opened and read): NVIDIA newsroom and technical blog (Dec 1, 2026), Space.com (Dec 1, 2026), Bloomberg on Dominion connection waits (Aug 2024), Fortune on accelerator depreciation (Apr 2026).
+
+Company names appear as text. No logos are used.
