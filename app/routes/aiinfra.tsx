@@ -17,6 +17,7 @@ import {
   ResearchQuestions,
 } from "~/components/aiinfra/Sections";
 import { Eyebrow, Reveal } from "~/components/aiinfra/primitives";
+import { SectionMenu, type SectionLink } from "~/components/aiinfra/SectionMenu";
 import { CENTRAL_QUESTION, STATUS_LINE, WHITE_PAPER } from "~/data/aiinfra/content";
 import "~/components/aiinfra/aiinfra.css";
 
@@ -25,6 +26,22 @@ const PAGE_TITLE = "AI Infrastructure: The Economics of Intelligence | PRICAPA";
 const PAGE_DESCRIPTION =
   "Explore the economics and technologies shaping AI infrastructure, from data centers, semiconductors and photonics to the emerging frontier of orbital computing. Independent research by Pricilla Ricapa.";
 const PAGE_IMAGE = "https://pricapa.com/aiinfra/og-aiinfra.jpg";
+
+const SECTIONS: SectionLink[] = [
+  { id: "economy", n: "01", label: "The infrastructure economy" },
+  { id: "earth-to-orbit", n: "02", label: "From Earth to orbit" },
+  { id: "orbital-systems", n: "02", label: "Orbital sunlight and spacecraft", sub: "Interactive 3D" },
+  { id: "research", n: "03", label: "The research project" },
+  { id: "white-paper", n: "04", label: "Featured white paper" },
+  { id: "ledger", n: "05", label: "Claims ledger" },
+  { id: "explainer", n: "06", label: "Beam explainer", sub: "Interactive" },
+  { id: "economics", n: "07", label: "Economics" },
+  { id: "environment", n: "08", label: "Reduction or relocation?" },
+  { id: "roadmap", n: "09", label: "Research roadmap" },
+  { id: "about-research", n: "10", label: "About the research" },
+  { id: "follow", n: "11", label: "Follow the research" },
+  { id: "sources", n: "·", label: "Sources" },
+];
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -110,6 +127,7 @@ export default function AIInfra() {
     <>
       <Nav />
       <div className="aii" data-motion={motion ? "on" : "off"}>
+        <SectionMenu sections={SECTIONS} />
         <p className="aii-status-strip" role="note">
           <span className="aii-dot" aria-hidden="true" />
           {STATUS_LINE}

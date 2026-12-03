@@ -60,8 +60,8 @@ const MENU: MenuGroup[] = [
     ],
   },
   {
-    en: "Other projects",
-    es: "Otros proyectos",
+    en: "Other ventures",
+    es: "Otros emprendimientos",
     links: [
       { en: "PriFit", es: "PriFit", href: "/prifit", external: true },
       { en: "Claude Community Boston", es: "Claude Community Boston", href: "/claude-community-boston", route: true },
@@ -104,11 +104,17 @@ export function Nav() {
         <LogoBrand />
       </a>
       <ul className="nav-links">
+        <li><Link to="/about">{t("About", "Sobre mí")}</Link></li>
+        <li>
+          <Link to="/AIinfra" viewTransition className="nav-top-featured">
+            <span className="nav-featured-dot" aria-hidden="true" />
+            {t("AI Infrastructure", "Infraestructura de IA")}
+          </Link>
+        </li>
+        <li><a href="/#topics">{t("Research", "Investigación")}</a></li>
         <li><a href="/#services">{t("Services", "Servicios")}</a></li>
         <li><a href="/#pricing">{t("Pricing", "Precios")}</a></li>
         <li><a href="/#events">{t("In the room", "En la sala")}</a></li>
-        <li><a href="/#topics">{t("Research", "Investigación")}</a></li>
-        <li><a href="/#credentials">{t("Credentials", "Credenciales")}</a></li>
       </ul>
       <div className="nav-right">
         <div className="nav-lang" role="group" aria-label={t("Language", "Idioma")}>
