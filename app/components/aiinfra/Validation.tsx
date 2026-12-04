@@ -14,7 +14,7 @@ export function ValidationRoadmap() {
         <p className="aii-eyebrow">Independent validation</p>
         <h3>What outside specialists need to check</h3>
         <p>
-          Six reviews, in order of priority. {done === 0 ? "None has started yet." : `${done} of ${VALIDATION.length} validated.`} A component is marked validated only after an independent specialist has reviewed it.
+          Five reviews, in order of priority. {done === 0 ? "None has started yet." : `${done} of ${VALIDATION.length} validated.`} A component is marked validated only after an independent specialist has reviewed it.
         </p>
       </Reveal>
       <ol className="aii-val-list">
