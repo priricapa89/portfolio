@@ -102,7 +102,7 @@ export function ResearchArticle() {
 
         <h4>Publication status</h4>
         <p>
-          Order of publication: the claims ledger first, then a public summary of the interconnect analysis after technical review, then the grid-wait-adjusted economic model after validation. Nothing else is published until it clears the same bar.
+          Order of publication: the claims ledger first, then a public summary of the interconnect analysis after technical review, then a public summary of the economic model after validation. Nothing else is published until it clears the same bar.
         </p>
       </div>
     </article>
