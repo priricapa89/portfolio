@@ -240,7 +240,7 @@ export const RESEARCH_QUESTIONS = [
     n: "01",
     title: "Economics",
     question:
-      "When does orbital computing become economically competitive, particularly when terrestrial grid connection delays are included?",
+      "When does orbital computing become economically competitive with ground infrastructure?",
   },
   {
     n: "02",
@@ -365,11 +365,11 @@ export interface EconVariable {
   sources: string[];
 }
 
-/** Variables for the time-to-first-usable-megawatt question. Reference points only; the model itself is unpublished. */
+/** Variables for the economic comparison. Reference points only; the model itself is unpublished. */
 export const ECON_VARIABLES: EconVariable[] = [
   {
     name: "Grid interconnection delays",
-    why: "Years in which a ground facility earns nothing. Cost-per-megawatt comparisons rarely price the wait.",
+    why: "Years in which a ground facility earns nothing.",
     reference: "Dominion Energy expected waits of up to seven years to connect large data centers in Virginia. Standard power transformers now take two to three years to arrive.",
     sources: ["bloomberg-dominion", "utilitydive"],
   },
@@ -429,13 +429,6 @@ export const ECON_VARIABLES: EconVariable[] = [
   },
 ];
 
-/** Scenarios the unpublished model compares. Names only; assumptions stay private until review. */
-export const ECON_SCENARIOS = [
-  { name: "Ground, fast connection", note: "A site where grid capacity is available now." },
-  { name: "Ground, long connection wait", note: "A constrained market where the queue sets the start date." },
-  { name: "Orbit at today's launch prices", note: "Launch at currently reported prices." },
-  { name: "Orbit at target launch prices", note: "Launch near the levels published assessments call competitive." },
-];
 
 /* ── Section 08: environment ────────────────────────────────────────── */
 
@@ -541,8 +534,8 @@ export const ROADMAP: { title: string; text: string; status: MilestoneStatus }[]
     status: "planned",
   },
   {
-    title: "Grid-wait-adjusted economic model",
-    text: "The value of time to first usable megawatt. The model stays unpublished until it has been reviewed; the question, the variables and their sourced reference points are public now.",
+    title: "Economic model",
+    text: "A fuller comparison of ground and orbital compute than cost per megawatt. In development. The model stays unpublished until it has been reviewed; the variables and their sourced reference points are public now.",
     status: "planned",
   },
   {

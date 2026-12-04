@@ -78,7 +78,7 @@ Tested: typecheck and build pass; both scenes render; date, altitude, presets, p
 | Author section reframed as "Founder & Research Lead", with a separate "Research scope & limitations" block | `Sections.tsx` (`AboutResearch`), `content.ts` (`SCOPE_LIMITS`, `LIMITATIONS`) |
 | New section 06, Industry intelligence: NVIDIA Kyber Galaxy (Dec 1, 2026) as a company announcement, an analysis of one satellite versus many, a developments timeline and a competitive landscape | `IndustryIntel.tsx`, `data/aiinfra/industry.ts` |
 | Kyber Galaxy added to the claims ledger (three entries, all company claims) | `claims.ts` |
-| Economics: ten variables for the time-to-first-megawatt question, each with a sourced public reference point; scenario names; the detailed model stays unpublished until reviewed | `Sections.tsx` (`EconomicsBlock`), `content.ts` (`ECON_VARIABLES`, `ECON_SCENARIOS`) |
+| Economics: ten variables for the economic comparison, each with a sourced public reference point; the detailed model stays unpublished until reviewed | `Sections.tsx` (`EconomicsBlock`), `content.ts` (`ECON_VARIABLES`) |
 | Independent validation roadmap (six reviews, statuses Not started / In progress / Under independent review / Validated) and an invitation to reviewers | `Validation.tsx`, `industry.ts` (`VALIDATION`) |
 | Collaboration section with contact link | `Validation.tsx` (`Collaborate`) |
 | Section numbers and the Contents menu updated (13 sections) | `routes/aiinfra.tsx` |

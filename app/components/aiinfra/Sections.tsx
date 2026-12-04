@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   CONCEPT_CAPTION,
   COST_VIEWS,
-  ECON_SCENARIOS,
   ECON_VARIABLES,
   GROUND_CONSTRAINTS,
   IMPACT_ROWS,
@@ -150,27 +149,19 @@ export function EconomicsBlock() {
       </Reveal>
 
       <Reveal className="aii-time">
-        <p className="aii-eyebrow">The differentiated question</p>
-        <p className="aii-time-q">What is the value of time to first usable megawatt?</p>
+        <p className="aii-eyebrow">In development</p>
+        <p className="aii-time-q">A fuller economic comparison than cost per megawatt.</p>
         <p className="aii-time-text">
-          Ground compute is cheaper per megawatt and can wait years for a grid connection. Orbital compute is more expensive per megawatt and is not limited by interconnection queues, if launch cadence holds. The cost studies above compare cost per megawatt. This research asks what the wait itself is worth. <EvidenceLabel code="H" />
+          The cost studies above compare cost per megawatt. This research is building a fuller comparison of ground and orbital compute. Its design, assumptions and results are held back until outside reviewers have checked them.
         </p>
         <div className="aii-model-card" role="note" aria-label="Economic model status">
           <div className="aii-model-head">
-            <span className="aii-model-title">Grid-wait-adjusted economic model</span>
+            <span className="aii-model-title">Economic model</span>
             <span className="aii-tl-status aii-tl-status-planned">Unpublished until reviewed</span>
           </div>
           <p>
-            The detailed model, its assumptions and sensitivity analyses stay unpublished until outside reviewers have checked them. What is public: the question, the variables below with sourced reference points, and the scenarios the model compares.
+            The detailed model, its assumptions and sensitivity analyses stay unpublished until outside reviewers have checked them. What is public: the variables below, with sourced reference points.
           </p>
-          <p className="aii-model-scen-k">Scenarios compared</p>
-          <ul>
-            {ECON_SCENARIOS.map((sc) => (
-              <li key={sc.name}>
-                <strong>{sc.name}.</strong> {sc.note}
-              </li>
-            ))}
-          </ul>
         </div>
       </Reveal>
 

@@ -323,7 +323,7 @@ export const VALIDATION: { title: string; scope: string; reviewer: string; statu
   },
   {
     title: "Economic model",
-    scope: "Inputs, logic and scenarios of the time-to-first-megawatt model.",
+    scope: "Inputs, logic and scenarios of the economic model.",
     reviewer: "Infrastructure or energy economist",
     status: "not-started",
   },
