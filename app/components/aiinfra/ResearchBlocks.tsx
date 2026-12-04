@@ -43,7 +43,7 @@ export function ResearchArticle() {
           Offer a technical review
         </a>
         <p className="aii-paper-note">
-          The full paper will be published here, free to read, after technical review. This page shows a research overview, not the paper itself.
+          A public edition of the paper will be published here, free to read, after technical review. This page shows a research overview, not the paper itself.
         </p>
       </aside>
 
@@ -102,7 +102,7 @@ export function ResearchArticle() {
 
         <h4>Publication status</h4>
         <p>
-          Order of publication: the claims ledger first, then the optical interconnect derivation after technical review, then the grid-wait-adjusted economic model after validation. Nothing else is published until it clears the same bar.
+          Order of publication: the claims ledger first, then a public summary of the interconnect analysis after technical review, then the grid-wait-adjusted economic model after validation. Nothing else is published until it clears the same bar.
         </p>
       </div>
     </article>

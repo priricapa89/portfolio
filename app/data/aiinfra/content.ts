@@ -298,7 +298,7 @@ export const KEY_FINDINGS: Finding[] = [
     sources: ["bain", "techcrunch-suncatcher"],
   },
   {
-    text: "Required link speed for synchronous training grows with the number of satellites in the cluster. The full derivation will be published after technical review.",
+    text: "Required link speed for synchronous training grows with the number of satellites in the cluster. A summary will be published after technical review.",
     evidence: "H",
     preliminary: true,
     sources: ["google-suncatcher-paper"],
@@ -322,7 +322,7 @@ export const KEY_FINDINGS: Finding[] = [
 
 export const LIMITATIONS = [
   "Engineering estimates are first-principles approximations and have not yet been reviewed by optical or aerospace specialists.",
-  "The interconnect derivation and the link-budget model have been checked by independent calculation, not yet by an outside specialist.",
+  "The interconnect derivation has been checked by independent calculation, not yet by an outside specialist.",
   "Regulatory details come from press reports of FCC filings; the dockets themselves have not yet been read.",
   "Most results about orbital hardware are reported by the companies involved and have not been replicated.",
   "Lifecycle data for orbital systems is scarce; atmospheric effects of launch and re-entry are not yet quantified in the studies read.",
@@ -531,8 +531,8 @@ export const ROADMAP: { title: string; text: string; status: MilestoneStatus }[]
     status: "in-progress",
   },
   {
-    title: "Optical interconnect derivation",
-    text: "What links between neighboring satellites would need to carry, with sensitivities. Drafted; held until technical review.",
+    title: "Optical interconnect analysis",
+    text: "A public summary of what links between neighboring satellites would need to carry. Drafted; held until technical review.",
     status: "in-progress",
   },
   {
