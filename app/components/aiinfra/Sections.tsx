@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   CONCEPT_CAPTION,
   COST_VIEWS,
-  ECON_VARIABLES,
   GROUND_CONSTRAINTS,
   IMPACT_ROWS,
   INTENSITY,
@@ -149,45 +148,11 @@ export function EconomicsBlock() {
       </Reveal>
 
       <Reveal className="aii-time">
-        <p className="aii-eyebrow">In development</p>
-        <p className="aii-time-q">A fuller economic comparison than cost per megawatt.</p>
+        <p className="aii-eyebrow">A thesis, not a model</p>
+        <p className="aii-time-q">Whether orbit can compete on cost is an open question.</p>
         <p className="aii-time-text">
-          The cost studies above compare cost per megawatt. This research is building a fuller comparison of ground and orbital compute. Its design, assumptions and results are held back until outside reviewers have checked them.
+          This page does not contain an economic model. The analyses above are the evidence, and BCG and Bain find that orbit costs more today. The economics here is a thesis. To discuss it, <a href="mailto:pricilla@pricapa.com?subject=Economics%3A%20Orbital%20AI%20Infrastructure">contact me</a>.
         </p>
-        <div className="aii-model-card" role="note" aria-label="Economic model status">
-          <div className="aii-model-head">
-            <span className="aii-model-title">Economic model</span>
-            <span className="aii-tl-status aii-tl-status-planned">Unpublished until reviewed</span>
-          </div>
-          <p>
-            The detailed model, its assumptions and sensitivity analyses stay unpublished until outside reviewers have checked them. What is public: the variables below, with sourced reference points.
-          </p>
-        </div>
-      </Reveal>
-
-      <Reveal className="aii-econ-vars">
-        <div className="aii-econ-vars-head">
-          <h3>The variables</h3>
-          <p>
-            What the comparison has to account for, with public reference points. These are inputs, not results: nothing here shows that orbital computing is cheaper, and the published assessments above find it is not today.
-          </p>
-        </div>
-        <ol className="aii-vars">
-          {ECON_VARIABLES.map((v, i) => (
-            <li key={v.name}>
-              <span className="aii-vars-n">{String(i + 1).padStart(2, "0")}</span>
-              <div className="aii-vars-name">
-                <h4>{v.name}</h4>
-                <p>{v.why}</p>
-              </div>
-              <div className="aii-vars-ref">
-                <p className="aii-vars-k">Public reference point</p>
-                <p>{v.reference}</p>
-                {v.sources.length > 0 && <Cite ids={v.sources} />}
-              </div>
-            </li>
-          ))}
-        </ol>
       </Reveal>
     </div>
   );
@@ -285,7 +250,7 @@ export function AboutResearch() {
             This independent research initiative examines the technical, economic and environmental conditions that could shape the next generation of AI infrastructure, including computing beyond Earth.
           </p>
           <p>
-            The research combines published engineering findings, first-principles analysis and economic modeling, with interdisciplinary technical validation as a core part of its development.
+            The research combines published engineering findings, first-principles analysis and economic analysis, with interdisciplinary technical validation as a core part of its development.
           </p>
           <a className="aii-btn aii-btn-outline" href="/about">
             More about Pricilla

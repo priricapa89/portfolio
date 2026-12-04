@@ -358,77 +358,6 @@ export const COST_VIEWS = [
   },
 ];
 
-export interface EconVariable {
-  name: string;
-  why: string;
-  reference: string;
-  sources: string[];
-}
-
-/** Variables for the economic comparison. Reference points only; the model itself is unpublished. */
-export const ECON_VARIABLES: EconVariable[] = [
-  {
-    name: "Grid interconnection delays",
-    why: "Years in which a ground facility earns nothing.",
-    reference: "Dominion Energy expected waits of up to seven years to connect large data centers in Virginia. Standard power transformers now take two to three years to arrive.",
-    sources: ["bloomberg-dominion", "utilitydive"],
-  },
-  {
-    name: "Cost of capital",
-    why: "Money spent before the first megawatt runs earns no return. The higher the cost of capital, the more each year of delay costs.",
-    reference: "Depends on who is investing. Each scenario will state its rate.",
-    sources: [],
-  },
-  {
-    name: "Accelerator depreciation",
-    why: "Chips lose value whether they run or wait. A delay uses up part of their useful life.",
-    reference: "Large cloud providers depreciate servers over about five to six years. One analysis argues the economic life of AI hardware is closer to three.",
-    sources: ["fortune-depreciation"],
-  },
-  {
-    name: "Launch costs",
-    why: "The largest cost that exists only in orbit.",
-    reference: "Published assessments put the level where orbit becomes competitive, or launch stops being the limiting cost, between about $50 and $200 per kg.",
-    sources: ["bain", "forethought", "google-suncatcher-paper"],
-  },
-  {
-    name: "Satellite mass per kilowatt",
-    why: "Sets how much launch each unit of compute needs.",
-    reference: "No operator has published it for a compute satellite. NVIDIA targets one-third the mass of the ground rack without giving a figure.",
-    sources: ["nvidia-kyber-blog"],
-  },
-  {
-    name: "Thermal infrastructure",
-    why: "Radiator area and mass grow with power, and all of it is launched.",
-    reference: "Published radiator estimates differ by about 2.5 times: about 633 W per square metre in Starcloud's model, about 250 W implied by BCG's.",
-    sources: ["starcloud-whitepaper", "bcg"],
-  },
-  {
-    name: "Hardware replacement",
-    why: "Failed hardware cannot be repaired in orbit. Spares fly from the start, or whole satellites are replaced.",
-    reference: "No operator has published a replacement cycle for a compute satellite.",
-    sources: [],
-  },
-  {
-    name: "Reliability and downtime",
-    why: "Usable compute is lower than installed compute when hardware fails or power drops.",
-    reference: "A dawn-dusk orbit at 650 km has up to about 20 minutes of shadow per orbit for about three months a year (simulator above). Google's TPU showed no hard failure in ground tests to about 20 times its expected five-year dose.",
-    sources: ["google-suncatcher-paper"],
-  },
-  {
-    name: "Cost per usable unit of compute",
-    why: "The comparison that matters, after failures, idle time and waiting are counted.",
-    reference: "Independent assessments find orbit costs more today: 2.5 to 3 times (BCG) or about 50% more per kW (Bain).",
-    sources: ["bcg", "bain"],
-  },
-  {
-    name: "Lifecycle environmental costs",
-    why: "Costs that fall on others and are not priced, on the ground and in orbit.",
-    reference: "Both lifecycle studies read report higher carbon intensity in orbit, 1.5 to 5.8 times the ground baseline.",
-    sources: ["saarland", "indiana"],
-  },
-];
-
 
 /* ── Section 08: environment ────────────────────────────────────────── */
 
@@ -530,12 +459,7 @@ export const ROADMAP: { title: string; text: string; status: MilestoneStatus }[]
   },
   {
     title: "Independent validation",
-    text: "Six reviews by outside specialists, from orbital mechanics to lifecycle assessment. The status of each is shown below.",
-    status: "planned",
-  },
-  {
-    title: "Economic model",
-    text: "A fuller comparison of ground and orbital compute than cost per megawatt. In development. The model stays unpublished until it has been reviewed; the variables and their sourced reference points are public now.",
+    text: "Five reviews by outside specialists, from orbital mechanics to lifecycle assessment. The status of each is shown below.",
     status: "planned",
   },
   {

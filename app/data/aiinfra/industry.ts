@@ -322,12 +322,6 @@ export const VALIDATION: { title: string; scope: string; reviewer: string; statu
     status: "not-started",
   },
   {
-    title: "Economic model",
-    scope: "Inputs, logic and scenarios of the economic model.",
-    reviewer: "Infrastructure or energy economist",
-    status: "not-started",
-  },
-  {
     title: "Environmental lifecycle assessment",
     scope: "Study boundaries, launch and re-entry effects, and comparison with ground facilities.",
     reviewer: "Lifecycle assessment researcher",

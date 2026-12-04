@@ -279,22 +279,6 @@ export const SOURCES: Source[] = [
     url: "https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites",
     kind: "press",
   },
-  {
-    id: "bloomberg-dominion",
-    title: "Data Centers Face Seven-Year Wait for Dominion Power Hookups",
-    publisher: "Bloomberg",
-    date: "2024-08-29",
-    url: "https://www.bloomberg.com/news/articles/2024-08-29/data-centers-face-seven-year-wait-for-power-hookups-in-virginia",
-    kind: "press",
-  },
-  {
-    id: "fortune-depreciation",
-    title: "Hyperscalers are spending billions on hardware that's worthless in 3 years",
-    publisher: "Fortune",
-    date: "2026-04-15",
-    url: "https://fortune.com/2026/04/15/data-centers-hyperscalers-spending-billions-on-hardware-thats-worthless-in-3-years/",
-    kind: "press",
-  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));
