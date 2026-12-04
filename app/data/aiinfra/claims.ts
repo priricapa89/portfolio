@@ -277,16 +277,6 @@ export const CLAIMS: Claim[] = [
     note: "No public demonstration found as of the last check.",
     sources: ["google-suncatcher-paper", "bain"],
   },
-  {
-    id: "interconnect-product",
-    program: "Research",
-    claim: "A terabit-class link between neighboring satellites is an opportunity for an independent supplier.",
-    evidence: "H",
-    stage: "open",
-    date: "2026-12",
-    note: "Unproven. Large programs describe their own link designs.",
-    sources: ["google-suncatcher-paper", "sattoday-starmind"],
-  },
 ];
 
 export const PROGRAMS = Array.from(new Set(CLAIMS.map((c) => c.program)));

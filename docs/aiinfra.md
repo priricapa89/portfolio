@@ -20,7 +20,7 @@ No new dependencies. The page chunk is about 23 KB of JavaScript and 7 KB of CSS
 
 - Every factual sentence cites a source in `sources.ts`, and every source there was opened and read. Company publications stay labeled as company claims.
 - Only published, sourced material appears on the page. The white paper is shown as a research overview.
-- The link-budget model is labeled preliminary until an optical engineer reviews it.
+- The interconnect analysis is labeled preliminary until an optical engineer reviews it.
 - Roadmap statuses: nothing is marked under review or published.
 
 ## Testing report
