@@ -2,7 +2,7 @@
 // All numbers below are synthetic test inputs, shaped like each agency's format.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseBls, parseDebt, parseNyFed, parseTreasuryXml, curvePoints, yearOverYear, monthChange } from "../../app/capital/lib/parsers.ts";
+import { parseBls, parseDebt, parseNyFed, parseTreasuryXml, curvePoints, yearOverYear, monthChange, latestDerived } from "../../app/capital/lib/parsers.ts";
 import { createCache, RETRY_MS } from "../../app/capital/lib/cache.ts";
 import { niceTicks, rangeStats, windowSeries } from "../../app/capital/lib/series.ts";
 import { COMMANDS, resolveCommand, suggestCommands } from "../../app/capital/data/commands.ts";
@@ -99,4 +99,19 @@ test("command line: codes, aliases, function numbers, unknown input", () => {
   assert.equal(resolveCommand(""), null);
   assert.equal(suggestCommands("unemp")[0].code, "UNRATE");
   assert.equal(new Set(COMMANDS.map((c) => c.code)).size, COMMANDS.length);
+});
+
+test("latestDerived: skips a newest month whose year-ago month is missing", () => {
+  // Synthetic index with a hole at 2000-10, like a month the agency never published.
+  const pt = (month, value) => ({ month, value, preliminary: false });
+  const s = [
+    pt("1999-09", 100), pt("1999-11", 100), pt("1999-12", 100),
+    pt("2000-09", 110), pt("2000-11", 112),
+    pt("2000-12", 113), pt("2001-09", 120), pt("2001-10", 121),
+  ];
+  assert.equal(yearOverYear(s, "2001-10"), null);
+  const hit = latestDerived(s, (m) => yearOverYear(s, m));
+  assert.equal(hit.point.month, "2001-09");
+  assert.equal(Math.round(hit.value * 10) / 10, 9.1);
+  assert.equal(latestDerived([], () => 1), null);
 });

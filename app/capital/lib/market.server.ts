@@ -14,6 +14,7 @@ import {
   parseTreasuryXml,
   shiftMonth,
   yearOverYear,
+  latestDerived,
   type CurveDay,
   type MonthPoint,
 } from "./parsers";
@@ -192,9 +193,17 @@ export async function getSnapshot(): Promise<Snapshot> {
         return v === null ? [] : [[p.month, v]];
       });
       if (id === "cpi" || id === "corecpi") {
-        const now = yearOverYear(series, last.month);
-        const before = yearOverYear(series, shiftMonth(last.month, -1));
-        put(id, bls, "monthly", { ...base, value: now, change: now !== null && before !== null ? now - before : null, changeUnit: "pp" });
+        const hit = latestDerived(series, derive);
+        if (hit) {
+          const before = yearOverYear(series, shiftMonth(hit.point.month, -1));
+          put(id, bls, "monthly", {
+            asOf: hit.point.month,
+            preliminary: hit.point.preliminary,
+            value: hit.value,
+            change: before !== null ? hit.value - before : null,
+            changeUnit: "pp",
+          });
+        }
       } else if (id === "unrate") {
         put(id, bls, "monthly", { ...base, value: last.value, change: monthChange(series, last.month), changeUnit: "pp" });
       } else {

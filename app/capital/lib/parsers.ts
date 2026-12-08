@@ -100,6 +100,22 @@ export function yearOverYear(series: MonthPoint[], month: string): number | null
   return (now.value / then.value - 1) * 100;
 }
 
+/**
+ * Newest month for which `derive` gives a number. The very latest month can be blank when
+ * its year-ago month was never published (BLS skipped October 2025 CPI), and the monitor
+ * should then show the last real reading, dated and flagged old, rather than N/A.
+ */
+export function latestDerived(
+  series: MonthPoint[],
+  derive: (month: string) => number | null,
+): { point: MonthPoint; value: number } | null {
+  for (let i = series.length - 1; i >= 0; i--) {
+    const value = derive(series[i].month);
+    if (value !== null) return { point: series[i], value };
+  }
+  return null;
+}
+
 /** Level change from the immediately preceding month, or null if it is missing. */
 export function monthChange(series: MonthPoint[], month: string): number | null {
   const now = at(series, month);
