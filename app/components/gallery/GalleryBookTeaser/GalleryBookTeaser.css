@@ -6,7 +6,7 @@
 .book-sec .pill {
   background: rgba(198, 143, 113, 0.1);
   border-color: rgba(198, 143, 113, 0.2);
-  color: var(--coral);
+  color: var(--purple);
   margin-bottom: 16px;
 }
 .book-grid {

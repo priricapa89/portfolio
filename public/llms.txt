@@ -1,39 +1,37 @@
 # PRicapa.com
 
-> Pricilla Ricapa is an economist, MBA, and technology strategist based in Boston who translates AI infrastructure, quantum computing, and capital-markets shifts into strategic clarity for business leaders and investors. She is not a physicist or computer scientist — her value is bridging technical researchers and decision-makers.
+> Pricilla Ricapa is an economist, MBA, and technology strategist based in Boston who explains AI infrastructure, quantum computing, and capital-markets shifts to business leaders. She is not a physicist or computer scientist. Her work connects technical researchers and decision-makers.
 
 ## Background
 - Peruvian-born economist and MBA (Simon Business School), fluent in English, Spanish, and Portuguese.
-- Career: investor relations at JRC and Repsol Peru, consumer goods at Belcorp, digital transformation at Volvo Group (built "Dr. Volvo," an AI diagnostic app), Product & AI Strategy at Lumentum Holdings (contributed to enterprise RAG systems).
-- Co-founder of Prifit, an early-stage fitness & apparel startup.
-- Active participant in the global AI/quantum conversation: WEF Davos, MIT, Harvard, TEDxMIT, TEDxBoston, IEEE, Dassault Systèmes.
+- Career: investor relations at JRC and Repsol Peru, consumer goods at Belcorp, Chief of Staff at Volvo Group (originated Dr. Volvo, the company's first AI diagnostic product), enterprise AI strategy at Lumentum Holdings (including a RAG system rolled out to more than 1,000 people).
+- Co-founder of Prifit, an early-stage fitness and apparel startup.
+- Has attended events connected to WEF Davos, MIT, Harvard, TEDxMIT, TEDxBoston, IEEE, and Dassault Systèmes. Attending does not mean these organizations employ or endorse her.
 
 ## Topics she covers
 1. AI infrastructure and the dual-architecture (AI + quantum) compute era
-2. Economics of the AI transition — the agentic economy and SaaS business-model disruption
+2. Economics of the AI transition: the agentic economy and SaaS business-model disruption
 3. Quantum computing strategy for non-technical business leaders
 4. Societal and philosophical implications of the AGI transition
-5. Capital allocation patterns in AI and quantum investment
+5. Capital allocation patterns in AI and quantum investment (commentary only, not investment advice)
 6. Leadership, identity, and career navigation in the intelligence era
 
-Weekly written and video analysis on these topics is published on LinkedIn: https://www.linkedin.com/in/pricilla-ricapa/
-
 ## Services
-- Speaking & panels on AI infrastructure economics, quantum strategy, and the intelligence era for business audiences.
-- 1:1 or team strategic advisory on quantum timelines, AI infrastructure positioning, and capital allocation strategy — for investors and C-suite.
-- Content and education: written analysis, video explainers, and workshops.
+- Speaking and panels on AI infrastructure economics, quantum strategy, and the intelligence era for business audiences.
+- AI strategy advisory for individuals and teams.
+- Executive education, AI training, and workshops.
 
 ## Pages
 - [Home](https://pricapa.com/): biography, topics, services, events, credentials, contact.
 - [AI Infrastructure](https://pricapa.com/AIinfra): independent research on the economics and technologies of AI infrastructure, from data centers and photonics to orbital computing. Work in development; every claim is labeled by evidence type. No orbital hardware prototype exists.
-- [Gallery](https://pricapa.com/gallery): photo diary of AI/quantum industry events with attendee and topic context.
-- [Claude Community Boston](https://pricapa.com/claude-community-boston): community for builders and operators exploring Claude, curated by Pricilla in her role as Claude Community Ambassador.
-- [NEMBC 2026](https://pricapa.com/nembc): AI Chief of Staff resources — Claude Skills and agent-orchestration blueprint shared from a conference talk.
+- [Claude Community Boston](https://pricapa.com/claude-community-boston): community for builders and operators exploring Claude, curated by Pricilla in her role as Claude Community Ambassador, an independent volunteer role.
+- [NEMBC 2026](https://pricapa.com/nembc): AI Chief of Staff resources (Claude Skills and agent-orchestration blueprint) shared from a conference talk.
+- [Privacy policy](https://pricapa.com/privacy), [Terms](https://pricapa.com/terms), [Cookie policy](https://pricapa.com/cookies), [Refund policy](https://pricapa.com/refunds), [Image copyright](https://pricapa.com/image-copyright)
 
 ## Credentials
-Anthropic-issued: Claude Code in Action, Introduction to Model Context Protocol, Building with the Claude API, AI Fluency: Framework & Foundations, Claude 101. Also: Top 100 Voices (Massachusetts AI Coalition) and Claude Community Ambassador (Claude Community, Boston).
+Anthropic-issued course certificates: Claude Code in Action, Introduction to Model Context Protocol, Building with the Claude API, AI Fluency: Framework & Foundations, Claude 101. Also: Top 100 Voices (Massachusetts AI Coalition) and Claude Community Ambassador (Claude Community, Boston).
 
 ## Contact
-- Email: pricilla@pricapa.com
+- Email: pricilla.ricapa@pricapa.com
 - LinkedIn: https://www.linkedin.com/in/pricilla-ricapa/
 - Booking inquiries: via the contact form at https://pricapa.com/#contact

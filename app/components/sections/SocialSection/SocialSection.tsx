@@ -60,7 +60,7 @@ function SubstackIcon() {
 }
 
 const SOCIAL_CARDS = [
-  { href: "mailto:pricilla@pricapa.com", cardClass: "soc-mail", Icon: EmailIcon, platform: "Email", handle: "pricilla@pricapa.com" },
+  { href: "mailto:pricilla.ricapa@pricapa.com", cardClass: "soc-mail", Icon: EmailIcon, platform: "Email", handle: "pricilla.ricapa@pricapa.com" },
   { href: "https://www.linkedin.com/in/pricilla-ricapa/", cardClass: "soc-li", Icon: LinkedInIcon, platform: "LinkedIn", handle: "Pricilla Ricapa" },
   { href: "https://www.instagram.com/pri_ricapa/", cardClass: "soc-ig", Icon: InstagramIcon, platform: "Instagram", handle: "@pri_ricapa" },
   { href: "https://www.youtube.com/channel/UCmkZqwSWDm3AweOb1FD_2zQ", cardClass: "soc-yt", Icon: YouTubeIcon, platform: "YouTube", handle: "Pricilla Ricapa Guerrero" },
@@ -88,7 +88,7 @@ export function SocialSection() {
               target={href.startsWith("mailto") ? undefined : "_blank"}
               rel={href.startsWith("mailto") ? undefined : "noreferrer"}
             >
-              <span className="social-chip-icon"><Icon /></span>
+              <span className="social-chip-icon" aria-hidden="true"><Icon /></span>
               <span className="social-chip-name">{platform === "X / Twitter" ? "X" : platform}</span>
             </a>
           </li>

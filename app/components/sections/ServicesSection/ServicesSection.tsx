@@ -102,7 +102,7 @@ export function ServicesSection() {
                   setOpen(null);
                 }}
               >
-                {t("Close", "Cerrar")} ✕
+                {t("Close", "Cerrar")} <span aria-hidden="true">✕</span>
               </button>
             </div>
             <EngagementPanel category={active} />

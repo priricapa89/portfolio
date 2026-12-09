@@ -11,20 +11,13 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { ContactModalProvider } from "~/components/ui/ContactModal/ContactModalContext";
 import { LanguageProvider } from "~/i18n/LanguageContext";
+import { ConsentProvider } from "~/components/consent/ConsentContext";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/png", href: "/favicon.png" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap",
-  },
+  // Fonts are self-hosted: no request to Google before a visitor chooses anything.
+  { rel: "stylesheet", href: "/fonts/fonts.css" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -36,18 +29,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta
           name="google-site-verification"
           content="yoE_40oZzcBh2JK9YvgajdSoNwE2lvOqFX4PYMAVyIM"
-        />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-L42XYYXSN9"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-L42XYYXSN9');`,
-          }}
         />
         <Meta />
         <Links />
@@ -64,9 +45,12 @@ gtag('config', 'G-L42XYYXSN9');`,
 export default function App() {
   return (
     <LanguageProvider>
-      <ContactModalProvider>
-        <Outlet />
-      </ContactModalProvider>
+      {/* Google Analytics is loaded from here, and only after the visitor accepts. */}
+      <ConsentProvider>
+        <ContactModalProvider>
+          <Outlet />
+        </ContactModalProvider>
+      </ConsentProvider>
     </LanguageProvider>
   );
 }

@@ -4,7 +4,7 @@ import "../GalleryTeaser/GalleryTeaser.css";
 import "../EventsSection/EventsSection.css";
 import "./RoomSection.css";
 import { SectionHeader } from "../../ui/SectionHeader/SectionHeader";
-import { galleryEvents } from "~/data/gallery";
+import { galleryEvents, GALLERY_VISIBLE } from "~/data/gallery";
 import { events } from "~/data/events";
 import { useLang } from "~/i18n/LanguageContext";
 
@@ -26,26 +26,37 @@ export function RoomSection() {
           )
         }
         intro={t(
-          "The conversations, events, and people shaping the future of AI and quantum, with context on who was there and what we talked about.",
-          "Las conversaciones, eventos y personas que están dando forma al futuro de la IA y la computación cuántica, con contexto de quién estuvo y de qué hablamos.",
+          "Events and conversations on the future of AI and quantum that I have taken part in.",
+          "Eventos y conversaciones sobre el futuro de la IA y la computación cuántica en los que he participado.",
         )}
       />
 
       <div className="event-preview-grid">
-        {galleryEvents.map((ev) => (
-          <Link to={ev.to} className="event-preview-card" key={ev.to}>
-            <div className="ep-thumb" style={{ background: ev.gradient }}>
-              <span className="ep-year">{ev.year}</span>
-              {ev.image && <img src={ev.image} alt={ev.title} loading="lazy" />}
-            </div>
-            <div className="ep-info">
-              <div className="ep-label">{ev.label}</div>
-              <div className="ep-title">{ev.title}</div>
-              <div className="ep-sub">{ev.sub}</div>
-              <div className="ep-count">{ev.count}</div>
-            </div>
-          </Link>
-        ))}
+        {galleryEvents.map((ev) => {
+          const card = (
+            <>
+              <div className="ep-thumb" style={{ background: ev.gradient }}>
+                <span className="ep-year">{ev.year}</span>
+                {ev.image ? (
+                  <img src={ev.image} alt={ev.imageAlt} loading="lazy" />
+                ) : (
+                  <span className="ep-noimg" aria-hidden="true">{ev.title}</span>
+                )}
+              </div>
+              <div className="ep-info">
+                <div className="ep-label">{ev.label}</div>
+                <div className="ep-title">{ev.title}</div>
+                <div className="ep-sub">{ev.sub}</div>
+                <div className="ep-count">{ev.count}</div>
+              </div>
+            </>
+          );
+          return GALLERY_VISIBLE ? (
+            <Link to={ev.to} className="event-preview-card" key={ev.to}>{card}</Link>
+          ) : (
+            <div className="event-preview-card is-static" key={ev.to}>{card}</div>
+          );
+        })}
       </div>
 
       <p className="swipe-hint" aria-hidden="true">{t("Swipe for more →", "Desliza para ver más →")}</p>
@@ -63,9 +74,11 @@ export function RoomSection() {
             : t(`See all ${events.length} events`, `Ver los ${events.length} eventos`)}
           <span className={`room-chevron${open ? " is-open" : ""}`} aria-hidden="true" />
         </button>
-        <Link to="/gallery" className="btn-primary">
-          {t("View full photo diary →", "Ver el diario de fotos →")}
-        </Link>
+        {GALLERY_VISIBLE && (
+          <Link to="/gallery" className="btn-primary">
+            {t("View full photo diary →", "Ver el diario de fotos →")}
+          </Link>
+        )}
       </div>
 
       <div id="room-events" className="events-list room-events" hidden={!open}>

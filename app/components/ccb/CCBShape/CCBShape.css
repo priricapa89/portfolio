@@ -80,7 +80,6 @@
 .ccb-form textarea:focus {
   border-color: var(--pr-rose-deep);
   box-shadow: 0 0 0 3px rgba(156, 91, 78, 0.16);
-  outline: none;
 }
 .ccb-form textarea {
   min-height: 0;
@@ -164,6 +163,10 @@
   height: 17px;
   accent-color: var(--pr-rose-deep);
   flex: none;
+}
+.ccb-optin a {
+  color: var(--pr-rose-ink);
+  text-decoration: underline;
 }
 .ccb-form .ccb-optin label {
   font-weight: 400;
@@ -252,7 +255,7 @@
 .ccb-toast-close {
   background: none;
   border: 0;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 1.2rem;
   line-height: 1;
   padding: 2px 0 0 6px;

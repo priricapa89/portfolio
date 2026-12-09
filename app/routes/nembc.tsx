@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import "~/components/ccb/ccb.css";
 import "~/components/nembc/nembc.css";
 import { PricapaMark } from "~/components/ccb/PricapaMark/PricapaMark";
+import { LegalLinks } from "~/components/legal/LegalLinks";
 
 const PAGE_URL = "https://pricapa.com/nembc";
 const PAGE_TITLE = "NEMBC 2026 · The Architecture of AI-Native Work | PRICAPA";
@@ -88,7 +89,7 @@ export default function Nembc() {
       </a>
 
       <header className="nembc-nav">
-        <Link to="/" className="nembc-nav-brand" aria-label="PRICAPA home">
+        <Link to="/" className="nembc-nav-brand">
           <PricapaMark size={38} strapline="AI × Deep Tech × Community" />
         </Link>
         <nav aria-label="Site">
@@ -197,7 +198,7 @@ export default function Nembc() {
             </p>
           </div>
           <div>
-            <Link to="/" className="nembc-footer-brand" aria-label="PRICAPA home">
+            <Link to="/" className="nembc-footer-brand">
               <PricapaMark size={40} strapline="AI × Deep Tech × Community" />
             </Link>
           </div>
@@ -209,6 +210,8 @@ export default function Nembc() {
             Anthropic website.
           </p>
           <p>© {new Date().getFullYear()} Pricilla Ricapa. All rights reserved.</p>
+          <p>Contact: <a href="mailto:pricilla.ricapa@pricapa.com">pricilla.ricapa@pricapa.com</a></p>
+          <LegalLinks />
         </div>
       </footer>
     </div>

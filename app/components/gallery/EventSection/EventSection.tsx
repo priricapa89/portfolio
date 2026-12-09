@@ -7,16 +7,16 @@ export function EventSection({ event, onZoom }: { event: GalleryFullEvent; onZoo
   return (
     <section className="ev" id={event.id}>
       <div className="ev-date">{event.date}</div>
-      <div className="ev-title">{event.title}</div>
+      <h2 className="ev-title">{event.title}</h2>
       <p className="ev-desc">{event.desc}</p>
 
       {event.venues ? (
         event.venues.map((venue) => (
           <VenueBlock key={venue.id || venue.badge} venue={venue} onZoom={onZoom} />
         ))
-      ) : (
-        <PhotoGrid photos={event.photos ?? []} onZoom={onZoom} />
-      )}
+      ) : event.photos?.length ? (
+        <PhotoGrid photos={event.photos} onZoom={onZoom} />
+      ) : null}
     </section>
   );
 }

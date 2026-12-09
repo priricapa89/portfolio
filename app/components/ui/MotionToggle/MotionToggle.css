@@ -1,0 +1,43 @@
+.motion-toggle {
+  font: 500 0.75rem "DM Sans", sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid var(--teal);
+  border-radius: 40px;
+  padding: 0 14px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+/* Paused: banners stop and lay out in full, so nothing is stuck off screen. */
+html.motion-paused .logo-marquee-track,
+html.motion-paused .ticker {
+  animation: none !important;
+  flex-wrap: wrap;
+  width: auto;
+  justify-content: center;
+}
+html.motion-paused .logo-marquee-window {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html.motion-paused .logo-marquee-track > li[aria-hidden="true"],
+html.motion-paused .ticker > [aria-hidden="true"] {
+  display: none;
+}
+html.motion-paused .svc-hint-dot,
+html.motion-paused .svc-cta.is-hinting::after,
+html.motion-paused .nav-featured-dot,
+html.motion-paused .nav-featured .nav-featured-text,
+html.motion-paused .ab .scrollcue::after,
+html.motion-paused .ab .hub .halo,
+html.motion-paused .ab .hint::before {
+  animation-play-state: paused !important;
+}
+
+/* People who ask for less motion already get a still page. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+}

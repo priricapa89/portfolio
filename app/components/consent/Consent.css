@@ -1,0 +1,67 @@
+.consent {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  /* Above the page and top bar, below the contact pop-up. */
+  z-index: 400;
+  width: min(260px, calc(100vw - 24px));
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid rgba(143, 82, 70, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(33, 30, 28, 0.12);
+  padding: 10px 12px;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.consent p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.consent a {
+  color: var(--purple);
+  text-decoration: underline;
+}
+.consent .consent-state {
+  margin-top: 4px;
+  color: var(--gray);
+}
+.consent-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+/* Both choices look the same on purpose. */
+.consent-actions button {
+  flex: 1;
+  font: 600 0.74rem "DM Sans", sans-serif;
+  padding: 5px 8px;
+  min-height: 28px;
+  border-radius: 40px;
+  border: 1px solid var(--purple);
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+}
+.consent-actions button:hover {
+  background: var(--bg2);
+}
+.cookie-settings-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Keeps the focused control from hiding behind the banner. */
+html.has-consent-banner {
+  scroll-padding-bottom: 130px;
+}
+html.has-consent-banner body {
+  padding-bottom: 110px;
+}

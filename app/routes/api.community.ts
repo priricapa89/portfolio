@@ -5,6 +5,7 @@ import {
   INTEREST_OPTIONS,
   MEET_OPTIONS,
 } from "~/data/claude-community";
+import { clean, cleanLine, escapeHtml, isEmail, sheetSafe } from "~/utils/forms.server";
 
 /**
  * Claude Community Boston interest form handler.
@@ -28,12 +29,6 @@ const EXPERIENCE_SET = new Set<string>(EXPERIENCE_LEVELS);
 const INTEREST_SET = new Set<string>(INTEREST_OPTIONS);
 const MEET_SET = new Set<string>(MEET_OPTIONS);
 
-const MAX_LEN = 2000;
-
-function clean(value: FormDataEntryValue | null, max = MAX_LEN) {
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
-
 function pickAll(
   formData: FormData,
   field: string,
@@ -45,18 +40,6 @@ function pickAll(
     .map((value) => clean(value, 60))
     .filter((value) => allowed.has(value))
     .slice(0, cap);
-}
-
-function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) && value.length <= 254;
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 function row(label: string, value: string) {
@@ -83,10 +66,12 @@ export async function action({ request }: ActionFunctionArgs) {
     return { success: true };
   }
 
-  const fullName = clean(formData.get("fullName"), 120);
-  const email = clean(formData.get("email"), 254);
+  // Only name, email and consent are required. Everything else is the visitor's choice.
+  const fullName = cleanLine(formData.get("fullName"));
+  const email = cleanLine(formData.get("email"), 254);
   const building = clean(formData.get("building"));
-  const experience = clean(formData.get("experience"), 60);
+  const experienceInput = clean(formData.get("experience"), 60);
+  const experience = EXPERIENCE_SET.has(experienceInput) ? experienceInput : "";
   const futureEvent = clean(formData.get("futureEvent"));
   const contribute = clean(formData.get("contribute"));
   const exploring = clean(formData.get("exploring"));
@@ -94,23 +79,16 @@ export async function action({ request }: ActionFunctionArgs) {
   const meet = pickAll(formData, "meet", MEET_SET);
   const updates = clean(formData.get("updates"), 10) === "yes";
 
-  if (!fullName || !email || !building || !futureEvent) {
-    return {
-      success: false,
-      error:
-        "Please add your name, email, what you're building, and what you'd like to see at a future event.",
-    };
+  if (!fullName || !email) {
+    return { success: false, error: "Please add your name and email." };
   }
   if (!isEmail(email)) {
     return { success: false, error: "That email address doesn't look right." };
   }
-  if (!EXPERIENCE_SET.has(experience)) {
-    return { success: false, error: "Please pick an experience level." };
-  }
-  if (interests.length === 0) {
+  if (formData.get("consent") !== "yes") {
     return {
       success: false,
-      error: "Please pick at least one thing you'd like to learn or explore.",
+      error: "Please tick the consent box so your answers can be saved.",
     };
   }
 
@@ -141,7 +119,9 @@ export async function action({ request }: ActionFunctionArgs) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           token: process.env.COMMUNITY_SHEETS_TOKEN ?? "",
-          ...submission,
+          ...Object.fromEntries(
+            Object.entries(submission).map(([key, value]) => [key, sheetSafe(value)]),
+          ),
         }),
       });
       sheetOk = response.ok;
@@ -161,7 +141,7 @@ export async function action({ request }: ActionFunctionArgs) {
         from: "Claude Community Boston <onboarding@resend.dev>",
         to: NOTIFY_TO,
         replyTo: email,
-        subject: `Community interest — ${fullName}${updates ? " (wants updates)" : ""}`,
+        subject: `Community interest: ${fullName}${updates ? " (wants updates)" : ""}`,
         html: `
           <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#211e1c;">
             <div style="background:linear-gradient(135deg,#8a4b3c,#c68f71);padding:26px 30px;border-radius:12px 12px 0 0;">
@@ -180,6 +160,7 @@ export async function action({ request }: ActionFunctionArgs) {
                 ${row("Currently exploring", exploring)}
                 ${row("Wants to meet", submission.meet)}
                 ${row("Wants updates", submission.updates)}
+                ${row("Consent to keep details", `Agreed on ${submission.submittedAt}`)}
               </table>
               <p style="margin:22px 0 0;font-size:12px;color:#8d817a;">
                 Reply directly to this email to reach ${escapeHtml(fullName)}.
@@ -203,7 +184,7 @@ export async function action({ request }: ActionFunctionArgs) {
     return {
       success: false,
       error:
-        "Something went wrong saving your answers. Please email pricilla@pricapa.com and I'll add you.",
+        "Something went wrong saving your answers. Please email pricilla.ricapa@pricapa.com and I'll add you.",
     };
   }
 

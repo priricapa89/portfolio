@@ -21,8 +21,6 @@ export function CCBShape() {
   const submitting = fetcher.state !== "idle";
   const submitted = fetcher.data?.success === true;
   const serverError = fetcher.data?.error;
-  const [interestCount, setInterestCount] = useState(0);
-  const [interestError, setInterestError] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const successRef = useRef<HTMLDivElement>(null);
 
@@ -33,18 +31,6 @@ export function CCBShape() {
     const timer = setTimeout(() => setShowToast(false), 6000);
     return () => clearTimeout(timer);
   }, [submitted]);
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    const form = event.currentTarget;
-    const checked = form.querySelectorAll<HTMLInputElement>(
-      'input[name="interests"]:checked',
-    ).length;
-    if (checked === 0) {
-      event.preventDefault();
-      setInterestError(true);
-      form.querySelector<HTMLInputElement>('input[name="interests"]')?.focus();
-    }
-  }
 
   const toast = (
     <div
@@ -62,7 +48,7 @@ export function CCBShape() {
           strokeLinejoin="round"
         />
       </svg>
-      <span>Thanks — your response is in.</span>
+      <span>Thanks, your response is in.</span>
       <button
         type="button"
         className="ccb-toast-close"
@@ -130,9 +116,8 @@ export function CCBShape() {
           method="post"
           action="/api/community"
           className="ccb-form"
-          onSubmit={handleSubmit}
         >
-          {/* honeypot — hidden from people, tempting to bots */}
+          {/* honeypot: hidden from people, tempting to bots */}
           <div className="ccb-hp" aria-hidden="true">
             <label htmlFor="ccb-company">Company</label>
             <input
@@ -167,12 +152,14 @@ export function CCBShape() {
             </div>
           </div>
 
+          <p className="ccb-form-divider">Everything below is optional</p>
+
           <div className="ccb-field">
             <label htmlFor="ccb-building">
               What are you currently building or experimenting with using
               Claude?
             </label>
-            <textarea id="ccb-building" name="building" rows={4} required />
+            <textarea id="ccb-building" name="building" rows={4} />
           </div>
 
           <fieldset className="ccb-fieldset">
@@ -189,7 +176,6 @@ export function CCBShape() {
                       id={id}
                       name="experience"
                       value={level}
-                      required={i === 0}
                     />
                     <label htmlFor={id}>{level}</label>
                   </div>
@@ -211,21 +197,12 @@ export function CCBShape() {
                       id={id}
                       name="interests"
                       value={topic}
-                      onChange={(e) => {
-                        setInterestCount((c) => c + (e.target.checked ? 1 : -1));
-                        setInterestError(false);
-                      }}
                     />
                     <label htmlFor={id}>{topic}</label>
                   </div>
                 );
               })}
             </div>
-            {interestError && interestCount === 0 && (
-              <p className="ccb-field-error" role="alert">
-                Pick at least one, so I know what to build the session around.
-              </p>
-            )}
           </fieldset>
 
           <div className="ccb-field">
@@ -242,11 +219,8 @@ export function CCBShape() {
               name="futureEvent"
               rows={6}
               aria-describedby="ccb-future-hint"
-              required
             />
           </div>
-
-          <p className="ccb-form-divider">Optional, but useful</p>
 
           <div className="ccb-field">
             <label htmlFor="ccb-contribute">
@@ -291,6 +265,18 @@ export function CCBShape() {
             <label htmlFor="ccb-updates">
               Yes, I&apos;d like to receive updates from Pricilla about future
               Claude Community Boston events and community activities.
+            </label>
+          </div>
+
+          <div className="ccb-optin">
+            <input type="checkbox" id="ccb-consent" name="consent" value="yes" required />
+            <label htmlFor="ccb-consent">
+              I agree that Pricilla Ricapa may keep what I send here to plan
+              community events, as described in the{" "}
+              <a href="/privacy" target="_blank" rel="noopener">
+                privacy policy (opens in a new tab)
+              </a>
+              . (Required)
             </label>
           </div>
 

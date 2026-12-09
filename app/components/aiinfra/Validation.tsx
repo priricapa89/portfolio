@@ -2,8 +2,8 @@ import { COLLAB_AREAS, COLLAB_PEOPLE, VALIDATION, VALIDATION_LABEL } from "~/dat
 import { Reveal } from "./primitives";
 
 const REVIEW_MAIL =
-  "mailto:pricilla@pricapa.com?subject=Independent%20review%3A%20Orbital%20AI%20Infrastructure";
-const COLLAB_MAIL = "mailto:pricilla@pricapa.com?subject=Collaboration%3A%20AI%20Infrastructure%20research";
+  "mailto:pricilla.ricapa@pricapa.com?subject=Independent%20review%3A%20Orbital%20AI%20Infrastructure";
+const COLLAB_MAIL = "mailto:pricilla.ricapa@pricapa.com?subject=Collaboration%3A%20AI%20Infrastructure%20research";
 
 /** Statuses come from industry.ts and are never set to "validated" without a completed outside review. */
 export function ValidationRoadmap() {
@@ -76,7 +76,7 @@ export function Collaborate() {
       </div>
       <Reveal className="aii-collab-cta">
         <a className="aii-btn aii-btn-primary" href={COLLAB_MAIL}>
-          pricilla@pricapa.com <span className="aii-arrow" aria-hidden="true">→</span>
+          pricilla.ricapa@pricapa.com <span className="aii-arrow" aria-hidden="true">→</span>
         </a>
       </Reveal>
     </div>

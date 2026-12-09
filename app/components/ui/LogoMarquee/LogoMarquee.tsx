@@ -1,4 +1,5 @@
 import "./LogoMarquee.css";
+import { MotionToggle } from "../MotionToggle/MotionToggle";
 
 export interface MarqueeItem {
   name: string;
@@ -39,6 +40,7 @@ export function LogoMarquee({ label, note, items, duration = 40 }: LogoMarqueePr
       <div className="logo-marquee-head">
         <span className="logo-marquee-label">{label}</span>
         {note && <span className="logo-marquee-note">{note}</span>}
+        <MotionToggle />
       </div>
       <div className="logo-marquee-window">
         <ul className="logo-marquee-track" style={{ animationDuration: `${duration}s` }}>

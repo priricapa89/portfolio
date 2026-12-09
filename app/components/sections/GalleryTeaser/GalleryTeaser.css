@@ -202,3 +202,26 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Shown when an event has no photo we have the right to use. */
+.ep-noimg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* Cards that are not links should not react like links. */
+.event-preview-card.is-static,
+.event-preview-card.is-static:hover {
+  cursor: default;
+  transform: none;
+}

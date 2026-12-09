@@ -151,7 +151,7 @@ export function EconomicsBlock() {
         <p className="aii-eyebrow">A thesis, not a model</p>
         <p className="aii-time-q">Whether orbit can compete on cost is an open question.</p>
         <p className="aii-time-text">
-          This page does not contain an economic model. The analyses above are the evidence, and BCG and Bain find that orbit costs more today. The economics here is a thesis. To discuss it, <a href="mailto:pricilla@pricapa.com?subject=Economics%3A%20Orbital%20AI%20Infrastructure">contact me</a>.
+          This page does not contain an economic model. The analyses above are the evidence, and BCG and Bain find that orbit costs more today. The economics here is a thesis. To discuss it, <a href="mailto:pricilla.ricapa@pricapa.com?subject=Economics%3A%20Orbital%20AI%20Infrastructure">contact me</a>.
         </p>
       </Reveal>
     </div>

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import "./Footer.css";
 import { useLang } from "~/i18n/LanguageContext";
+import { LegalLinks } from "~/components/legal/LegalLinks";
 
 export function Footer() {
   const { t } = useLang();
@@ -16,8 +17,8 @@ export function Footer() {
               "Estrategia y asesoría independiente. Boston.",
             )}
           </p>
-          <a className="footer-mail" href="mailto:pricilla@pricapa.com">
-            pricilla@pricapa.com
+          <a className="footer-mail" href="mailto:pricilla.ricapa@pricapa.com">
+            pricilla.ricapa@pricapa.com
           </a>
         </div>
         <div className="footer-col">
@@ -59,6 +60,13 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bar">
+        <p>
+          {t(
+            "Pricapa is the independent advisory practice of Pricilla Ricapa, Boston, Massachusetts, USA.",
+            "Pricapa es la práctica independiente de asesoría de Pricilla Ricapa, Boston, Massachusetts, EE. UU.",
+          )}
+        </p>
+        <LegalLinks />
         <span>© 2026 Pricapa</span>
       </div>
     </footer>

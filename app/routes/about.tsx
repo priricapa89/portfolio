@@ -4,6 +4,7 @@ import { Nav } from "~/components/layout/Nav/Nav";
 import { Footer } from "~/components/layout/Footer/Footer";
 import { useContactModal } from "~/components/ui/ContactModal/ContactModalContext";
 import { ABOUT_HTML } from "~/components/about/markup";
+import { MotionToggle } from "~/components/ui/MotionToggle/MotionToggle";
 import { initAbout } from "~/components/about/initAbout";
 // Linked only while /about is open, so these styles never reach other pages.
 import aboutCss from "~/components/about/about.css?url";
@@ -14,10 +15,6 @@ const PAGE_DESCRIPTION =
   "Pricilla Ricapa is an economist and AI strategist from La Oroya, Peru, based in Boston. Her work connects AI strategy, capital, deep tech, community and human potential.";
 
 export const links: Route.LinksFunction = () => [
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap",
-  },
   { rel: "stylesheet", href: aboutCss },
   { rel: "preload", as: "image", href: "/about/hero-clean.jpg" },
 ];
@@ -42,7 +39,7 @@ const AboutBody = memo(function AboutBody({ contact }: { contact: { current: () 
     if (!ref.current) return;
     return initAbout(ref.current, { openContact: () => contact.current() });
   }, [contact]);
-  return <main ref={ref} className="ab" dangerouslySetInnerHTML={{ __html: ABOUT_HTML }} />;
+  return <main id="main" ref={ref} className="ab" dangerouslySetInnerHTML={{ __html: ABOUT_HTML }} />;
 });
 
 export default function About() {
@@ -54,6 +51,7 @@ export default function About() {
     <>
       <Nav />
       <AboutBody contact={contact} />
+      <MotionToggle className="ab-motion" />
       <div className="ab-foot">
         <Footer />
       </div>

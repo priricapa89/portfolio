@@ -53,13 +53,13 @@ export const ABOUT_HTML = `
     </div>
     <div class="wrapx lower rv d2">
       <div class="carousel" id="carousel">
-        <div class="loc"><div class="pic" style="background-image:url(/about/origins.jpg)"></div><div class="txt"><b>La Oroya</b><span>Where it began</span></div></div>
+        <div class="loc"><div class="pic" role="img" aria-label="Illustration of a mountain town in an Andean valley at sunrise" style="background-image:url(/about/origins.jpg)"></div><div class="txt"><b>La Oroya</b><span>Where it began</span></div></div>
         <div class="loc"><div class="route"></div><div class="txt"><b>Lima</b><span>Economics at Universidad de Lima, then banking, credit ratings and investor relations</span></div></div>
         <div class="loc"><div class="route"></div><div class="txt"><b>California</b><span>2015: postgraduate in finance and accounting, University of La Verne. Later, enterprise AI strategy at Lumentum</span></div></div>
         <div class="loc"><div class="route"></div><div class="txt"><b>Italy</b><span>2016: executive program in business strategy and marketing management, CUOA Business School</span></div></div>
         <div class="loc"><div class="route"></div><div class="txt"><b>Rochester</b><span>STEM MBA at Simon Business School</span></div></div>
-        <div class="loc"><div class="pic" style="background-image:url(/about/place-boston.jpg);background-position:center 30%"></div><div class="txt"><b>Boston</b><span>Home base: my advisory practice and Claude Community Boston</span></div></div>
-        <div class="loc"><div class="pic" style="background-image:url(/about/davos.jpg);background-position:center 22%"></div><div class="txt"><b>Davos</b><span>World Economic Forum week, January 2025</span></div></div>
+        <div class="loc"><div class="pic" role="img" aria-label="Pricilla smiling beside a large handmade globe" style="background-image:url(/about/place-boston.jpg);background-position:center 30%"></div><div class="txt"><b>Boston</b><span>Home base: my advisory practice and Claude Community Boston</span></div></div>
+        <div class="loc"><div class="pic" role="img" aria-label="Pricilla in Davos" style="background-image:url(/about/davos.jpg);background-position:center 22%"></div><div class="txt"><b>Davos</b><span>World Economic Forum week, January 2025</span></div></div>
       </div>
     </div>
   </div>

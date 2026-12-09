@@ -36,7 +36,7 @@ export default function Engagements({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <Nav />
-      <main style={{ paddingTop: 68 }}>
+      <main id="main" style={{ paddingTop: 68 }}>
         <section className="services eng-page">
           <Link className="eng-back" to="/#services">
             {t("← All engagements", "← Todas las opciones")}
@@ -44,7 +44,7 @@ export default function Engagements({ loaderData }: Route.ComponentProps) {
           <p className="eng-kicker">0{loaderData.index + 1}</p>
           <h1 className="eng-title">{t(...cat.title)}</h1>
           <p className="eng-lead">{t(...cat.line)}</p>
-          <EngagementPanel category={cat} />
+          <EngagementPanel category={cat} headingAs="h2" />
           <div className="eng-others">
             {CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => (
               <Link key={c.slug} to={`/engagements/${c.slug}`}>

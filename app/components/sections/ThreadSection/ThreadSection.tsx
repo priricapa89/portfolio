@@ -80,7 +80,7 @@ export function ThreadSection() {
         <div className="thread-photo">
           <img
             src="/IIA-04-15-2025 - Profilepic.JPG"
-            alt="Pricilla Ricapa"
+            alt="Portrait of Pricilla Ricapa smiling with her arms crossed"
             loading="lazy"
           />
         </div>
