@@ -28,7 +28,7 @@ export const PRIVACY: LegalDoc = {
   slug: "privacy",
   title: ["Privacy policy", "Política de privacidad"],
   description: "What pricapa.com collects, why, who handles it and how to have it deleted.",
-  updated: EFFECTIVE,
+  updated: ["December 9, 2026", "9 de diciembre de 2026"],
   intro: [
     `Pricapa is the name Pricilla Ricapa uses for her independent advisory practice in Boston, Massachusetts, United States. This policy covers pricapa.com, including the PriFit and Claude Community Boston pages. I am responsible for the information described here. You can reach me at ${MAIL}.`,
     `Pricapa es el nombre que Pricilla Ricapa usa para su práctica independiente de asesoría en Boston, Massachusetts, Estados Unidos. Esta política cubre pricapa.com, incluidas las páginas de PriFit y Claude Community Boston. Soy responsable de la información descrita aquí. Puedes escribirme a ${MAIL}.`,
@@ -116,6 +116,10 @@ export const PRIVACY: LegalDoc = {
           list: [
             ["Netlify hosts the site.", "Netlify aloja el sitio."],
             ["Resend delivers form messages to my inbox.", "Resend entrega los mensajes de los formularios en mi correo."],
+            [
+              "Cloudflare Turnstile checks that the contact and waitlist forms are sent by a person, not a bot. It runs only on pages with those forms.",
+              "Cloudflare Turnstile comprueba que los formularios de contacto y de lista de espera los envía una persona y no un bot. Solo funciona en las páginas con esos formularios.",
+            ],
             [
               "Google provides the inbox those messages arrive in, the spreadsheet that keeps community form answers, and Analytics if you accept it.",
               "Google provee el correo donde llegan esos mensajes, la hoja de cálculo donde se guardan las respuestas del formulario de la comunidad y Analytics si la aceptas.",
