@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useFetcher } from "react-router";
 import { useLang } from "~/i18n/LanguageContext";
+import { Turnstile, useTurnstileSiteKey } from "../Turnstile/Turnstile";
 
 interface ContactActionData {
   success?: boolean;
@@ -28,11 +29,25 @@ interface ContactFormProps {
 /** The one contact form, used on the home page and in the pop-up. */
 export function ContactForm({ idPrefix, className, groupClass, sentClass, errorClass }: ContactFormProps) {
   const fetcher = useFetcher<ContactActionData>();
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const turnstileSiteKey = useTurnstileSiteKey();
+  const openedAt = useRef<number | null>(null);
+  const elapsedRef = useRef<HTMLInputElement>(null);
   const submitted = fetcher.data?.success === true;
   const submitting = fetcher.state !== "idle";
   const sentRef = useRef<HTMLDivElement>(null);
   const id = (name: string) => `${idPrefix}-${name}`;
+
+  // Start the clock once the form is on screen; the server drops sends that come too fast.
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+
+  function onSubmit() {
+    if (elapsedRef.current && openedAt.current !== null) {
+      elapsedRef.current.value = String(Date.now() - openedAt.current);
+    }
+  }
 
   // The send button disappears on success, so move focus to the confirmation.
   useEffect(() => {
@@ -40,10 +55,14 @@ export function ContactForm({ idPrefix, className, groupClass, sentClass, errorC
   }, [submitted]);
 
   return (
-    <fetcher.Form method="post" action="/api/contact" className={className}>
+    <fetcher.Form method="post" action="/api/contact" className={className} onSubmit={onSubmit}>
+      {/* Traps for bots: off screen, hidden from screen readers and skipped by Tab. */}
       <div className="form-hp" aria-hidden="true">
         <input type="text" name="hp_field" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id("website")}>Website</label>
+        <input type="text" id={id("website")} name="website" tabIndex={-1} autoComplete="off" />
       </div>
+      <input type="hidden" name="form_elapsed" ref={elapsedRef} defaultValue="" />
       <div className={groupClass}>
         <label htmlFor={id("name")}>{t("Name", "Nombre")}</label>
         <input type="text" id={id("name")} name="name" autoComplete="name" maxLength={120} required />
@@ -77,6 +96,14 @@ export function ContactForm({ idPrefix, className, groupClass, sentClass, errorC
           .
         </label>
       </div>
+      {turnstileSiteKey && !submitted && (
+        <Turnstile
+          siteKey={turnstileSiteKey}
+          lang={lang}
+          resetSignal={fetcher.data?.error ? fetcher.data : undefined}
+          className="form-turnstile"
+        />
+      )}
       {fetcher.data?.error && (
         <p className={errorClass} role="alert">
           {t(fetcher.data.error, fetcher.data.errorEs ?? fetcher.data.error)}

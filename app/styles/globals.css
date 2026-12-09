@@ -235,6 +235,10 @@ footer :focus-visible,
 }
 
 /* ── FORM CONSENT AND HONEYPOT ── */
+/* Cloudflare Turnstile check: keeps its space so the button does not jump when it loads. */
+.form-turnstile {
+  min-height: 65px;
+}
 .form-consent {
   display: flex;
   align-items: flex-start;

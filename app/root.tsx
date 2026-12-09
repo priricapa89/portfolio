@@ -12,6 +12,17 @@ import "./app.css";
 import { ContactModalProvider } from "~/components/ui/ContactModal/ContactModalContext";
 import { LanguageProvider } from "~/i18n/LanguageContext";
 import { ConsentProvider } from "~/components/consent/ConsentContext";
+import { turnstileSiteKey } from "~/utils/antispam.server";
+
+/** Only the public Turnstile site key leaves the server; it is null until both keys are set. */
+export function loader() {
+  return { turnstileSiteKey: turnstileSiteKey() };
+}
+
+// The key only changes on a new deploy, so there is no need to reload it on every navigation.
+export function shouldRevalidate() {
+  return false;
+}
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/png", href: "/favicon.png" },
