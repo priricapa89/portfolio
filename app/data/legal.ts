@@ -22,18 +22,46 @@ export interface LegalDoc {
 export const CONTACT_EMAIL = "pricilla.ricapa@pricapa.com";
 
 const EFFECTIVE: Pair = ["December 8, 2026", "8 de diciembre de 2026"];
+// Privacy and terms changed on this date (added "Who is behind Pricapa").
+const NAME_UPDATE: Pair = ["December 9, 2026", "9 de diciembre de 2026"];
 const MAIL = `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})`;
+
+// Shared by the privacy policy and the terms, so the two always say the same thing.
+const WHO_IS_BEHIND: { heading: Pair; blocks: Block[] } = {
+  heading: ["Who is behind Pricapa", "Quién está detrás de Pricapa"],
+  blocks: [
+    {
+      p: [
+        "Pricapa is a short form of the name I go by, Pricilla Ricapa: the first letter of Pricilla and my surname, P and Ricapa. It is not a corporation, a limited liability company or any other separate legal entity.",
+        "Pricapa es una forma corta del nombre con el que me presento, Pricilla Ricapa: la primera letra de Pricilla y mi apellido, P y Ricapa. No es una corporación, una sociedad de responsabilidad limitada ni otra entidad legal separada.",
+      ],
+    },
+    {
+      p: [
+        "I am an individual and the sole owner of this independent advisory practice. Anyone who deals with Pricapa, on this site, in a proposal or on an invoice, is dealing with me, Pricilla Ricapa. I sign agreements and send invoices with my full legal name.",
+        "Soy una persona natural y la única dueña de esta práctica independiente de asesoría. Quien trate con Pricapa, en este sitio, en una propuesta o en una factura, trata conmigo, Pricilla Ricapa. Firmo los acuerdos y envío las facturas con mi nombre legal completo.",
+      ],
+    },
+    {
+      p: [
+        "If this changes, for example if I set up a company, I will update this page first.",
+        "Si esto cambia, por ejemplo si creo una empresa, actualizaré esta página antes.",
+      ],
+    },
+  ],
+};
 
 export const PRIVACY: LegalDoc = {
   slug: "privacy",
   title: ["Privacy policy", "Política de privacidad"],
   description: "What pricapa.com collects, why, who handles it and how to have it deleted.",
-  updated: EFFECTIVE,
+  updated: NAME_UPDATE,
   intro: [
-    `Pricapa is the name Pricilla Ricapa uses for her independent advisory practice in Boston, Massachusetts, United States. This policy covers pricapa.com, including the PriFit and Claude Community Boston pages. I am responsible for the information described here. You can reach me at ${MAIL}.`,
-    `Pricapa es el nombre que Pricilla Ricapa usa para su práctica independiente de asesoría en Boston, Massachusetts, Estados Unidos. Esta política cubre pricapa.com, incluidas las páginas de PriFit y Claude Community Boston. Soy responsable de la información descrita aquí. Puedes escribirme a ${MAIL}.`,
+    `Pricapa is the short form of my name, Pricilla Ricapa. I run this independent advisory practice from Boston, Massachusetts, United States. This policy covers pricapa.com, including the PriFit and Claude Community Boston pages. I am responsible for the information described here. You can reach me at ${MAIL}.`,
+    `Pricapa es la forma corta de mi nombre, Pricilla Ricapa. Dirijo esta práctica independiente de asesoría desde Boston, Massachusetts, Estados Unidos. Esta política cubre pricapa.com, incluidas las páginas de PriFit y Claude Community Boston. Soy responsable de la información descrita aquí. Puedes escribirme a ${MAIL}.`,
   ],
   sections: [
+    WHO_IS_BEHIND,
     {
       heading: ["What I collect", "Qué recojo"],
       blocks: [
@@ -314,12 +342,13 @@ export const TERMS: LegalDoc = {
   slug: "terms",
   title: ["Terms and conditions", "Términos y condiciones"],
   description: "The terms that apply to using pricapa.com.",
-  updated: EFFECTIVE,
+  updated: NAME_UPDATE,
   intro: [
-    "Pricapa is the name Pricilla Ricapa uses for her independent advisory practice in Boston, Massachusetts. These terms apply when you use pricapa.com. If you do not agree with them, please do not use the site.",
-    "Pricapa es el nombre que Pricilla Ricapa usa para su práctica independiente de asesoría en Boston, Massachusetts. Estos términos se aplican cuando usas pricapa.com. Si no estás de acuerdo, no uses el sitio.",
+    "Pricapa is the short form of my name, Pricilla Ricapa. I run this independent advisory practice from Boston, Massachusetts. These terms apply when you use pricapa.com. If you do not agree with them, please do not use the site.",
+    "Pricapa es la forma corta de mi nombre, Pricilla Ricapa. Dirijo esta práctica independiente de asesoría desde Boston, Massachusetts. Estos términos se aplican cuando usas pricapa.com. Si no estás de acuerdo, no uses el sitio.",
   ],
   sections: [
+    WHO_IS_BEHIND,
     {
       heading: ["Information, not professional advice", "Información, no asesoría profesional"],
       blocks: [
