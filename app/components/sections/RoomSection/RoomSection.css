@@ -38,6 +38,143 @@
   margin-top: 36px;
 }
 
+/* Four across on wide screens: three events with photos and the "all events" card. */
+@media (min-width: 961px) {
+  .room .event-preview-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+}
+
+/* The "all events" card: her photo by the river, with the number written in the sky. */
+.room .event-preview-card.ep-more {
+  position: relative;
+  display: block;
+  min-height: 380px;
+  padding: 0;
+  border: 0;
+  background: #31507f;
+  color: #fff;
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+}
+.ep-more-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 40%;
+  z-index: -2;
+  transition: transform 0.6s ease;
+}
+.ep-more:hover .ep-more-img {
+  transform: scale(1.04);
+}
+.ep-more-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(12, 28, 60, 0.55) 0%, rgba(12, 28, 60, 0.18) 34%, rgba(12, 28, 60, 0) 48%),
+    linear-gradient(0deg, rgba(28, 14, 9, 0.78) 0%, rgba(28, 14, 9, 0) 34%);
+}
+.ep-more-top {
+  position: absolute;
+  top: 7%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-shadow: 0 2px 18px rgba(12, 28, 60, 0.55);
+}
+.ep-more-num {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(3.8rem, 6vw, 5rem);
+  line-height: 1;
+}
+.ep-more-word {
+  font: 500 0.78rem "DM Mono", monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ep-more-cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  font: 600 0.92rem "DM Sans", sans-serif;
+}
+.ep-more:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+
+/* More from the room: a plain photo grid. */
+.room-more-h {
+  margin: 44px 0 16px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-align: center;
+}
+.room-more {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.room-photo {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--bg2);
+  box-shadow: var(--shadow-sm);
+}
+.room-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.room-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 36px 16px 14px;
+  color: #fff;
+  background: linear-gradient(0deg, rgba(28, 14, 9, 0.78), rgba(28, 14, 9, 0));
+}
+.room-photo figcaption strong {
+  font: 600 0.92rem "DM Sans", sans-serif;
+}
+.room-photo figcaption span {
+  font: 500 0.68rem "DM Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+@media (max-width: 700px) {
+  .room-more {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .room-more-h {
+    margin-top: 30px;
+  }
+}
+
 /* Phone: event cards become a swipeable row */
 .swipe-hint {
   display: none;
@@ -62,6 +199,14 @@
     flex: 0 0 78%;
     scroll-snap-align: start;
   }
+  .room .event-preview-card.ep-more {
+    flex: 0 0 62%;
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+  }
+  .ep-more-num {
+    font-size: 4.2rem;
+  }
   .swipe-hint {
     display: block;
     margin-top: 2px;
@@ -74,5 +219,14 @@
   }
   .room-actions {
     margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-more-img {
+    transition: none;
+  }
+  .ep-more:hover .ep-more-img {
+    transform: none;
   }
 }

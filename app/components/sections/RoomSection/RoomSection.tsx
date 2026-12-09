@@ -6,12 +6,25 @@ import "./RoomSection.css";
 import { SectionHeader } from "../../ui/SectionHeader/SectionHeader";
 import { galleryEvents, GALLERY_VISIBLE } from "~/data/gallery";
 import { events } from "~/data/events";
+import { ROOM_PHOTOS } from "~/data/room-photos";
 import { useLang } from "~/i18n/LanguageContext";
+
+// Only events with a photo get a card. The rest are in the full list.
+const PHOTO_EVENTS = galleryEvents.filter((ev) => ev.image).slice(0, 3);
 
 /** Photos and the event list in one section. Replaces GalleryTeaser + EventsSection on the home page. */
 export function RoomSection() {
   const [open, setOpen] = useState(false);
   const { t, lang } = useLang();
+
+  // The last card in the phone swipe row opens the full list and brings it into view.
+  const showAll = () => {
+    setOpen(true);
+    window.setTimeout(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("room-events")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }, 60);
+  };
 
   return (
     <section className="gallery room" id="events">
@@ -32,7 +45,7 @@ export function RoomSection() {
       />
 
       <div className="event-preview-grid">
-        {galleryEvents.map((ev) => {
+        {PHOTO_EVENTS.map((ev) => {
           const card = (
             <>
               <div className="ep-thumb" style={{ background: ev.gradient }}>
@@ -57,9 +70,53 @@ export function RoomSection() {
             <div className="event-preview-card is-static" key={ev.to}>{card}</div>
           );
         })}
+        <button
+          type="button"
+          className="event-preview-card ep-more"
+          aria-expanded={open}
+          aria-controls="room-events"
+          onClick={showAll}
+        >
+          <img
+            className="ep-more-img"
+            src="/events/boston-river-railing.webp"
+            alt=""
+            width={1050}
+            height={1400}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="ep-more-scrim" aria-hidden="true" />
+          <span className="ep-more-top">
+            <span className="ep-more-num">{events.length}</span>
+            <span className="ep-more-word">{t("events", "eventos")}</span>
+          </span>
+          <span className="ep-more-cta">
+            {t("See them all", "Ver todos")} <span aria-hidden="true">→</span>
+          </span>
+        </button>
       </div>
 
       <p className="swipe-hint" aria-hidden="true">{t("Swipe for more →", "Desliza para ver más →")}</p>
+
+      <h3 className="room-more-h">{t("More from the room", "Más desde la sala")}</h3>
+      <div className="room-more">
+        {ROOM_PHOTOS.map((ph) => (
+          <figure className="room-photo" key={ph.src}>
+            <img
+              src={ph.src}
+              alt={t(...ph.alt)}
+              loading="lazy"
+              decoding="async"
+              style={ph.pos ? { objectPosition: ph.pos } : undefined}
+            />
+            <figcaption>
+              <strong>{ph.title}</strong>
+              {ph.place && <span>{ph.place}</span>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
 
       <div className="room-actions">
         <button

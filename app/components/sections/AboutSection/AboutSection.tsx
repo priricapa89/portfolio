@@ -40,12 +40,12 @@ export function AboutSection() {
             photonics inside the data center to clusters of GPUs in orbit.
           </p>
           <p>
-            I learned capital before I learned technology. I started in banking and credit
+            I started in banking and credit
             rating, including Peru&apos;s central bank, then ran investor relations at{" "}
             <strong>
               <a href="https://www.repsol.com" target="_blank" rel="noreferrer">Repsol Peru</a>
             </strong>{" "}
-            with S&amp;P, Moody&apos;s and Fitch, and managed treasury across 15 markets at{" "}
+            with S&amp;P, Moody&apos;s and Fitch, and managed treasury across several markets at{" "}
             <strong>
               <a href="https://www.belcorp.biz" target="_blank" rel="noreferrer">Belcorp</a>
             </strong>
@@ -72,7 +72,7 @@ export function AboutSection() {
             </strong>{" "}
             in Silicon Valley, the company that makes the lasers and optical components inside
             AI data centers. I led enterprise AI strategy there, including a retrieval-augmented
-            generation (RAG) system rolled out to more than 1,000 people. That is where I saw
+            generation (RAG) system rolled out to teams across the company. That is where I saw
             that the limit on AI is increasingly physical: power, heat, and the speed of light
             between chips.
           </p>

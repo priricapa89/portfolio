@@ -4,6 +4,8 @@ import "../RoomSection/RoomSection.css";
 import { SectionPill } from "../../ui/SectionPill/SectionPill";
 import { useLang } from "~/i18n/LanguageContext";
 import { InfrastructureCard } from "~/components/aiinfra/InfrastructureCard";
+import "~/components/aiinfra/InfrastructureCard.css";
+import { CapitalCard } from "./CapitalCard";
 
 type Pair = [en: string, es: string];
 
@@ -22,11 +24,15 @@ const PILLARS: Pillar[] = [
     title: ["Capital", "Capital"],
     body: ["Finance, investments and markets.", "Finanzas, inversiones y mercados."],
     image: "/pillars/capital.jpg",
+    to: "/capital",
+    cta: ["Explore Capital", "Explora Capital"],
   },
   {
     title: ["Intelligence", "Inteligencia"],
     body: ["AI, agents and architecture.", "IA, agentes y arquitectura."],
     image: "/pillars/intelligence.jpg",
+    to: "#services",
+    cta: ["See services and pricing", "Ver servicios y precios"],
   },
   {
     title: ["Infrastructure", "Infraestructura"],
@@ -50,9 +56,9 @@ export function ThreadSection() {
           <SectionPill>{t("The thread", "El hilo conductor")}</SectionPill>
           <h2>
             {lang === "es" ? (
-              <>Aprendí de capital <em>antes de aprender de tecnología</em></>
+              <>Inteligencia holística <em>y abundancia</em></>
             ) : (
-              <>I learned capital <em>before I learned technology</em></>
+              <>Holistic intelligence <em>and abundance</em></>
             )}
           </h2>
           <p className="thread-lead">
@@ -63,14 +69,14 @@ export function ThreadSection() {
           </p>
           <p>
             {t(
-              "I started in banking and credit rating, including Peru’s central bank. I then ran investor relations at Repsol Peru and managed treasury across 15 markets at Belcorp.",
-              "Empecé en banca y clasificación de riesgo, incluido el banco central del Perú. Luego dirigí relación con inversionistas en Repsol Perú y gestioné la tesorería de 15 mercados en Belcorp.",
+              "I started in banking and credit rating, including Peru’s central bank. I then ran investor relations at Repsol Peru and managed treasury across several markets at Belcorp.",
+              "Empecé en banca y clasificación de riesgo, incluido el banco central del Perú. Luego dirigí relación con inversionistas en Repsol Perú y gestioné la tesorería de varios mercados en Belcorp.",
             )}
           </p>
           <p>
             {t(
-              "At Volvo Group, I was Chief of Staff and originated Dr. Volvo, the company’s first AI diagnostic product. At Lumentum, I led enterprise AI strategy, including a RAG system rolled out to more than 1,000 people.",
-              "En Volvo Group fui Chief of Staff y originé Dr. Volvo, el primer producto de diagnóstico con IA de la empresa. En Lumentum lideré la estrategia de IA empresarial, incluido un sistema RAG desplegado a más de 1,000 personas.",
+              "At Volvo Group, I was Chief of Staff and originated Dr. Volvo, the company’s first AI diagnostic product. At Lumentum, I led enterprise AI strategy, including a RAG system rolled out to teams across the company.",
+              "En Volvo Group fui Chief of Staff y originé Dr. Volvo, el primer producto de diagnóstico con IA de la empresa. En Lumentum lideré la estrategia de IA empresarial, incluido un sistema RAG desplegado en equipos de toda la empresa.",
             )}
           </p>
           <Link className="btn-ghost thread-more" to="/about">
@@ -86,8 +92,41 @@ export function ThreadSection() {
         </div>
       </div>
       <div className="thread-pillars">
-        {PILLARS.map((pillar, i) =>
-          pillar.to && pillar.image && pillar.cta ? (
+        {PILLARS.map((pillar, i) => {
+          if (pillar.title[0] === "Capital" && pillar.to && pillar.image && pillar.cta) {
+            return (
+              <CapitalCard
+                key={pillar.title[0]}
+                to={pillar.to}
+                image={pillar.image}
+                badge={t("Macro research", "Investigación macro")}
+                label="Pricapa Capital"
+                title={t(...pillar.title)}
+                body={t(...pillar.body)}
+                cta={t(...pillar.cta)}
+              />
+            );
+          }
+          if (pillar.to?.startsWith("#") && pillar.image && pillar.cta) {
+            // Same page: jump to the services and prices.
+            return (
+              <a key={pillar.title[0]} href={pillar.to} className="thread-pillar infra-card">
+                <div className="thread-media infra-card-media">
+                  <img src={pillar.image} alt="" loading="lazy" />
+                </div>
+                <div className="thread-pillar-body infra-card-body">
+                  <p className="infra-card-label">{t("AI services", "Servicios de IA")}</p>
+                  <h3>{t(...pillar.title)}</h3>
+                  <p>{t(...pillar.body)}</p>
+                  <span className="infra-card-cta">
+                    <span className="infra-card-cta-text">{t(...pillar.cta)}</span>
+                    <span className="infra-card-arrow" aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            );
+          }
+          return pillar.to && pillar.image && pillar.cta ? (
             <InfrastructureCard
               key={pillar.title[0]}
               to={pillar.to}
@@ -98,21 +137,21 @@ export function ThreadSection() {
               cta={t(...pillar.cta)}
             />
           ) : (
-          <div className="thread-pillar" key={pillar.title[0]}>
-            <div className="thread-media">
-              {pillar.image ? (
-                <img src={pillar.image} alt="" loading="lazy" />
-              ) : (
-                <span aria-hidden="true">0{i + 1}</span>
-              )}
+            <div className="thread-pillar" key={pillar.title[0]}>
+              <div className="thread-media">
+                {pillar.image ? (
+                  <img src={pillar.image} alt="" loading="lazy" />
+                ) : (
+                  <span aria-hidden="true">0{i + 1}</span>
+                )}
+              </div>
+              <div className="thread-pillar-body">
+                <h3>{t(...pillar.title)}</h3>
+                <p>{t(...pillar.body)}</p>
+              </div>
             </div>
-            <div className="thread-pillar-body">
-              <h3>{t(...pillar.title)}</h3>
-              <p>{t(...pillar.body)}</p>
-            </div>
-          </div>
-          ),
-        )}
+          );
+        })}
       </div>
       <p className="swipe-hint" aria-hidden="true">{t("Swipe for more →", "Desliza para ver más →")}</p>
     </section>

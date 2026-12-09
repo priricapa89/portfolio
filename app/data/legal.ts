@@ -54,22 +54,86 @@ const WHO_IS_BEHIND: { heading: Pair; blocks: Block[] } = {
 export const PRIVACY: LegalDoc = {
   slug: "privacy",
   title: ["Privacy policy", "Política de privacidad"],
-  description: "What pricapa.com collects, why, who handles it and how to have it deleted.",
+  description:
+    "What pricapa.com collects, why, the legal basis, who handles it, how long it is kept, and how to use your rights.",
   updated: NAME_UPDATE,
   intro: [
-    `Pricapa is the short form of my name, Pricilla Ricapa. I run this independent advisory practice from Boston, Massachusetts, United States. This policy covers pricapa.com, including the PriFit and Claude Community Boston pages. I am responsible for the information described here. You can reach me at ${MAIL}.`,
-    `Pricapa es la forma corta de mi nombre, Pricilla Ricapa. Dirijo esta práctica independiente de asesoría desde Boston, Massachusetts, Estados Unidos. Esta política cubre pricapa.com, incluidas las páginas de PriFit y Claude Community Boston. Soy responsable de la información descrita aquí. Puedes escribirme a ${MAIL}.`,
+    `Pricapa is the short form of my name, Pricilla Ricapa. I run this independent advisory practice from Boston, Massachusetts, United States. This policy explains what information pricapa.com collects about you, why, who else handles it, how long I keep it and what you can do about it. I am responsible for the information described here. You can reach me at ${MAIL}.`,
+    `Pricapa es la forma corta de mi nombre, Pricilla Ricapa. Dirijo esta práctica independiente de asesoría desde Boston, Massachusetts, Estados Unidos. Esta política explica qué información recoge pricapa.com sobre ti, para qué, quién más la maneja, cuánto tiempo la guardo y qué puedes hacer al respecto. Soy responsable de la información descrita aquí. Puedes escribirme a ${MAIL}.`,
   ],
   sections: [
     WHO_IS_BEHIND,
     {
-      heading: ["What I collect", "Qué recojo"],
+      heading: ["In short", "En resumen"],
       blocks: [
         {
           list: [
             [
-              "Contact form: your name, email address and message, plus the topic if you pick one.",
-              "Formulario de contacto: tu nombre, correo y mensaje, además del tema si eliges uno.",
+              "I collect what you type into my forms or send me by email, plus basic technical data when you visit.",
+              "Recojo lo que escribes en mis formularios o me envías por correo, además de datos técnicos básicos cuando visitas el sitio.",
+            ],
+            [
+              "Analytics stays off unless you accept it.",
+              "La analítica queda desactivada a menos que la aceptes.",
+            ],
+            [
+              "I do not sell your information, and I do not share it for advertising.",
+              "No vendo tu información ni la comparto con fines publicitarios.",
+            ],
+            [
+              "A few service providers handle it for me, and they are listed in section 9.",
+              "Algunos proveedores de servicios la manejan por mí, y están en la sección 9.",
+            ],
+            [
+              "You can ask me for a copy, a correction or a deletion at any time, by email.",
+              "Puedes pedirme una copia, una corrección o un borrado en cualquier momento, por correo.",
+            ],
+          ],
+        },
+        {
+          p: [
+            "The rest of this page gives the detail, because some readers need it.",
+            "El resto de esta página da el detalle, porque algunas personas lo necesitan.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["What this policy covers", "Qué cubre esta política"],
+      blocks: [
+        {
+          p: [
+            "This policy covers pricapa.com, including the PriFit pages, the Claude Community Boston pages and the Pricapa Capital research pages, the forms on them and the email address listed on this page. The site has no user accounts and no sign-in.",
+            "Esta política cubre pricapa.com, incluidas las páginas de PriFit, las de Claude Community Boston y las de investigación de Pricapa Capital, los formularios que tienen y la dirección de correo que aparece en esta página. El sitio no tiene cuentas de usuario ni inicio de sesión.",
+          ],
+        },
+        {
+          p: [
+            "It does not cover other websites that this site links to, such as LinkedIn, Substack or Luma. It does not cover a PriFit app or a product store either, because neither exists yet. If I launch one, I will publish its own privacy policy first.",
+            "No cubre otros sitios a los que este sitio enlaza, como LinkedIn, Substack o Luma. Tampoco cubre una app de PriFit ni una tienda de productos, porque todavía no existen. Si lanzo alguna, publicaré antes su propia política de privacidad.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Who is responsible for your information", "Quién es responsable de tu información"],
+      blocks: [
+        {
+          p: [
+            `I am. I am the person who decides why and how your information is used. In European and British law that role is called the controller, and in California law it is the business. I am an individual based in Boston, Massachusetts, United States. The way to reach me for anything in this policy is ${MAIL}.`,
+            `Yo lo soy. Soy quien decide para qué y cómo se usa tu información. En la ley europea y británica ese papel se llama responsable del tratamiento, y en la ley de California se llama business. Soy una persona natural con base en Boston, Massachusetts, Estados Unidos. La forma de contactarme para cualquier asunto de esta política es ${MAIL}.`,
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Information you give me", "Información que me das"],
+      blocks: [
+        {
+          list: [
+            [
+              "Contact form: your name, email address and message, plus the topic if you pick one. I need the three required fields to be able to answer you. You tick a consent box before you send it.",
+              "Formulario de contacto: tu nombre, correo y mensaje, además del tema si eliges uno. Necesito los tres campos obligatorios para poder responderte. Marcas una casilla de consentimiento antes de enviarlo.",
             ],
             [
               "PriFit waitlist: your email address, your name if you give it, and the interests you tick.",
@@ -79,18 +143,13 @@ export const PRIVACY: LegalDoc = {
               "Claude Community Boston form: your name and email address. Every other question is optional.",
               "Formulario de Claude Community Boston: tu nombre y correo. Las demás preguntas son opcionales.",
             ],
-            ["Email: whatever you write to me.", "Correo: lo que me escribas."],
             [
-              "Analytics, only if you accept it: pages viewed, approximate location, device and browser type, how you arrived, and a random identifier stored in a cookie.",
-              "Analítica, solo si la aceptas: páginas vistas, ubicación aproximada, tipo de dispositivo y navegador, cómo llegaste y un identificador aleatorio guardado en una cookie.",
+              "Email and conversations: whatever you write to me or tell me when we talk.",
+              "Correo y conversaciones: lo que me escribas o me cuentes cuando hablemos.",
             ],
             [
-              "Server logs: my hosting company records standard technical data, such as IP address and browser type, to deliver and protect the site.",
-              "Registros del servidor: mi proveedor de alojamiento guarda datos técnicos habituales, como la dirección IP y el tipo de navegador, para mostrar y proteger el sitio.",
-            ],
-            [
-              "Settings kept in your own browser: your language and your cookie choice.",
-              "Ajustes guardados en tu propio navegador: tu idioma y tu elección sobre cookies.",
+              "If you become a client: your business contact details, the billing details I need to invoice you, and the material you share so I can do the work. Our written agreement adds to this policy and can add rules for that material.",
+              "Si te conviertes en cliente: tus datos de contacto profesionales, los datos de facturación que necesito para facturarte y el material que compartas para que yo pueda hacer el trabajo. Nuestro acuerdo escrito complementa esta política y puede añadir reglas para ese material.",
             ],
           ],
         },
@@ -103,112 +162,355 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: ["Why I use it", "Para qué lo uso"],
+      heading: ["Information collected automatically", "Información que se recoge automáticamente"],
       blocks: [
         {
           list: [
-            ["To answer you and discuss working together.", "Para responderte y conversar sobre trabajar juntos."],
             [
-              "To run the PriFit waitlist and send you news about the app, its plans and prices, and Daily Foundation.",
-              "Para gestionar la lista de espera de PriFit y enviarte novedades sobre la app, sus planes y precios y Daily Foundation.",
+              "Server logs: my hosting company records standard technical data, such as IP address, browser type, the page requested and the time, to deliver and protect the site.",
+              "Registros del servidor: mi proveedor de alojamiento guarda datos técnicos habituales, como la dirección IP, el tipo de navegador, la página pedida y la hora, para mostrar y proteger el sitio.",
             ],
             [
-              "To plan Claude Community Boston events, and to send updates only if you ask for them.",
-              "Para planear los eventos de Claude Community Boston y enviar novedades solo si las pides.",
+              "Analytics, only if you accept it: pages viewed, approximate location, device and browser type, how you arrived, and a random identifier stored in a cookie.",
+              "Analítica, solo si la aceptas: páginas vistas, ubicación aproximada, tipo de dispositivo y navegador, cómo llegaste y un identificador aleatorio guardado en una cookie.",
             ],
             [
-              "To see which pages people read, only if you accept analytics.",
-              "Para ver qué páginas se leen, solo si aceptas la analítica.",
+              "Settings kept in your own browser: your language and your cookie choice. They stay on your device and are not sent to me.",
+              "Ajustes guardados en tu propio navegador: tu idioma y tu elección sobre cookies. Se quedan en tu dispositivo y no me los envían.",
             ],
-            ["To keep the site working and secure.", "Para mantener el sitio en funcionamiento y seguro."],
           ],
         },
         {
           p: [
-            "Where the law asks for a legal basis, it is your consent for the forms and analytics, steps you ask me to take before a contract when you inquire about services, and my legitimate interest in keeping the site secure. You can withdraw consent at any time.",
-            "Cuando la ley exige una base legal, es tu consentimiento para los formularios y la analítica, los pasos previos a un contrato que me pides cuando consultas por servicios y mi interés legítimo en mantener el sitio seguro. Puedes retirar tu consentimiento en cualquier momento.",
+            "I do not buy information about you from other companies. The site has no advertising pixels, no session recordings and no tools that follow you across other websites.",
+            "No compro información sobre ti a otras empresas. El sitio no tiene píxeles publicitarios, grabaciones de sesión ni herramientas que te sigan por otros sitios.",
           ],
         },
       ],
     },
     {
-      heading: ["Who else handles it", "Quién más lo maneja"],
+      heading: ["Why I use your information and my legal basis", "Para qué uso tu información y mi base legal"],
       blocks: [
         {
           p: [
-            "I do not sell your information or share it for advertising. These companies process it so the site can work:",
-            "No vendo tu información ni la comparto con fines publicitarios. Estas empresas la procesan para que el sitio funcione:",
+            "Some laws, such as the European Union and United Kingdom data protection laws, ask me to name the legal basis for each use. This table does that. If you live somewhere else, the purposes are the same.",
+            "Algunas leyes, como las de protección de datos de la Unión Europea y del Reino Unido, me piden indicar la base legal de cada uso. Esta tabla lo hace. Si vives en otro lugar, los fines son los mismos.",
           ],
         },
         {
-          list: [
-            ["Netlify hosts the site.", "Netlify aloja el sitio."],
-            ["Resend delivers form messages to my inbox.", "Resend entrega los mensajes de los formularios en mi correo."],
-            [
-              "Google provides the inbox those messages arrive in, the spreadsheet that keeps community form answers, and Analytics if you accept it.",
-              "Google provee el correo donde llegan esos mensajes, la hoja de cálculo donde se guardan las respuestas del formulario de la comunidad y Analytics si la aceptas.",
+          table: {
+            caption: ["Purposes and legal basis", "Fines y base legal"],
+            head: [
+              ["Information", "Información"],
+              ["What I use it for", "Para qué la uso"],
+              ["Legal basis", "Base legal"],
             ],
-            ["My email providers carry the messages we exchange.", "Mis proveedores de correo transportan los mensajes que intercambiamos."],
+            rows: [
+              [
+                ["Contact form and email", "Formulario de contacto y correo"],
+                [
+                  "To read your message, answer you and discuss working together.",
+                  "Para leer tu mensaje, responderte y conversar sobre trabajar juntos.",
+                ],
+                [
+                  "Your consent when you send the form. Steps you ask me to take before a contract. My legitimate interest in answering the people who write to me.",
+                  "Tu consentimiento al enviar el formulario. Pasos previos a un contrato que me pides. Mi interés legítimo en responder a quienes me escriben.",
+                ],
+              ],
+              [
+                ["PriFit waitlist", "Lista de espera de PriFit"],
+                [
+                  "To keep your place and send you news about the app, its plans and prices, and Daily Foundation.",
+                  "Para guardar tu lugar y enviarte novedades sobre la app, sus planes y precios y Daily Foundation.",
+                ],
+                ["Your consent.", "Tu consentimiento."],
+              ],
+              [
+                ["Claude Community Boston form", "Formulario de Claude Community Boston"],
+                [
+                  "To plan community events and, only if you ask for them, to send updates.",
+                  "Para planear los eventos de la comunidad y, solo si los pides, enviar novedades.",
+                ],
+                ["Your consent.", "Tu consentimiento."],
+              ],
+              [
+                ["Analytics", "Analítica"],
+                [
+                  "To see which pages people read and to improve the site.",
+                  "Para ver qué páginas se leen y mejorar el sitio.",
+                ],
+                ["Your consent, which you give by accepting analytics.", "Tu consentimiento, que das al aceptar la analítica."],
+              ],
+              [
+                ["Server logs", "Registros del servidor"],
+                [
+                  "To deliver the site, keep it secure, stop abuse and fix faults.",
+                  "Para mostrar el sitio, mantenerlo seguro, frenar abusos y corregir fallos.",
+                ],
+                [
+                  "My legitimate interest in keeping the site secure and working.",
+                  "Mi interés legítimo en mantener el sitio seguro y en funcionamiento.",
+                ],
+              ],
+              [
+                ["Client records", "Registros de clientes"],
+                [
+                  "To deliver services, invoice, keep accounts and meet tax and other legal duties.",
+                  "Para prestar los servicios, facturar, llevar la contabilidad y cumplir obligaciones tributarias y legales.",
+                ],
+                ["Contract and legal obligation.", "Contrato y obligación legal."],
+              ],
+            ],
+          },
+        },
+        {
+          p: [
+            "When I rely on legitimate interest, I weigh it against your rights and expectations. You can ask me how I did that. You can object to it at any time, and you can withdraw a consent at any time. Withdrawing does not undo what I did while the consent was valid.",
+            "Cuando me baso en el interés legítimo, lo comparo con tus derechos y expectativas. Puedes preguntarme cómo lo hice. Puedes oponerte en cualquier momento y puedes retirar un consentimiento cuando quieras. Retirarlo no deshace lo que hice mientras era válido.",
           ],
         },
         {
           p: [
-            "I may also disclose information when the law requires it. The community form is mine. It is not an Anthropic form and it does not register you for an event. Event registration happens on a separate event platform with its own privacy policy.",
-            "También puedo revelar información cuando la ley lo exija. El formulario de la comunidad es mío. No es un formulario de Anthropic y no te inscribe en un evento. La inscripción se hace en una plataforma de eventos aparte, con su propia política de privacidad.",
-          ],
-        },
-        {
-          p: [
-            "I am in the United States, and these companies process information there and may do so in other countries.",
-            "Estoy en Estados Unidos, y estas empresas procesan la información allí y pueden hacerlo en otros países.",
+            "I do not use your information for anything unrelated to these purposes without asking you first, when the law requires it.",
+            "No uso tu información para nada ajeno a estos fines sin preguntarte antes, cuando la ley lo exija.",
           ],
         },
       ],
     },
     {
-      heading: ["How long I keep it", "Cuánto tiempo lo guardo"],
-      blocks: [
-        {
-          list: [
-            [
-              "Contact messages and email: up to 24 months after our last exchange. Longer if we work together and I need the records.",
-              "Mensajes de contacto y correos: hasta 24 meses después de nuestro último intercambio. Más tiempo si trabajamos juntos y necesito los registros.",
-            ],
-            [
-              "PriFit waitlist: until you ask to be removed, and no longer than 24 months without a launch or an update.",
-              "Lista de espera de PriFit: hasta que pidas salir, y no más de 24 meses sin un lanzamiento o una novedad.",
-            ],
-            [
-              "Community form answers: until you ask me to remove them, or 24 months after your last contact.",
-              "Respuestas del formulario de la comunidad: hasta que pidas borrarlas, o 24 meses después de tu último contacto.",
-            ],
-            ["Analytics data: up to 14 months.", "Datos de analítica: hasta 14 meses."],
-          ],
-        },
-      ],
-    },
-    {
-      heading: ["Your choices and rights", "Tus opciones y derechos"],
+      heading: ["Cookies and similar technologies", "Cookies y tecnologías similares"],
       blocks: [
         {
           p: [
-            `You can ask for a copy of your information, ask me to correct or delete it, or withdraw your consent. Write to ${MAIL}. I will reply within 30 days.`,
-            `Puedes pedir una copia de tu información, pedirme que la corrija o la borre, o retirar tu consentimiento. Escribe a ${MAIL}. Responderé en un plazo de 30 días.`,
-          ],
-        },
-        {
-          p: [
-            "Depending on where you live, for example the European Union, the United Kingdom, California or Peru, you may have further rights, including the right to complain to your data protection authority.",
-            "Según dónde vivas, por ejemplo la Unión Europea, el Reino Unido, California o Perú, puedes tener más derechos, incluido el de reclamar ante tu autoridad de protección de datos.",
-          ],
-        },
-        {
-          p: [
-            "You can change your cookie choice on the [cookie policy](/cookies) page.",
-            "Puedes cambiar tu elección sobre cookies en la página de la [política de cookies](/cookies).",
+            "Google Analytics cookies are set only after you accept analytics. Without your choice, or if you refuse, they are not set. The site also keeps your language and your cookie choice in your browser's storage. The names, purposes and durations are in the [cookie policy](/cookies), where you can also change your choice.",
+            "Las cookies de Google Analytics solo se instalan después de que aceptes la analítica. Sin tu elección, o si la rechazas, no se instalan. El sitio también guarda tu idioma y tu elección sobre cookies en el almacenamiento de tu navegador. Los nombres, fines y duraciones están en la [política de cookies](/cookies), donde también puedes cambiar tu elección.",
           ],
         },
         { cookieButton: true },
+      ],
+    },
+    {
+      heading: ["Who receives your information", "Quién recibe tu información"],
+      blocks: [
+        {
+          p: [
+            "I do not sell your information or share it for advertising. These companies process it for me so the site can work:",
+            "No vendo tu información ni la comparto con fines publicitarios. Estas empresas la procesan por mí para que el sitio funcione:",
+          ],
+        },
+        {
+          list: [
+            ["Netlify hosts the site and keeps its server logs.", "Netlify aloja el sitio y guarda sus registros del servidor."],
+            ["Resend delivers form messages to my inbox.", "Resend entrega los mensajes de los formularios en mi correo."],
+            [
+              "Google provides the inbox those messages arrive in, the spreadsheet that keeps community form answers, and Google Analytics if you accept it.",
+              "Google provee el correo donde llegan esos mensajes, la hoja de cálculo donde se guardan las respuestas del formulario de la comunidad y Google Analytics si la aceptas.",
+            ],
+            [
+              "My email providers carry the messages we exchange.",
+              "Mis proveedores de correo transportan los mensajes que intercambiamos.",
+            ],
+          ],
+        },
+        {
+          p: [
+            "These providers may use your information only to provide their service to me, under their own terms and privacy policies. I do not give them more than they need to do that.",
+            "Estos proveedores solo pueden usar tu información para prestarme su servicio, según sus propios términos y políticas de privacidad. No les doy más de lo que necesitan para eso.",
+          ],
+        },
+        {
+          p: [
+            "I may also disclose information when the law, a court or a public authority requires it, or to protect my rights or the safety of others. If I ever transfer this practice to a company or to another person, your information may go with it, and I will tell you before that happens and give you the chance to ask for deletion.",
+            "También puedo revelar información cuando la ley, un tribunal o una autoridad pública lo exijan, o para proteger mis derechos o la seguridad de otras personas. Si algún día traspaso esta práctica a una empresa o a otra persona, tu información podría pasar con ella, y te avisaré antes y te daré la posibilidad de pedir el borrado.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Transfers outside your country", "Transferencias fuera de tu país"],
+      blocks: [
+        {
+          p: [
+            "I am in the United States, and these companies process information there and may do so in other countries, including countries whose data protection laws differ from yours. Where the law requires a safeguard for such a transfer, I rely on the ones my providers make available, such as standard contractual clauses. You can write to me to ask how a transfer is protected.",
+            "Estoy en Estados Unidos, y estas empresas procesan la información allí y pueden hacerlo en otros países, incluidos países cuyas leyes de protección de datos difieren de las tuyas. Cuando la ley exige una garantía para esa transferencia, me apoyo en las que ofrecen mis proveedores, como las cláusulas contractuales tipo. Puedes escribirme para preguntar cómo se protege una transferencia.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["How long I keep it", "Cuánto tiempo la guardo"],
+      blocks: [
+        {
+          table: {
+            caption: ["Retention periods", "Plazos de conservación"],
+            head: [
+              ["Information", "Información"],
+              ["How long", "Cuánto tiempo"],
+            ],
+            rows: [
+              [
+                ["Contact messages and email", "Mensajes de contacto y correos"],
+                [
+                  "Up to 24 months after our last exchange. Longer if we work together and I need the records, for as long as tax, accounting or other law requires.",
+                  "Hasta 24 meses después de nuestro último intercambio. Más tiempo si trabajamos juntos y necesito los registros, durante el plazo que exijan las normas tributarias, contables u otras.",
+                ],
+              ],
+              [
+                ["PriFit waitlist", "Lista de espera de PriFit"],
+                [
+                  "Until you ask to be removed, and no longer than 24 months without a launch or an update.",
+                  "Hasta que pidas salir, y no más de 24 meses sin un lanzamiento o una novedad.",
+                ],
+              ],
+              [
+                ["Community form answers", "Respuestas del formulario de la comunidad"],
+                [
+                  "Until you ask me to remove them, or 24 months after your last contact.",
+                  "Hasta que pidas borrarlas, o 24 meses después de tu último contacto.",
+                ],
+              ],
+              [
+                ["Analytics data", "Datos de analítica"],
+                [
+                  "Up to 14 months. The analytics cookies last up to 2 years on your device unless you delete them sooner.",
+                  "Hasta 14 meses. Las cookies de analítica duran hasta 2 años en tu dispositivo, salvo que las borres antes.",
+                ],
+              ],
+              [
+                ["Server logs", "Registros del servidor"],
+                [
+                  "Kept by my hosting company under its own schedule.",
+                  "Los guarda mi proveedor de alojamiento según su propio calendario.",
+                ],
+              ],
+              [
+                ["Settings in your browser", "Ajustes en tu navegador"],
+                [
+                  "Until you clear them. I cannot delete them for you.",
+                  "Hasta que los borres. Yo no puedo borrarlos por ti.",
+                ],
+              ],
+            ],
+          },
+        },
+        {
+          p: [
+            "When a period ends, I delete the information or make it anonymous. A deleted copy can remain in a provider's backups for a short time before it is overwritten.",
+            "Cuando termina un plazo, borro la información o la hago anónima. Una copia borrada puede permanecer un tiempo breve en las copias de seguridad de un proveedor antes de sobrescribirse.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["How I protect it", "Cómo la protejo"],
+      blocks: [
+        {
+          p: [
+            "The site uses an encrypted connection, and what you send through the forms travels over it. I use providers that run their own security programs, and I do not give anyone else access to form messages beyond the providers listed above. No method of sending or storing information is completely secure, so I cannot promise absolute security.",
+            "El sitio usa una conexión cifrada, y lo que envías por los formularios viaja por ella. Uso proveedores que tienen sus propios programas de seguridad, y no doy acceso a los mensajes de los formularios a nadie más que a los proveedores indicados arriba. Ningún método de envío o almacenamiento es completamente seguro, así que no puedo prometer una seguridad absoluta.",
+          ],
+        },
+        {
+          p: [
+            "If a security incident affects your information, I will tell you and the authorities in the way and within the time the law requires.",
+            "Si un incidente de seguridad afecta tu información, te lo diré a ti y a las autoridades de la forma y en el plazo que exija la ley.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Your rights", "Tus derechos"],
+      blocks: [
+        {
+          p: [
+            "Whoever you are and wherever you live, you can ask me to:",
+            "Seas quien seas y vivas donde vivas, puedes pedirme que:",
+          ],
+        },
+        {
+          list: [
+            ["tell you whether I hold information about you, and give you a copy;", "te diga si tengo información sobre ti y te dé una copia;"],
+            ["correct information that is wrong or incomplete;", "corrija la información que sea errónea o esté incompleta;"],
+            ["delete your information;", "borre tu información;"],
+            [
+              "stop using your information, where you have withdrawn your consent;",
+              "deje de usar tu información, cuando hayas retirado tu consentimiento;",
+            ],
+            [
+              "stop sending you messages. Each marketing email also has its own way to unsubscribe.",
+              "deje de enviarte mensajes. Cada correo promocional tiene además su propia forma de darte de baja.",
+            ],
+          ],
+        },
+        {
+          p: [
+            "If you are in the European Union or the United Kingdom, you also have the right to ask me to restrict how I use your information, to receive the information you gave me in a common format and send it to someone else, and to object to uses based on my legitimate interest.",
+            "Si estás en la Unión Europea o en el Reino Unido, también tienes derecho a pedirme que limite el uso de tu información, a recibir la información que me diste en un formato común y enviarla a otra persona, y a oponerte a los usos basados en mi interés legítimo.",
+          ],
+        },
+        {
+          p: [
+            "If you are in Peru, Law 29733 on the protection of personal data gives you the rights of access, rectification, cancellation and opposition. I treat a request that names any of them in the same way.",
+            "Si estás en Perú, la Ley 29733 de protección de datos personales te da los derechos de acceso, rectificación, cancelación y oposición. Trato de la misma forma una solicitud que nombre cualquiera de ellos.",
+          ],
+        },
+        {
+          p: [
+            "If you are in California or another US state with a privacy law, you may have the right to know what I collect, to have it deleted or corrected, and to opt out of the sale or sharing of your information. I do not sell it or share it. Section 15 gives the California detail.",
+            "Si estás en California o en otro estado de EE. UU. con una ley de privacidad, puedes tener derecho a saber qué recojo, a que lo borre o lo corrija y a excluirte de la venta o el uso compartido de tu información. No la vendo ni la comparto. La sección 15 da el detalle para California.",
+          ],
+        },
+        {
+          p: [
+            "I will not treat you worse for using any of these rights.",
+            "No te trataré peor por usar cualquiera de estos derechos.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["How to use your rights", "Cómo usar tus derechos"],
+      blocks: [
+        {
+          p: [
+            `Write to ${MAIL} and say what you want. Please write from the address I hold for you, or tell me enough for me to find your information. If I cannot tell that the request comes from you, I may ask for a little more to confirm it, and I will not ask for more than I need. Someone acting for you can write on your behalf if you tell me so.`,
+            `Escribe a ${MAIL} y dime qué quieres. Por favor escribe desde la dirección que tengo registrada de ti, o dame lo suficiente para que pueda encontrar tu información. Si no puedo saber que la solicitud viene de ti, puedo pedirte un poco más para confirmarlo, y no pediré más de lo necesario. Quien actúe en tu nombre puede escribirme si me lo indicas.`,
+          ],
+        },
+        {
+          p: [
+            "I reply within 30 days. If a request is complicated and I need longer, I will tell you why within that time. It costs you nothing. I can refuse a request that is clearly baseless or repeated without reason, or that the law does not let me grant, and if I do I will explain why.",
+            "Respondo en un plazo de 30 días. Si una solicitud es complicada y necesito más tiempo, te explicaré por qué dentro de ese plazo. No te cuesta nada. Puedo rechazar una solicitud claramente infundada o repetida sin motivo, o que la ley no me permita atender, y si lo hago te explicaré por qué.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Notice for California residents", "Aviso para residentes de California"],
+      blocks: [
+        {
+          p: [
+            "In the last 12 months I collected identifiers (your name, email address and IP address), internet activity (the pages you viewed, if you accepted analytics) and whatever you wrote in a message or form. I collected them from you and from your browser, for the purposes in section 7, and I disclosed them to the providers in section 9.",
+            "En los últimos 12 meses recogí identificadores (tu nombre, correo y dirección IP), actividad en internet (las páginas que viste, si aceptaste la analítica) y lo que escribiste en un mensaje o formulario. Los recogí de ti y de tu navegador, para los fines de la sección 7, y los comuniqué a los proveedores de la sección 9.",
+          ],
+        },
+        {
+          p: [
+            "I did not sell personal information or share it for advertising across other websites, and I do not knowingly do either for anyone under 16. I do not use sensitive personal information to infer characteristics about you.",
+            "No vendí información personal ni la compartí con fines publicitarios en otros sitios, y no lo hago a sabiendas con menores de 16 años. No uso información personal sensible para inferir características sobre ti.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Complaints", "Reclamaciones"],
+      blocks: [
+        {
+          p: [
+            "I would like the chance to fix a problem first, so please write to me. You are not required to do that before going to an authority. If you are in the European Union, you can complain to your national data protection authority. In the United Kingdom, it is the Information Commissioner's Office. In Peru, it is the Autoridad Nacional de Protección de Datos Personales. In the United States, you can contact the Federal Trade Commission or your state attorney general.",
+            "Me gustaría tener primero la oportunidad de resolver el problema, así que escríbeme. No es obligatorio hacerlo antes de acudir a una autoridad. Si estás en la Unión Europea, puedes reclamar ante la autoridad nacional de protección de datos. En el Reino Unido es la Information Commissioner's Office. En Perú es la Autoridad Nacional de Protección de Datos Personales. En Estados Unidos puedes acudir a la Federal Trade Commission o a la fiscalía general de tu estado.",
+          ],
+        },
       ],
     },
     {
@@ -223,24 +525,51 @@ export const PRIVACY: LegalDoc = {
       ],
     },
     {
-      heading: ["Security, children and other websites", "Seguridad, menores y otros sitios"],
+      heading: ["Automated decisions", "Decisiones automatizadas"],
       blocks: [
         {
           p: [
-            "I use reasonable measures to protect your information, including an encrypted connection. No method is completely secure.",
-            "Uso medidas razonables para proteger tu información, incluida una conexión cifrada. Ningún método es completamente seguro.",
+            "This site does not make decisions about you by automated means, and it does not build a profile of you.",
+            "Este sitio no toma decisiones sobre ti de forma automatizada y no elabora un perfil tuyo.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Children", "Menores"],
+      blocks: [
+        {
+          p: [
+            "This site is not directed to children under 16, and I do not knowingly collect their information. If you think a child has sent me information, write to me and I will delete it.",
+            "Este sitio no está dirigido a menores de 16 años y no recojo su información a sabiendas. Si crees que un menor me ha enviado información, escríbeme y la borraré.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Other websites and events", "Otros sitios y eventos"],
+      blocks: [
+        {
+          p: [
+            "Links to LinkedIn, Substack, Luma and other websites lead to services with their own privacy policies, and I am not responsible for how they handle your information.",
+            "Los enlaces a LinkedIn, Substack, Luma y otros sitios llevan a servicios con sus propias políticas de privacidad, y no soy responsable de cómo manejan tu información.",
           ],
         },
         {
           p: [
-            "This site is not directed to children under 16, and I do not knowingly collect their information.",
-            "Este sitio no está dirigido a menores de 16 años y no recojo su información a sabiendas.",
+            "The community form is mine. It is not an Anthropic form and it does not register you for an event. Event registration happens on a separate event platform with its own privacy policy.",
+            "El formulario de la comunidad es mío. No es un formulario de Anthropic y no te inscribe en un evento. La inscripción se hace en una plataforma de eventos aparte, con su propia política de privacidad.",
           ],
         },
+      ],
+    },
+    {
+      heading: ["Language", "Idioma"],
+      blocks: [
         {
           p: [
-            "Links to LinkedIn, Substack, Luma and other websites lead to services with their own privacy policies.",
-            "Los enlaces a LinkedIn, Substack, Luma y otros sitios llevan a servicios con sus propias políticas de privacidad.",
+            "I publish this policy in English and in Spanish. I wrote both with care. If they seem to say different things, tell me and I will correct them.",
+            "Publico esta política en inglés y en español. Escribí las dos con cuidado. Si parecen decir cosas distintas, avísame y las corregiré.",
           ],
         },
       ],
@@ -250,8 +579,19 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         {
           p: [
-            "If I change this policy, I will update the date at the top. If a change is significant, I will say so on this page before it applies to you.",
-            "Si cambio esta política, actualizaré la fecha de arriba. Si el cambio es importante, lo indicaré en esta página antes de que se te aplique.",
+            "If I change this policy, I will update the date at the top. If a change is significant, I will say so on this page before it applies to you. If I change how I use information you already gave me, I will ask for your consent again when the law requires it.",
+            "Si cambio esta política, actualizaré la fecha de arriba. Si el cambio es importante, lo indicaré en esta página antes de que se te aplique. Si cambio cómo uso la información que ya me diste, volveré a pedir tu consentimiento cuando la ley lo exija.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: ["Contact", "Contacto"],
+      blocks: [
+        {
+          p: [
+            `Questions about this policy, or a request about your information: ${MAIL}. You can write in English, Spanish or Portuguese.`,
+            `Preguntas sobre esta política, o una solicitud sobre tu información: ${MAIL}. Puedes escribir en inglés, español o portugués.`,
           ],
         },
       ],
@@ -591,6 +931,18 @@ export const IMAGE_COPYRIGHT: LegalDoc = {
             [
               "Seated at an event, wearing a name tag (services): taken at the event.",
               "Sentada en un evento, con una etiqueta de nombre (servicios): tomada en el evento.",
+            ],
+            [
+              "By the river in Boston (home, \"26 events\" card): taken in Boston.",
+              "Junto al río en Boston (inicio, tarjeta \"26 events\"): tomada en Boston.",
+            ],
+            [
+              "More from the room (home): taken at MIT Future Fest, MassRobotics, GAI World and the New England Mortgage Bankers Conference, and on a Boston rooftop.",
+              "Más desde la sala (inicio): tomadas en MIT Future Fest, MassRobotics, GAI World y la New England Mortgage Bankers Conference, y en una azotea de Boston.",
+            ],
+            [
+              "Claude Community Boston page: taken at the Boston workshop, at a Claude Community banner and with an ambassador welcome kit.",
+              "Página de Claude Community Boston: tomadas en el taller de Boston, junto a un banner de Claude Community y con un kit de bienvenida de embajadora.",
             ],
           ],
         },
