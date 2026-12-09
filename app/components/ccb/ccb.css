@@ -14,7 +14,7 @@
   --pr-cream-3: #efe2d9;
   --pr-rose: #c68f71;
   --pr-rose-soft: #e2c3af;
-  --pr-rose-deep: #9c5b4e;
+  --pr-rose-deep: #8f5246;
   --pr-rose-ink: #834336;
   --pr-ink: #211e1c;
   --pr-ink-2: #3b3532;
@@ -57,6 +57,16 @@
 }
 .ccb a {
   color: var(--pr-rose-deep);
+}
+/* Links on the dark footers need a light color to stay readable. */
+.ccb .ccb-footer p a,
+.ccb .nembc-footer p a {
+  color: var(--pr-rose-soft);
+  text-decoration: underline;
+}
+.ccb .ccb-footer :focus-visible,
+.ccb .nembc-footer :focus-visible {
+  outline-color: var(--pr-rose-soft);
 }
 .ccb :focus-visible {
   outline: 2px solid var(--pr-rose-deep);

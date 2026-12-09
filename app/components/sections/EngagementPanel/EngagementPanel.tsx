@@ -4,7 +4,14 @@ import { useContactModal } from "../../ui/ContactModal/ContactModalContext";
 import { useLang } from "~/i18n/LanguageContext";
 
 /** The three packages of one service category, side by side (a swipe row on phones). */
-export function EngagementPanel({ category }: { category: Category }) {
+export function EngagementPanel({
+  category,
+  headingAs: Heading = "h4",
+}: {
+  category: Category;
+  /** Heading level for package names, so each page keeps an unbroken outline. */
+  headingAs?: "h2" | "h4";
+}) {
   const { openContactModal } = useContactModal();
   const { t } = useLang();
 
@@ -15,9 +22,9 @@ export function EngagementPanel({ category }: { category: Category }) {
           <div className={`eng-pkg${pkg.featured ? " eng-pkg-featured" : ""}`} key={pkg.name[0]}>
             <div className="eng-step">
               {t(...pkg.step)}
-              {pkg.featured && <span className="eng-flag">{t("Most start here", "Punto de partida habitual")}</span>}
+              {pkg.featured && <span className="eng-flag">{t("Suggested start", "Inicio sugerido")}</span>}
             </div>
-            <h4>{t(...pkg.name)}</h4>
+            <Heading className="eng-name">{t(...pkg.name)}</Heading>
             <p className="eng-desc">{t(...pkg.desc)}</p>
             <ul>
               {pkg.items.map((item) => (

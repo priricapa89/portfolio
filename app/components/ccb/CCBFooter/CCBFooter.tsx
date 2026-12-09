@@ -1,6 +1,7 @@
 import "./CCBFooter.css";
 import { Link } from "react-router";
 import { PricapaMark } from "../PricapaMark/PricapaMark";
+import { LegalLinks } from "~/components/legal/LegalLinks";
 
 export function CCBFooter() {
   return (
@@ -16,7 +17,7 @@ export function CCBFooter() {
         </div>
 
         <div className="ccb-footer-side">
-          <Link to="/" className="ccb-footer-brand" aria-label="PRICAPA home">
+          <Link to="/" className="ccb-footer-brand">
             <PricapaMark size={40} strapline="AI × Deep Tech × Community" />
           </Link>
           <p className="ccb-footer-copy">
@@ -35,6 +36,8 @@ export function CCBFooter() {
           This page is not a registration or ticketing page. Event registration
           takes place through the official Claude Community Luma calendar.
         </p>
+        <p>Contact: <a href="mailto:pricilla.ricapa@pricapa.com">pricilla.ricapa@pricapa.com</a></p>
+        <LegalLinks />
       </div>
     </footer>
   );

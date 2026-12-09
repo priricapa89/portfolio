@@ -1,6 +1,7 @@
 .ticker-wrap {
   overflow: hidden;
-  padding: 16px 0;
+  padding: 16px 0 10px;
+  text-align: right;
   background: var(--navy2);
 }
 .ticker {
@@ -29,5 +30,26 @@
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  text-align: left;
+}
+.ticker-toggle {
+  margin: 8px 16px 0 0;
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+  }
+  .ticker-item[aria-hidden="true"] {
+    display: none;
   }
 }

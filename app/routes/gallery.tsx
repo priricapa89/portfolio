@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
+import { redirect } from "react-router";
 import type { Route } from "./+types/gallery";
+import { GALLERY_VISIBLE } from "~/data/gallery";
 import type { LightboxState } from "~/components/gallery/types";
 import { EVENTS, EVENT_NAV } from "~/components/gallery/data";
 import { GalleryNav } from "~/components/gallery/GalleryNav/GalleryNav";
@@ -11,9 +13,9 @@ import { GalleryFooter } from "~/components/gallery/GalleryFooter/GalleryFooter"
 import { Lightbox } from "~/components/gallery/Lightbox/Lightbox";
 
 const PAGE_URL = "https://pricapa.com/gallery";
-const PAGE_TITLE = "Gallery — PRicapa.com";
+const PAGE_TITLE = "Gallery | PRICAPA";
 const PAGE_DESCRIPTION =
-  "A photo diary of the conversations, people, and moments shaping the future of AI and quantum.";
+  "Notes and photos from events and conversations on the future of AI and quantum.";
 const PAGE_IMAGE = "https://pricapa.com/pricapa-og.jpg";
 
 export function meta({}: Route.MetaArgs) {
@@ -36,6 +38,12 @@ export function meta({}: Route.MetaArgs) {
     { name: "twitter:description", content: PAGE_DESCRIPTION },
     { name: "twitter:image", content: PAGE_IMAGE },
   ];
+}
+
+/** While the photo diary is hidden, send visitors to the events on the home page. */
+export function loader() {
+  if (!GALLERY_VISIBLE) throw redirect("/#events");
+  return null;
 }
 
 export default function Gallery() {
@@ -77,13 +85,18 @@ export default function Gallery() {
 
   return (
     <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <GalleryNav />
+      <main id="main">
       <GalleryHero />
       <EventStickyNav items={EVENT_NAV} activeEvent={activeEvent} />
       {EVENTS.map((event) => (
         <EventSection key={event.id} event={event} onZoom={openLightbox} />
       ))}
       <GalleryBookTeaser />
+      </main>
       <GalleryFooter />
       <Lightbox state={lightbox} onClose={() => setLightbox(null)} />
     </>

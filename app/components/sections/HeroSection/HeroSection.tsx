@@ -6,7 +6,7 @@ export function HeroSection() {
 
   return (
     <section className="hero" id="home">
-      <img className="hero-bg-img" src="/main-image.JPG" alt="Pricilla Ricapa" />
+      <img className="hero-bg-img" src="/main-image.JPG" alt="Pricilla Ricapa on a walkway in Davos, with a World Economic Forum Annual Meeting banner behind her" />
       <div className="hero-glass-card">
         <h1>
           {t("From AI strategy to real ", "De la estrategia de IA a la ")}

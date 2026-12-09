@@ -30,7 +30,7 @@ const PLANS: Plan[] = [
     ],
   },
   {
-    tag: ["Most start here", "Punto de partida habitual"],
+    tag: ["Suggested start", "Inicio sugerido"],
     name: "Strategy Conversation",
     price: ["$350", "$350"],
     note: ["60 minutes", "60 minutos"],

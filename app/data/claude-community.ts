@@ -47,10 +47,10 @@ export const communityEvents: CommunityEvent[] = [
     name: "Boston | Claude Build Day",
     date: "September 23, 2026",
     time: "5:30 to 8:30 PM",
-    location: "Harvard Innovation Labs, Boston, MA",
+    location: "Chao Center, Harvard Business School, Boston, MA",
     type: "Workshop",
     description:
-      "A hands-on community workshop building with Claude, with challenge tracks spanning Delight/Everyday, Business, Technical Breakthrough, and Security. Includes a live Claude demonstration, collaborative building time, lightning demos, and networking. Attendees receive $50 in Anthropic API credits. No prior Claude experience required — bring a laptop and curiosity. Registration requires host approval; space is limited.",
+      "A hands-on community workshop building with Claude, with challenge tracks spanning Delight/Everyday, Business, Technical Breakthrough, and Security. Included a live Claude demonstration, collaborative building time, lightning demos, and networking. No prior Claude experience was required.",
     topics: [
       "Building with Claude",
       "AI agents",
@@ -58,8 +58,8 @@ export const communityEvents: CommunityEvent[] = [
       "Lightning demos",
       "Networking",
     ],
-    registrationUrl: "https://luma.com/claude-Boston001",
-    status: "upcoming",
+    registrationUrl: "",
+    status: "past",
   },
   {
     id: "build-with-claude-2026",
@@ -155,4 +155,4 @@ export const visionAreas: VisionArea[] = [
 /** Reused from the main PRICAPA site — do not invent new profile URLs. */
 export const COMMUNITY_LINKEDIN =
   "https://www.linkedin.com/in/pricilla-ricapa/";
-export const COMMUNITY_EMAIL = "pricilla@pricapa.com";
+export const COMMUNITY_EMAIL = "pricilla.ricapa@pricapa.com";

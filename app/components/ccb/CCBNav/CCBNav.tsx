@@ -5,7 +5,7 @@ import { PricapaMark } from "../PricapaMark/PricapaMark";
 export function CCBNav() {
   return (
     <header className="ccb-nav">
-      <Link to="/" className="ccb-nav-brand" aria-label="PRICAPA home">
+      <Link to="/" className="ccb-nav-brand">
         <PricapaMark size={38} strapline="AI × Deep Tech × Community" />
       </Link>
       <nav aria-label="Claude Community Boston">

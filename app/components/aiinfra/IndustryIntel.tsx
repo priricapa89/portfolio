@@ -192,9 +192,12 @@ export function ArchitectureCompare() {
       </figure>
       <div className="aii-arch-table" role="table" aria-label="Integrated single-satellite compared with distributed multi-satellite computing">
         <div className="aii-arch-row aii-arch-row-head" role="row">
-          <span role="columnheader" />
+          <span role="columnheader">
+            <span className="aii-visually-hidden">Aspect</span>
+          </span>
           <span role="columnheader">Integrated: one satellite</span>
           <span role="columnheader">Distributed: many satellites</span>
+          <span role="columnheader" className="aii-visually-hidden">Sources</span>
         </div>
         {ARCH_COMPARE.map((r) => (
           <div className="aii-arch-row" role="row" key={r.aspect}>
@@ -207,7 +210,7 @@ export function ArchitectureCompare() {
             <span role="cell" data-col="Many satellites">
               {r.distributed}
             </span>
-            <span className="aii-arch-src">
+            <span role="cell" className="aii-arch-src">
               <Cite ids={r.sources} />
             </span>
           </div>

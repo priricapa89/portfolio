@@ -161,10 +161,10 @@ export function SpacecraftExplorer() {
               }}
               className={`aii-pin${selected === p.id ? " is-active" : ""}`}
               onClick={() => pick(p.id)}
-              aria-label={`${p.name}: show details`}
+              aria-label={`${p.n} ${p.name}: show details`}
               tabIndex={-1}
             >
-              <span className="aii-pin-dot">{p.n}</span>
+              <span className="aii-pin-dot">{p.n}</span>{" "}
               <span className="aii-pin-label">{p.name}</span>
             </button>
           ))}

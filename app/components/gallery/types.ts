@@ -43,6 +43,7 @@ export interface EventNavItem {
 
 export interface LightboxState {
   src: string;
+  alt: string;
   cap: string;
   ctx: string;
 }

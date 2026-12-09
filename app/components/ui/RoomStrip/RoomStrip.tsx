@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import "../LogoMarquee/LogoMarquee.css";
 import "./RoomStrip.css";
+import { MotionToggle } from "../MotionToggle/MotionToggle";
 import { events, type OrgId } from "~/data/events";
 import { useLang } from "~/i18n/LanguageContext";
 
@@ -66,6 +67,7 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
       <div className="room-strip-head">
         <span className="room-strip-label">{label}</span>
         {note && <span className="room-strip-note">{note}</span>}
+        <MotionToggle />
       </div>
 
       <div className="logo-marquee-window room-strip-window">
@@ -74,7 +76,7 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
           {renderTiles(true)}
         </ul>
       </div>
-      <p className="room-strip-hint">{t("Tap a name to see the events.", "Toca un nombre para ver los eventos.")}</p>
+      <p className="room-strip-hint">{t("Select a name to see the events.", "Elige un nombre para ver los eventos.")}</p>
 
       <div id="room-strip-panel" className="room-strip-panel" hidden={!current} aria-live="polite">
         {current && (

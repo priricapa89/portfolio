@@ -22,7 +22,7 @@ export function PricapaMark({
     <span className="pr-mark">
       <img
         src="/pricapa-logo.png"
-        alt="PRICAPA"
+        alt={withWordmark ? "" : "PRICAPA"}
         width={size}
         height={size}
         className="pr-mark-img"

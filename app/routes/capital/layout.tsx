@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useLoaderData } from "react-router";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-600.css";
 import { Clock, CommandBar } from "~/capital/components/CommandBar";
+import { LegalLinks } from "~/components/legal/LegalLinks";
 import { Ticker } from "~/capital/components/Market";
 import { COMMANDS } from "~/capital/data/commands";
 import { formatRetrieved } from "~/capital/lib/format";
@@ -77,6 +78,7 @@ export default function CapitalLayout() {
         <p>
           The effective federal funds rate is subject to the Terms of Use at newyorkfed.org. The New York Fed is not responsible for its publication by Pricapa Capital, does not sanction or endorse any particular republication, and has no liability for your use.
         </p>
+        <LegalLinks />
       </footer>
     </div>
   );

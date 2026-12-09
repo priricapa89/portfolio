@@ -218,6 +218,20 @@
     grid-column: 1 / -1;
   }
 }
+/* Keyboard users: stop the strip and show every name, so the focused one is never off screen. */
+.room-strip-window:has(:focus-visible) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.room-strip-window:has(:focus-visible) .logo-marquee-track {
+  animation: none !important;
+  flex-wrap: wrap;
+  width: auto;
+  justify-content: center;
+}
+.room-strip-window:has(:focus-visible) li[aria-hidden="true"] {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .room-strip-window li[aria-hidden="true"] {
     display: none;

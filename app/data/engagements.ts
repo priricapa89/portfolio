@@ -9,7 +9,7 @@ export interface Pkg {
   price: Pair;
   note?: Pair;
   cta: Pair;
-  /** The usual starting point in its category. */
+  /** The suggested starting point in its category. */
   featured?: boolean;
 }
 

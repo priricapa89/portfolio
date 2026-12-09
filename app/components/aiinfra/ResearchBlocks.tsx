@@ -38,7 +38,7 @@ export function ResearchArticle() {
         </dl>
         <a
           className="aii-btn aii-btn-outline"
-          href="mailto:pricilla@pricapa.com?subject=Technical%20review%3A%20Orbital%20AI%20Infrastructure"
+          href="mailto:pricilla.ricapa@pricapa.com?subject=Technical%20review%3A%20Orbital%20AI%20Infrastructure"
         >
           Offer a technical review
         </a>

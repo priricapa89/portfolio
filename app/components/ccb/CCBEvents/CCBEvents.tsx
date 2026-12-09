@@ -58,8 +58,9 @@ export function CCBEvents() {
           <p className="ccb-eyebrow">Community calendar</p>
           <h2 id="ccb-events-h">Upcoming events</h2>
           <p className="ccb-events-sub">
-            Sessions are free and open. Registration always happens on the
-            official Claude Community Luma calendar, never here.
+            Sessions are free. Registration, which may need host approval,
+            always happens on the official Claude Community Luma calendar,
+            never here.
           </p>
         </div>
 

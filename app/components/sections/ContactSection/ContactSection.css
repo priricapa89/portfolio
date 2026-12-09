@@ -34,6 +34,7 @@
   color: var(--magenta);
 }
 .contact-form {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -58,7 +59,12 @@
   font-weight: 500;
 }
 .contact-sent a {
-  color: var(--magenta);
+  color: var(--purple);
+  text-decoration: underline;
+}
+.contact-error {
+  border-color: #9a2f1f;
+  color: #9a2f1f;
 }
 .contact .btn-primary {
   width: fit-content;

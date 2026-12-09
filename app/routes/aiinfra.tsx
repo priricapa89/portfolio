@@ -129,7 +129,7 @@ export default function AIInfra() {
 
   return (
     <>
-      <Nav />
+      <Nav mainId="aii-main" />
       <div className="aii" data-motion={motion ? "on" : "off"}>
         <SectionMenu sections={SECTIONS} />
         <p className="aii-status-strip" role="note">

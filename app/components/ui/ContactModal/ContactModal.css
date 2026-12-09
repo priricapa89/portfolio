@@ -105,15 +105,11 @@
   color: var(--magenta);
 }
 .cmodal-form {
+  position: relative;
   padding: 44px 36px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-.cmodal-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
 }
 .cmodal-group {
   display: flex;
@@ -121,9 +117,13 @@
   gap: 7px;
 }
 .cmodal-error {
-  font-size: 0.82rem;
-  color: var(--magenta);
+  font-size: 0.85rem;
+  color: #9a2f1f;
   margin: 0;
+}
+.cmodal-sent a {
+  color: var(--purple);
+  text-decoration: underline;
 }
 .cmodal-sent {
   padding: 14px 18px;
@@ -155,8 +155,5 @@
   }
   .cmodal-form {
     padding: 24px 24px 36px;
-  }
-  .cmodal-row {
-    grid-template-columns: 1fr;
   }
 }

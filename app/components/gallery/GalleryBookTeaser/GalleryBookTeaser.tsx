@@ -1,5 +1,4 @@
 import "./GalleryBookTeaser.css";
-import { EmailSubscribeForm } from "../../ui/EmailSubscribeForm/EmailSubscribeForm";
 
 export function GalleryBookTeaser() {
   return (
@@ -11,18 +10,9 @@ export function GalleryBookTeaser() {
             The book is <span className="warm-hl">coming.</span>
           </h2>
           <p className="book-sec-desc">
-            A work in progress — on the decade we&apos;re living through: AI,
+            A work in progress on the decade we&apos;re living through: AI,
             quantum, capital, and what it means to be human in an era of machine
             cognition. More details soon.
-          </p>
-          <div className="book-notify-gal">
-            <EmailSubscribeForm
-              buttonLabel="Notify me"
-              confirmationMessage="✅ You're on the list!"
-            />
-          </div>
-          <p className="book-sec-note">
-            No spam. Just one email when it&apos;s ready.
           </p>
         </div>
         <div>

@@ -68,38 +68,6 @@ export function meta({}: Route.MetaArgs) {
         },
       },
     },
-
-    {
-      "script:ld+json": {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        name: "Boston | Claude Build Day",
-        startDate: "2026-09-23T17:30:00-04:00",
-        endDate: "2026-09-23T20:30:00-04:00",
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        eventStatus: "https://schema.org/EventScheduled",
-        location: {
-          "@type": "Place",
-          name: "Harvard Innovation Labs",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Boston",
-            addressRegion: "MA",
-            addressCountry: "US",
-          },
-        },
-        description:
-          "A hands-on community workshop building with Claude, with challenge tracks spanning Delight/Everyday, Business, Technical Breakthrough, and Security. Includes a live Claude demonstration, collaborative building time, lightning demos, and networking. No prior Claude experience required.",
-        image: PAGE_IMAGE,
-        organizer: {
-          "@id": "https://pricapa.com/#pricilla",
-          "@type": "Person",
-          name: "Pricilla Ricapa",
-          url: "https://pricapa.com/",
-        },
-        url: "https://luma.com/claude-Boston001",
-      },
-    },
   ];
 }
 

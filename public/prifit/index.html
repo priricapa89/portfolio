@@ -11,12 +11,10 @@
 <meta property="og:url" content="https://pricapa.com/prifit">
 <link rel="canonical" href="https://pricapa.com/prifit">
 <link rel="icon" href="/prifit/img/mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css" rel="stylesheet">
 <style>
   :root {
-    --plum: #3b2d4f; --ink2: #66597c; --muted: #8a7f9c;
+    --plum: #3b2d4f; --ink2: #66597c; --muted: #6f6482;
     --lav: #a98bd6; --lav-d: #7d5fb8; --lav-soft: #f1ebf9; --lav-line: #e3d8f2;
     --peach: #f7dccb; --rose: #ecc6d2; --sage: #b9cab7; --sage-d: #6f8a6c;
     --cream: #fcf8f5; --white: #fff;
@@ -32,6 +30,10 @@
   button { cursor: pointer; border: 0; background: none; }
   img { display: block; max-width: 100%; }
   :focus-visible { outline: 2px solid var(--lav-d); outline-offset: 3px; }
+  .hero :focus-visible, footer :focus-visible { outline-color: #fff; }
+  .skip { position: fixed; left: 12px; top: -90px; z-index: 100; padding: 10px 18px; border-radius: 8px; background: var(--dark); color: #fff; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .pause { position: absolute; z-index: 5; right: 18px; bottom: 16px; min-height: 32px; padding: 0 14px; border-radius: 20px; background: rgba(28, 23, 36, 0.55); color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); font-size: 0.75rem; cursor: pointer; }
   .wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
   .caps { font-size: 0.74rem; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 500; }
   .disp { font-family: var(--serif); font-weight: 500; line-height: 1.05; }
@@ -219,9 +221,6 @@
   .mbig li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
   .mhead img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
   .mbig img { border-radius: 0; object-position: 62% 15%; }
-  .ficons { display: flex; flex-wrap: wrap; gap: 18px 30px; margin-top: 26px; }
-  .ficons span { display: flex; align-items: center; gap: 10px; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; }
-  .ficons svg { width: 26px; height: 26px; stroke: var(--lav-d); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
   /* plans */
   .plans-bg { background: linear-gradient(180deg, #fff, var(--lav-soft)); }
@@ -284,23 +283,31 @@
   .wl h2 { font-size: clamp(2.6rem, 4.6vw, 3.8rem); }
   .wl p { margin-top: 14px; color: #f2e9fb; font-size: 1.08rem; }
   .form { background: rgba(255, 255, 255, 0.95); color: var(--plum); border-radius: 26px; padding: 30px; }
-  .form label { display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 14px 0 6px; color: var(--ink2); }
+  .form label, .form legend { display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 14px 0 6px; color: var(--ink2); }
   .form input[type="text"], .form input[type="email"] { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--lav-line); background: #fff; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips label { margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 30px; border: 1px solid var(--lav-line); text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--plum); cursor: pointer; }
   .chips input { accent-color: var(--lav-d); }
+  .form fieldset { border: 0; padding: 0; margin: 14px 0 0; min-width: 0; }
+  .form legend { padding: 0; margin-bottom: 8px; }
+  .form label.agree { display: flex; align-items: flex-start; gap: 10px; text-transform: none; letter-spacing: 0; font-size: 0.86rem; line-height: 1.5; margin-top: 14px; }
+  .form label.agree input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--lav-d); }
+  .form label.agree a { text-decoration: underline; }
   .form .btn { width: 100%; margin-top: 20px; }
   .form .err { color: #a33; font-size: 0.86rem; margin-top: 8px; min-height: 1.2em; }
   .thanks { text-align: center; padding: 30px 10px; }
   .thanks b { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 500; }
+  .wl .thanks p { color: var(--ink2); }
 
   footer { background: var(--dark); color: var(--dark-ink2); padding: 60px 0 40px; font-size: 0.92rem; }
   footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
   footer .logo b { color: var(--dark-ink); }
-  footer h4 { color: var(--dark-ink); font-weight: 500; letter-spacing: 0.18em; font-size: 0.74rem; text-transform: uppercase; margin-bottom: 14px; }
+  footer h3 { color: var(--dark-ink); font-weight: 500; letter-spacing: 0.18em; font-size: 0.74rem; text-transform: uppercase; margin-bottom: 14px; }
   footer a { display: block; padding: 3px 0; }
   footer a:hover { color: #fff; }
   footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--dark3); padding-top: 22px; font-size: 0.8rem; }
+  footer .policy { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; align-items: center; }
+  footer .policy a { display: inline-block; text-decoration: underline; text-underline-offset: 3px; padding: 5px 0; }
 
   /* reader (recipes and articles) */
   .reader { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(28, 23, 36, 0.55); backdrop-filter: blur(6px); }
@@ -379,6 +386,7 @@
 </head>
 <body>
 
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="es">Saltar al contenido</span></a>
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="PriFit home"><img src="/prifit/img/mark.png" alt=""><b>PRIFIT</b></a>
@@ -405,6 +413,7 @@
   <a class="btn p" href="#waitlist"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></a>
 </div>
 
+<main id="main">
 <section class="hero" id="top" aria-roledescription="carousel" aria-label="PriFit">
   <div class="slide s1 on" aria-roledescription="slide">
     <div class="bg"></div>
@@ -432,7 +441,7 @@
     <div class="txt">
       <div class="caps">Mindfulness</div>
       <h2 class="disp"><span class="en">A calmer mind, <em>higher potential</em></span><span class="es">Una mente en calma, <em>más potencial</em></span></h2>
-      <p><span class="en">Breathwork, stillness and daily rituals to reduce stress, improve focus and stay aligned with your purpose.</span><span class="es">Respiración, quietud y rituales diarios para bajar el estrés, mejorar el enfoque y mantenerte alineada con tu propósito.</span></p>
+      <p><span class="en">Breathwork, stillness and daily rituals: quiet time to pause, focus and stay aligned with your purpose.</span><span class="es">Respiración, quietud y rituales diarios: un momento de calma para hacer una pausa, enfocarte y mantenerte alineada con tu propósito.</span></p>
       <div class="btns"><a class="btn p" href="#waitlist"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></a></div>
     </div>
   </div>
@@ -459,6 +468,7 @@
   <button class="arrow l" type="button" aria-label="Previous slide">‹</button>
   <button class="arrow r" type="button" aria-label="Next slide">›</button>
   <div class="dots" id="dots"></div>
+  <button class="pause" type="button" id="pause"><span class="en">Pause slides</span><span class="es">Pausar</span></button>
 </section>
 
 <section class="pillars" aria-label="Four pillars">
@@ -578,17 +588,17 @@
       </div>
       <div class="poster rv">
         <div class="pimg"><img src="/prifit/img/poster-mind.jpg" alt="Meditating on a mountain at sunset">
-          <div class="pt"><div class="brand"><img src="/prifit/img/mark.png" alt="">PRIFIT</div><div class="lbl">Mindfulness</div><h3><span class="en">A calmer mind, <em>higher potential</em></span><span class="es">Una mente en calma, <em>más potencial</em></span></h3><p><span class="en">Breathwork, stillness and daily rituals to reduce stress, improve focus and stay aligned with your purpose.</span><span class="es">Respiración, quietud y rituales diarios para bajar el estrés, mejorar el enfoque y mantenerte alineada con tu propósito.</span></p></div>
-          <div class="picons"><span><svg viewBox="0 0 36 36"><path d="M18 30c-5-3-7-8-7-13 3 2 6 4 7 8 1-4 4-6 7-8 0 5-2 10-7 13z"/><path d="M18 30c-6 0-11-2-13-6 4-1 8 0 11 2M18 30c6 0 11-2 13-6-4-1-8 0-11 2"/></svg><span class="en">Breathwork</span><span class="es">Respiración</span></span><span><svg viewBox="0 0 36 36"><path d="M24 6a12 12 0 1 0 8 19A10 10 0 0 1 24 6z"/></svg><span class="en">Better sleep</span><span class="es">Mejor sueño</span></span><span><svg viewBox="0 0 36 36"><ellipse cx="18" cy="9" rx="6" ry="3.5"/><ellipse cx="18" cy="18" rx="9" ry="4"/><ellipse cx="18" cy="28" rx="12" ry="4.5"/></svg><span class="en">Stress relief</span><span class="es">Menos estrés</span></span><span><svg viewBox="0 0 36 36"><path d="M6 26h24M10 26a8 8 0 0116 0M18 10v4M8 15l3 3M28 15l-3 3M3 20h4M29 20h4"/></svg><span class="en">Clarity</span><span class="es">Claridad</span></span></div>
+          <div class="pt"><div class="brand"><img src="/prifit/img/mark.png" alt="">PRIFIT</div><div class="lbl">Mindfulness</div><h3><span class="en">A calmer mind, <em>higher potential</em></span><span class="es">Una mente en calma, <em>más potencial</em></span></h3><p><span class="en">Breathwork, stillness and daily rituals: quiet time to pause, focus and stay aligned with your purpose.</span><span class="es">Respiración, quietud y rituales diarios: un momento de calma para hacer una pausa, enfocarte y mantenerte alineada con tu propósito.</span></p></div>
+          <div class="picons"><span><svg viewBox="0 0 36 36"><path d="M18 30c-5-3-7-8-7-13 3 2 6 4 7 8 1-4 4-6 7-8 0 5-2 10-7 13z"/><path d="M18 30c-6 0-11-2-13-6 4-1 8 0 11 2M18 30c6 0 11-2 13-6-4-1-8 0-11 2"/></svg><span class="en">Breathwork</span><span class="es">Respiración</span></span><span><svg viewBox="0 0 36 36"><path d="M24 6a12 12 0 1 0 8 19A10 10 0 0 1 24 6z"/></svg><span class="en">Sleep routine</span><span class="es">Rutina de sueño</span></span><span><svg viewBox="0 0 36 36"><ellipse cx="18" cy="9" rx="6" ry="3.5"/><ellipse cx="18" cy="18" rx="9" ry="4"/><ellipse cx="18" cy="28" rx="12" ry="4.5"/></svg><span class="en">Quiet time</span><span class="es">Calma</span></span><span><svg viewBox="0 0 36 36"><path d="M6 26h24M10 26a8 8 0 0116 0M18 10v4M8 15l3 3M28 15l-3 3M3 20h4M29 20h4"/></svg><span class="en">Clarity</span><span class="es">Claridad</span></span></div>
         </div>
-        <div class="pm"><p><span class="en">Breathwork, stillness and daily rituals to reduce stress, improve focus and stay aligned with your purpose.</span><span class="es">Respiración, quietud y rituales diarios para bajar el estrés, mejorar el enfoque y mantenerte alineada con tu propósito.</span></p><div class="row4"><div><svg viewBox="0 0 36 36"><path d="M18 30c-5-3-7-8-7-13 3 2 6 4 7 8 1-4 4-6 7-8 0 5-2 10-7 13z"/><path d="M18 30c-6 0-11-2-13-6 4-1 8 0 11 2M18 30c6 0 11-2 13-6-4-1-8 0-11 2"/></svg><span class="en">Breathwork</span><span class="es">Respiración</span></div><div><svg viewBox="0 0 36 36"><path d="M24 6a12 12 0 1 0 8 19A10 10 0 0 1 24 6z"/></svg><span class="en">Better sleep</span><span class="es">Mejor sueño</span></div><div><svg viewBox="0 0 36 36"><ellipse cx="18" cy="9" rx="6" ry="3.5"/><ellipse cx="18" cy="18" rx="9" ry="4"/><ellipse cx="18" cy="28" rx="12" ry="4.5"/></svg><span class="en">Stress relief</span><span class="es">Menos estrés</span></div><div><svg viewBox="0 0 36 36"><path d="M6 26h24M10 26a8 8 0 0116 0M18 10v4M8 15l3 3M28 15l-3 3M3 20h4M29 20h4"/></svg><span class="en">Clarity</span><span class="es">Claridad</span></div></div></div>
+        <div class="pm"><p><span class="en">Breathwork, stillness and daily rituals: quiet time to pause, focus and stay aligned with your purpose.</span><span class="es">Respiración, quietud y rituales diarios: un momento de calma para hacer una pausa, enfocarte y mantenerte alineada con tu propósito.</span></p><div class="row4"><div><svg viewBox="0 0 36 36"><path d="M18 30c-5-3-7-8-7-13 3 2 6 4 7 8 1-4 4-6 7-8 0 5-2 10-7 13z"/><path d="M18 30c-6 0-11-2-13-6 4-1 8 0 11 2M18 30c6 0 11-2 13-6-4-1-8 0-11 2"/></svg><span class="en">Breathwork</span><span class="es">Respiración</span></div><div><svg viewBox="0 0 36 36"><path d="M24 6a12 12 0 1 0 8 19A10 10 0 0 1 24 6z"/></svg><span class="en">Sleep routine</span><span class="es">Rutina de sueño</span></div><div><svg viewBox="0 0 36 36"><ellipse cx="18" cy="9" rx="6" ry="3.5"/><ellipse cx="18" cy="18" rx="9" ry="4"/><ellipse cx="18" cy="28" rx="12" ry="4.5"/></svg><span class="en">Quiet time</span><span class="es">Calma</span></div><div><svg viewBox="0 0 36 36"><path d="M6 26h24M10 26a8 8 0 0116 0M18 10v4M8 15l3 3M28 15l-3 3M3 20h4M29 20h4"/></svg><span class="en">Clarity</span><span class="es">Claridad</span></div></div></div>
       </div>
     </div>
     <div class="gets">
       <a class="gcard rv" href="https://claude.ai/artifact/V8pqmKR335mynB9RnCZcus" target="_blank" rel="noopener"><img src="/prifit/img/get-access.jpg" alt=""><div class="gt"><svg viewBox="0 0 36 36"><rect x="6" y="8" width="24" height="22" rx="3"/><path d="M6 14h24M12 4v6M24 4v6M11 20h5M11 25h9"/></svg><b><span class="en">Full access</span><span class="es">Acceso completo</span></b><p><span class="en">Every training plan, meal guide and mindfulness session in one subscription.</span><span class="es">Todos los planes de entrenamiento, guías de comida y sesiones de mindfulness en una suscripción.</span></p><span class="go"><span class="en">Open the app preview</span><span class="es">Abrir la versión preliminar</span> ↗</span></div></a>
       <div class="gcard rv"><img src="/prifit/img/get-food.jpg" alt=""><div class="gt"><svg viewBox="0 0 36 36"><path d="M6 18h24a12 12 0 01-24 0zM14 12c0-3 3-3 3-6M20 12c0-3 3-3 3-6"/></svg><b><span class="en">Nutrition guides</span><span class="es">Guías de nutrición</span></b><p><span class="en">Simple meals and recipes that fuel training and everyday energy.</span><span class="es">Comidas y recetas sencillas que dan energía para entrenar y para el día.</span></p></div></div>
       <div class="gcard rv"><img src="/prifit/img/get-progress.jpg" alt=""><div class="gt"><svg viewBox="0 0 36 36"><path d="M6 30V22M13 30V17M20 30V12M27 30V7"/></svg><b><span class="en">Progress you can see</span><span class="es">Progreso visible</span></b><p><span class="en">A dashboard for sleep, recovery and balance, week after week.</span><span class="es">Un panel de sueño, recuperación y balance, semana a semana.</span></p></div></div>
-      <div class="gcard rv"><img src="/prifit/img/get-community.jpg" alt=""><div class="gt"><svg viewBox="0 0 36 36"><circle cx="13" cy="12" r="5"/><circle cx="25" cy="13" r="4"/><path d="M4 30c0-6 4-9 9-9s9 3 9 9M21 30c0-4 2-7 6-7s6 3 6 7"/></svg><b><span class="en">Community</span><span class="es">Comunidad</span></b><p><span class="en">A global community of people on the same path, sharing progress, questions and wins.</span><span class="es">Una comunidad global de personas en el mismo camino, que comparten avances, preguntas y logros.</span></p></div></div>
+      <div class="gcard rv"><img src="/prifit/img/get-community.jpg" alt=""><div class="gt"><svg viewBox="0 0 36 36"><circle cx="13" cy="12" r="5"/><circle cx="25" cy="13" r="4"/><path d="M4 30c0-6 4-9 9-9s9 3 9 9M21 30c0-4 2-7 6-7s6 3 6 7"/></svg><b><span class="en">Community</span><span class="es">Comunidad</span></b><p><span class="en">A planned space for people on the same path to share progress, questions and wins.</span><span class="es">Un espacio en preparación para que personas en el mismo camino compartan avances, preguntas y logros.</span></p></div></div>
     </div>
   </div>
 </section>
@@ -602,8 +612,8 @@
     </div>
     <div class="plans">
       <div class="plan rv"><h3><span class="en">Six months</span><span class="es">Semestral</span></h3><div class="save"><span class="en">A season of change</span><span class="es">Una temporada de cambio</span></div><div class="price"><span class="en">Price at launch</span><span class="es">Precio en el lanzamiento</span><small><span class="en">Billed every six months</span><span class="es">Pago cada seis meses</span></small></div><ul><li><span class="en">Full app access</span><span class="es">Acceso completo a la app</span></li><li><span class="en">Training, meals and mindfulness</span><span class="es">Entrenamiento, recetas y mindfulness</span></li><li><span class="en">Longevity dashboard</span><span class="es">Panel de longevidad</span></li></ul><a class="btn o" href="#waitlist"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></a></div>
-      <div class="plan best rv"><span class="tag"><span class="en">Best value</span><span class="es">Mejor precio</span></span><h3><span class="en">Yearly</span><span class="es">Anual</span></h3><div class="save"><span class="en">For the long game</span><span class="es">Para el largo plazo</span></div><div class="price"><span class="en">Price at launch</span><span class="es">Precio en el lanzamiento</span><small><span class="en">Billed once a year</span><span class="es">Un pago al año</span></small></div><ul><li><span class="en">Full app access</span><span class="es">Acceso completo a la app</span></li><li><span class="en">Training, meals and mindfulness</span><span class="es">Entrenamiento, recetas y mindfulness</span></li><li><span class="en">Longevity dashboard</span><span class="es">Panel de longevidad</span></li><li><span class="en">First access to new programs</span><span class="es">Acceso primero a nuevos programas</span></li></ul><a class="btn p" href="#waitlist"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></a></div>
-      <div class="plan rv"><h3><span class="en">Monthly</span><span class="es">Mensual</span></h3><div class="save"><span class="en">Start at your pace</span><span class="es">Empieza a tu ritmo</span></div><div class="price"><span class="en">Price at launch</span><span class="es">Precio en el lanzamiento</span><small><span class="en">Billed monthly, cancel anytime</span><span class="es">Pago mensual, cancela cuando quieras</span></small></div><ul><li><span class="en">Full app access</span><span class="es">Acceso completo a la app</span></li><li><span class="en">Training, meals and mindfulness</span><span class="es">Entrenamiento, recetas y mindfulness</span></li><li><span class="en">Longevity dashboard</span><span class="es">Panel de longevidad</span></li></ul><a class="btn o" href="#waitlist"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></a></div>
+      <div class="plan best rv"><h3><span class="en">Yearly</span><span class="es">Anual</span></h3><div class="save"><span class="en">For the long game</span><span class="es">Para el largo plazo</span></div><div class="price"><span class="en">Price at launch</span><span class="es">Precio en el lanzamiento</span><small><span class="en">Billed once a year</span><span class="es">Un pago al año</span></small></div><ul><li><span class="en">Full app access</span><span class="es">Acceso completo a la app</span></li><li><span class="en">Training, meals and mindfulness</span><span class="es">Entrenamiento, recetas y mindfulness</span></li><li><span class="en">Longevity dashboard</span><span class="es">Panel de longevidad</span></li><li><span class="en">First access to new programs</span><span class="es">Acceso primero a nuevos programas</span></li></ul><a class="btn p" href="#waitlist"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></a></div>
+      <div class="plan rv"><h3><span class="en">Monthly</span><span class="es">Mensual</span></h3><div class="save"><span class="en">Start at your pace</span><span class="es">Empieza a tu ritmo</span></div><div class="price"><span class="en">Price at launch</span><span class="es">Precio en el lanzamiento</span><small><span class="en">Billed monthly. Terms shown at launch</span><span class="es">Pago mensual. Condiciones en el lanzamiento</span></small></div><ul><li><span class="en">Full app access</span><span class="es">Acceso completo a la app</span></li><li><span class="en">Training, meals and mindfulness</span><span class="es">Entrenamiento, recetas y mindfulness</span></li><li><span class="en">Longevity dashboard</span><span class="es">Panel de longevidad</span></li></ul><a class="btn o" href="#waitlist"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></a></div>
     </div>
   </div>
 </section>
@@ -640,8 +650,7 @@
     <div class="rv">
       <span class="soon"><span class="en">Coming soon</span><span class="es">Muy pronto</span></span>
       <h2 class="disp">Daily <em>Foundation</em></h2>
-      <p><span class="en">A daily blend of high-quality nutrition to fuel your performance, vitality and long-term well-being. Vanilla, designed to sit alongside the app's training and meal plans.</span><span class="es">Una mezcla diaria de nutrición de alta calidad para impulsar tu rendimiento, tu vitalidad y tu bienestar a largo plazo. Sabor vainilla, pensada para acompañar los planes de entrenamiento y comidas de la app.</span></p>
-      <div class="ficons"><span><svg viewBox="0 0 26 26"><path d="M2 13h22M5 9v8M8 7v12M18 7v12M21 9v8"/></svg><span class="en">Performance</span><span class="es">Rendimiento</span></span><span><svg viewBox="0 0 26 26"><path d="M13 21c-4-2-5-6-5-9 2 1 4 3 5 6 1-3 3-5 5-6 0 3-1 7-5 9z"/></svg><span class="en">Consciousness</span><span class="es">Conciencia</span></span><span><svg viewBox="0 0 26 26"><path d="M13 13c-2-3-4-4-6-4a4 4 0 000 8c2 0 4-1 6-4zm0 0c2 3 4 4 6 4a4 4 0 000-8c-2 0-4 1-6 4z"/></svg><span class="en">Longevity</span><span class="es">Longevidad</span></span><span><svg viewBox="0 0 26 26"><path d="M13 2l2.5 8.5L24 13l-8.5 2.5L13 24l-2.5-8.5L2 13l8.5-2.5z"/></svg><span class="en">Human potential</span><span class="es">Potencial humano</span></span></div>
+      <p><span class="en">A daily nutrition blend in vanilla, designed to sit alongside the app's training and meal plans. It is not for sale yet. The picture is a product mockup.</span><span class="es">Una mezcla nutricional diaria sabor vainilla, pensada para acompañar los planes de entrenamiento y comidas de la app. Todavía no está a la venta. La imagen es una maqueta del producto.</span></p>
       <p><span class="en">Ingredients and launch date will be shared with the waitlist first.</span><span class="es">Los ingredientes y la fecha de lanzamiento se compartirán primero con la lista de espera.</span></p>
       <div style="margin-top:26px"><a class="btn p" href="#waitlist"><span class="en">Get notified</span><span class="es">Avísame</span></a></div>
     </div>
@@ -670,17 +679,20 @@
     </div>
     <form class="form rv" id="wlForm" novalidate>
       <div id="wlFields">
-        <label for="wlName"><span class="en">First name</span><span class="es">Nombre</span></label>
+        <label for="wlName"><span class="en">First name (optional)</span><span class="es">Nombre (opcional)</span></label>
         <input type="text" id="wlName" autocomplete="given-name">
         <label for="wlEmail"><span class="en">Email</span><span class="es">Correo</span></label>
         <input type="email" id="wlEmail" autocomplete="email" required>
-        <label><span class="en">I'm most interested in</span><span class="es">Me interesa más</span></label>
+        <fieldset>
+        <legend><span class="en">I'm most interested in (optional)</span><span class="es">Me interesa más (opcional)</span></legend>
         <div class="chips">
           <label><input type="checkbox" value="training"><span class="en">Training</span><span class="es">Entrenamiento</span></label>
           <label><input type="checkbox" value="nutrition"><span class="en">Nutrition</span><span class="es">Nutrición</span></label>
           <label><input type="checkbox" value="mindfulness">Mindfulness</label>
           <label><input type="checkbox" value="daily-foundation">Daily Foundation</label>
         </div>
+        </fieldset>
+        <label class="agree"><input type="checkbox" id="wlConsent" required><span><span class="en">I agree to receive PriFit news by email and to the <a href="/privacy">privacy policy</a>. I can unsubscribe at any time.</span><span class="es">Acepto recibir novedades de PriFit por correo y la <a href="/privacy">política de privacidad</a>. Puedo darme de baja cuando quiera.</span></span></label>
         <div class="err" id="wlErr" aria-live="polite"></div>
         <button class="btn p" type="submit"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></button>
       </div>
@@ -689,6 +701,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div>
@@ -696,16 +710,27 @@
       <p style="margin-top:14px;max-width:320px"><span class="en">Unleashing human potential through performance, consciousness, wellness and longevity.</span><span class="es">Potenciando el ser humano a través del rendimiento, la conciencia, el bienestar y la longevidad.</span></p>
     </div>
     <div>
-      <h4><span class="en">Explore</span><span class="es">Explora</span></h4>
+      <h3><span class="en">Explore</span><span class="es">Explora</span></h3>
       <a href="#app"><span class="en">The app</span><span class="es">La app</span></a><a href="#plans"><span class="en">Plans</span><span class="es">Planes</span></a><a href="#meals"><span class="en">Meals</span><span class="es">Recetas</span></a><a href="#journal"><span class="en">Journal</span><span class="es">Blog</span></a><a href="#story"><span class="en">Our story</span><span class="es">Nuestra historia</span></a>
     </div>
     <div>
-      <h4><span class="en">More</span><span class="es">Más</span></h4>
+      <h3><span class="en">More</span><span class="es">Más</span></h3>
       <a href="https://claude.ai/artifact/V8pqmKR335mynB9RnCZcus" target="_blank" rel="noopener"><span class="en">App preview</span><span class="es">Versión preliminar</span> ↗</a>
       <a href="#waitlist"><span class="en">Waitlist</span><span class="es">Lista de espera</span></a>
       <a href="https://pricapa.com" target="_blank" rel="noopener">PRICAPA ↗</a>
     </div>
-    <div class="legal">© 2026 PriFit · Lima, Peru. <span class="en">PriFit content is general wellness information, not medical advice. Talk to a health professional before changing your training or diet.</span><span class="es">El contenido de PriFit es información general de bienestar, no consejo médico. Consulta a un profesional de la salud antes de cambiar tu entrenamiento o tu alimentación.</span></div>
+    <div class="legal">© 2026 PriFit · Lima, Peru. <span class="en">PriFit content is general wellness information, not medical advice. Talk to a health professional before changing your training or diet.</span><span class="es">El contenido de PriFit es información general de bienestar, no consejo médico. Consulta a un profesional de la salud antes de cambiar tu entrenamiento o tu alimentación.</span>
+      <span class="en">Some images on this page were created with AI.</span><span class="es">Algunas imágenes de esta página fueron creadas con IA.</span>
+      <div class="policy">
+        <span><span class="en">PriFit is a project of Pricilla Ricapa.</span><span class="es">PriFit es un proyecto de Pricilla Ricapa.</span></span>
+        <a href="mailto:pricilla.ricapa@pricapa.com">pricilla.ricapa@pricapa.com</a>
+        <a href="/privacy"><span class="en">Privacy</span><span class="es">Privacidad</span></a>
+        <a href="/terms"><span class="en">Terms</span><span class="es">Términos</span></a>
+        <a href="/cookies">Cookies</a>
+        <a href="/refunds"><span class="en">Refunds</span><span class="es">Reembolsos</span></a>
+        <a href="/image-copyright"><span class="en">Image copyright</span><span class="es">Créditos de imágenes</span></a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -734,18 +759,28 @@
   [].forEach.call(drawer.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { drawer.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }); });
 
   // hero carousel
-  var slides = document.querySelectorAll(".slide"), dots = document.getElementById("dots"), cur = 0, timer;
+  var slides = document.querySelectorAll(".slide"), dots = document.getElementById("dots"), cur = 0, timer, paused = false, holding = false;
+  var pauseBtn = document.getElementById("pause");
   [].forEach.call(slides, function (s, i) { var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Slide " + (i + 1)); d.addEventListener("click", function () { go(i, true); }); dots.appendChild(d); });
   function go(i, user) {
     cur = (i + slides.length) % slides.length;
-    [].forEach.call(slides, function (s, k) { s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+    [].forEach.call(slides, function (s, k) { s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); s.inert = k !== cur; });
     [].forEach.call(dots.children, function (d, k) { d.setAttribute("aria-current", k === cur ? "true" : "false"); });
     if (user) restart();
   }
-  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(cur + 1); }, 6500); }
+  function restart() { clearInterval(timer); if (!reduce && !paused && !holding) timer = setInterval(function () { go(cur + 1); }, 6500); }
+  if (reduce) pauseBtn.hidden = true;
+  pauseBtn.addEventListener("click", function () {
+    paused = !paused;
+    pauseBtn.innerHTML = paused ? '<span class="en">Play slides</span><span class="es">Reanudar</span>' : '<span class="en">Pause slides</span><span class="es">Pausar</span>';
+    restart();
+  });
   document.querySelector(".arrow.l").addEventListener("click", function () { go(cur - 1, true); });
   document.querySelector(".arrow.r").addEventListener("click", function () { go(cur + 1, true); });
   var hero = document.querySelector(".hero"), tx = null;
+  // keyboard users: hold the slide still while focus is inside it
+  hero.addEventListener("focusin", function (e) { if (e.target !== pauseBtn && e.target.matches(":focus-visible")) { holding = true; restart(); } });
+  hero.addEventListener("focusout", function (e) { if (holding && !hero.contains(e.relatedTarget)) { holding = false; restart(); } });
   hero.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true); tx = null; });
   go(0); restart();
@@ -811,19 +846,25 @@
   });
   reader.querySelector(".x").addEventListener("click", closeReader);
   reader.addEventListener("click", function (e) { if (e.target === reader) closeReader(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && reader.classList.contains("open")) closeReader(); });
+  document.addEventListener("keydown", function (e) {
+    if (!reader.classList.contains("open")) return;
+    if (e.key === "Escape") closeReader();
+    // the close button is the only control in the pop-up, so Tab stays on it
+    if (e.key === "Tab") { e.preventDefault(); reader.querySelector(".x").focus(); }
+  });
 
   // waitlist: sent to the site's contact endpoint, which emails the sign-up
   document.getElementById("wlForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var email = document.getElementById("wlEmail").value.trim(), err = document.getElementById("wlErr");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = lang === "en" ? "Please enter a valid email." : "Escribe un correo válido."; document.getElementById("wlEmail").focus(); return; }
+    if (!document.getElementById("wlConsent").checked) { err.textContent = lang === "en" ? "Please tick the consent box to join." : "Marca la casilla de consentimiento para unirte."; document.getElementById("wlConsent").focus(); return; }
     err.textContent = "";
     var btn = this.querySelector("button[type=submit]"), name = document.getElementById("wlName").value.trim();
     var picks = [].map.call(this.querySelectorAll(".chips input:checked"), function (c) { return c.value; });
     var fd = new FormData();
-    fd.append("firstName", name || "PriFit visitor");
-    fd.append("lastName", "");
+    fd.append("name", name);
+    fd.append("consent", "yes");
     fd.append("email", email);
     fd.append("interest", "PriFit waitlist");
     fd.append("message", "PriFit waitlist sign-up.\nInterested in: " + (picks.length ? picks.join(", ") : "not specified") + "\nLanguage: " + lang.toUpperCase());

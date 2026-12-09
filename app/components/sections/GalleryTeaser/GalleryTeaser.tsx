@@ -38,7 +38,7 @@ export function GalleryTeaser() {
           <div className="ep-info">
             <div className="ep-label">All events</div>
             <div className="ep-title">View full gallery →</div>
-            <div className="ep-sub">IEEE · Harvard Quantum · WEF 2026 and more</div>
+            <div className="ep-sub">IEEE · Quantum & AI Impact Series · WEF 2026 and more</div>
           </div>
         </Link>
       </div>

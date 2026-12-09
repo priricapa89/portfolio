@@ -3,29 +3,26 @@ import type { Photo, LightboxState } from "../types";
 import { TagList } from "../../ui/TagList/TagList";
 
 export function PhotoCard({ photo, onZoom }: { photo: Photo; onZoom: (state: LightboxState) => void }) {
-  const { imgSrc, imgAlt = "", icon = "📷", label, cap, ctx, tags = [], featured, wide } = photo;
-
-  function handleZoom() {
-    if (imgSrc) onZoom({ src: imgSrc, cap, ctx });
-  }
+  const { imgSrc, imgAlt = "", cap, ctx, tags = [], featured, wide } = photo;
 
   return (
-    <div className={`pc${featured ? " feat" : ""}`}>
-      <div className={`pimg${wide ? " wide" : ""}`}>
-        {imgSrc ? (
+    <div className={`pc${featured ? " feat" : ""}${!imgSrc && wide ? " text-wide" : ""}`}>
+      {imgSrc && (
+        <div className={`pimg${wide ? " wide" : ""}`}>
           <img src={imgSrc} alt={imgAlt} />
-        ) : (
-          <div className="ph">
-            <span className="ph-icon">{icon}</span>
-            <span className="ph-label">{label}</span>
-            <span className="ph-url">upload to cloudinary → paste URL in src=""</span>
-          </div>
-        )}
-        <button className="pzoom" onClick={handleZoom} aria-label="Zoom photo">⛶</button>
-      </div>
+          <button
+            type="button"
+            className="pzoom"
+            onClick={() => onZoom({ src: imgSrc, alt: imgAlt, cap, ctx })}
+            aria-label={`Enlarge photo: ${cap}`}
+          >
+            <span aria-hidden="true">⛶</span>
+          </button>
+        </div>
+      )}
       <div className="pinfo">
-        <div className="pcap">{cap}</div>
-        <div className="pctx">{ctx}</div>
+        <h3 className="pcap">{cap}</h3>
+        <p className="pctx">{ctx}</p>
         {tags.length > 0 && (
           <TagList tags={tags} className="ptags" tagClassName="ptag" />
         )}

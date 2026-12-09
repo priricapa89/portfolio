@@ -34,14 +34,10 @@ export function TopicsSection() {
       <div id="topics-grid" className="topics-grid" hidden={!open}>
         {topics.map((topic) => (
           <a className="topic-card" href={topic.href} target="_blank" rel="noreferrer" key={topic.num}>
-            <div className="topic-arrow">↗</div>
+            <div className="topic-arrow" aria-hidden="true">↗</div>
             <div className="topic-num">{topic.num}</div>
             <h3>{topic.title}</h3>
             <p>{topic.body}</p>
-            <div className="topic-links">
-              <span className="tlink">📝 Analysis</span>
-              <span className="tlink">▶ Video</span>
-            </div>
           </a>
         ))}
       </div>

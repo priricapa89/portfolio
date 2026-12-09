@@ -36,7 +36,6 @@ export function initAbout(root: HTMLElement, opts: { openContact: () => void }):
     var a = document.createElement("a");
     a.href = "#" + IDS[k];
     a.innerHTML = "<i>0" + k + "</i>" + STAR + "<span>" + n + "</span>";
-    a.setAttribute("aria-label", n);
     rail.appendChild(a); links.push(a);
   });
 
@@ -57,8 +56,8 @@ export function initAbout(root: HTMLElement, opts: { openContact: () => void }):
         story: "I organize it as an independent volunteer. People bring a real problem and build a working agent for it, together. Two workshops so far, the latest at Harvard Business School." },
       { name: "Panels and talks", when: "September 2026", role: "Speaker · Panelist",
         story: "A live build of an AI Chief of Staff for a financial-services audience at Adopt The Brand Day in Newport. Panelist on Responsible Innovation at Scale at a NuVert executive event." },
-      { name: "Harvard", when: "2026", role: "Attendee · Host",
-        story: "The Harvard Quantum Symposium, part of the Quantum & AI Impact Series, and the latest Claude Community Boston workshop, which I hosted at Harvard Business School." },
+      { name: "Harvard", when: "2026", role: "Host",
+        story: "The latest Claude Community Boston workshop, which I hosted at Harvard Business School." },
       { name: "MIT", when: "2023 to 2026", role: "Participant",
         story: "MIT Generative AI Week in 2023, TEDxMIT at MIT Sloan in 2024 and MIT Future Fest in October 2026." },
       { name: "Physical AI", when: "", role: "Participant",
@@ -246,11 +245,13 @@ export function initAbout(root: HTMLElement, opts: { openContact: () => void }):
           if (fine) { c.addEventListener("mouseenter", function () { showTip(h.items[i], q); }); c.addEventListener("mouseleave", hideTip); }
         });
         var g = el("g", { "class": "hub " + h.kind + (KIND[h.kind].solid ? " solid" : ""), "data-h": h.id, id: "hub-" + h.id, tabindex: 0, role: "button",
-          "aria-label": h.t + ". " + h.tag + ". Show details.", "aria-controls": "body-" + h.id, style: "--k:" + k + ";--dl:" + (hi * 1) + "s" }, gHub);
+          "aria-controls": "body-" + h.id, style: "--k:" + k + ";--dl:" + (hi * 1) + "s" }, gHub);
         el("circle", { "class": "halo", cx: p[0], cy: p[1], r: L.short ? 22 : 20 }, g);
         el("circle", { cx: p[0], cy: p[1], r: 30, fill: "transparent" }, g);
         el("circle", { "class": "core", cx: p[0], cy: p[1], r: L.short ? 11 : 10 }, g);
         var lb = LBL[h.id];
+        // The spoken name starts with the words shown on the map, so voice control matches it.
+        g.setAttribute("aria-label", (L.short ? "" : h.n + " ") + lb.lines.join(" ") + ". " + h.tag + ". Show details.");
         if (!L.short) { var tn = el("text", { "class": "hn", x: lb.x, y: lb.y, "text-anchor": lb.anchor }, g); tn.textContent = h.n; }
         var tt = el("text", { "class": "ht", x: lb.x, y: L.short ? lb.y : lb.y + L.lh, "text-anchor": lb.anchor, "font-size": L.fs }, g);
         lb.lines.forEach(function (s, i) { var ts = document.createElementNS(NS, "tspan"); ts.setAttribute("x", lb.x); if (i) ts.setAttribute("dy", L.lh); ts.textContent = s; tt.appendChild(ts); });
@@ -311,6 +312,7 @@ export function initAbout(root: HTMLElement, opts: { openContact: () => void }):
     }
     function tick(now) {
       if (!running || dead) return;
+      if (document.documentElement.classList.contains("motion-paused")) { requestAnimationFrame(tick); return; }
       pulses.forEach(function (p, i) {
         if (p.t >= 1) { if (Math.random() < (sel ? 0.25 : 0.04)) { p.p = pick(); p.t = 0; p.v = (sel ? 0.012 : 0.006) * (0.7 + Math.random() * 0.6); p.dir = Math.random() < 0.5; } else { p.c.setAttribute("opacity", 0); return; } }
         p.t += p.v; var tt = Math.min(1, p.t), pt = p.p.el.getPointAtLength((p.dir ? tt : 1 - tt) * p.p.len);
@@ -435,7 +437,7 @@ export function initAbout(root: HTMLElement, opts: { openContact: () => void }):
     });
     ctx.fillStyle = "rgba(255,246,220,0.95)";
     for (i = 0; i < N; i++) { ctx.beginPath(); ctx.arc(pts[i * 2], pts[i * 2 + 1], 1.3, 0, 6.283); ctx.fill(); }
-    if (!reduce) {
+    if (!reduce && !document.documentElement.classList.contains("motion-paused")) {
       var G = t > 0.5 ? L[seg + 1] : L[seg], tt = time * 0.00035;
       ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(236,190,110,1)"; ctx.shadowBlur = 10;
       for (var q = 0; q < G.length; q += 9) { var a2 = G[q][0] * 2, b2 = G[q][1] * 2, m = (tt + q * 0.37) % 1;

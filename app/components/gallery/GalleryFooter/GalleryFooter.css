@@ -4,12 +4,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.72);
 }
-.gfooter a {
+.gfooter a,
+.gfooter .cookie-settings-btn {
   font-family: "DM Sans", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
 }
 .gfooter a:hover {

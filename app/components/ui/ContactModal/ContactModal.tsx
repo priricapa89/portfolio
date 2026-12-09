@@ -1,139 +1,93 @@
 import { useEffect, useRef } from "react";
-import { useFetcher } from "react-router";
 import "./ContactModal.css";
+import { ContactForm } from "../ContactForm/ContactForm";
+import { useLang } from "~/i18n/LanguageContext";
 
 interface ContactModalProps {
   onClose: () => void;
 }
 
-export function ContactModal({ onClose }: ContactModalProps) {
-  const fetcher = useFetcher();
-  const modalRef = useRef<HTMLDivElement>(null);
-  const submitted = fetcher.data?.success === true;
-  const submitting = fetcher.state !== "idle";
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([tabindex="-1"]), select, textarea';
 
+export function ContactModal({ onClose }: ContactModalProps) {
+  const { t } = useLang();
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  // Move focus into the dialog, keep Tab inside it, and give focus back on close.
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    modalRef.current?.focus();
+
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeRef.current();
+      if (e.key !== "Tab" || !modalRef.current) return;
+      const items = [...modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const outside = !modalRef.current.contains(active);
+      if (e.shiftKey && (active === first || active === modalRef.current || outside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || outside)) {
+        e.preventDefault();
+        first.focus();
+      }
     }
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      opener?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div className="cmodal-backdrop" onMouseDown={onClose}>
       <div
         className="cmodal"
         ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cmodal-title"
+        tabIndex={-1}
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <button className="cmodal-close" onClick={onClose} aria-label="Close">
-          ✕
+        <button type="button" className="cmodal-close" onClick={onClose} aria-label={t("Close", "Cerrar")}>
+          <span aria-hidden="true">✕</span>
         </button>
         <div className="cmodal-inner">
           <div className="cmodal-info">
-            <h2>
-              Let&apos;s work <em>together</em>
+            <h2 id="cmodal-title">
+              {t("Let's work ", "Trabajemos ")}
+              <em>{t("together", "juntos")}</em>
             </h2>
             <p>
-              Whether you&apos;re booking a talk, exploring advisory work, or
-              collaborating on content — I&apos;d love to hear from you. I
-              typically respond within 48 hours.
+              {t(
+                "Whether you're booking a talk, exploring advisory work, or collaborating on content, I'd love to hear from you. I typically respond within 48 hours.",
+                "Si quieres reservar una charla, explorar una asesoría o colaborar en contenido, me encantará saber de ti. Suelo responder en 48 horas.",
+              )}
             </p>
             <div className="cmodal-links">
-              <a
-                href="https://www.linkedin.com/in/pricilla-ricapa/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn — Pricilla Ricapa
+              <a href="https://www.linkedin.com/in/pricilla-ricapa/" target="_blank" rel="noreferrer">
+                LinkedIn: Pricilla Ricapa
               </a>
-              <a
-                href="https://www.instagram.com/pri_ricapa/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Instagram — @pri_ricapa
+              <a href="https://www.instagram.com/pri_ricapa/" target="_blank" rel="noreferrer">
+                Instagram: @pri_ricapa
               </a>
             </div>
           </div>
-          <fetcher.Form
-            method="post"
-            action="/api/contact"
+          <ContactForm
+            idPrefix="cm"
             className="cmodal-form"
-          >
-            <div className="cmodal-row">
-              <div className="cmodal-group">
-                <label htmlFor="cm-fn">First name</label>
-                <input
-                  type="text"
-                  id="cm-fn"
-                  name="firstName"
-                  placeholder="Jane"
-                  required
-                />
-              </div>
-              <div className="cmodal-group">
-                <label htmlFor="cm-ln">Last name</label>
-                <input
-                  type="text"
-                  id="cm-ln"
-                  name="lastName"
-                  placeholder="Smith"
-                />
-              </div>
-            </div>
-            <div className="cmodal-group">
-              <label htmlFor="cm-em">Email</label>
-              <input
-                type="email"
-                id="cm-em"
-                name="email"
-                placeholder="jane@company.com"
-                required
-              />
-            </div>
-            <div className="cmodal-group">
-              <label htmlFor="cm-int">I&apos;m interested in</label>
-              <select id="cm-int" name="interest">
-                <option value="">Select…</option>
-                <option>Speaking / Panel</option>
-                <option>Strategic Advisory</option>
-                <option>Content Collaboration</option>
-                <option>Prifit — Fitness &amp; Apparel</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div className="cmodal-group">
-              <label htmlFor="cm-msg">Message</label>
-              <textarea
-                id="cm-msg"
-                name="message"
-                placeholder="Tell me about your project or event…"
-                required
-              />
-            </div>
-            {fetcher.data?.error && (
-              <p className="cmodal-error">{fetcher.data.error}</p>
-            )}
-            {submitted ? (
-              <div className="cmodal-sent">
-                ✅ Message sent! I&apos;ll get back to you within 48 hours.
-              </div>
-            ) : (
-              <button
-                type="submit"
-                className="btn-primary"
-                disabled={submitting}
-              >
-                {submitting ? "Sending…" : "Send message"}
-              </button>
-            )}
-          </fetcher.Form>
+            groupClass="cmodal-group"
+            sentClass="cmodal-sent"
+            errorClass="cmodal-error"
+          />
         </div>
       </div>
     </div>

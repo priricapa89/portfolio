@@ -32,8 +32,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     platform: "Email",
-    handle: "pricilla@pricapa.com",
-    href: "pricilla@pricapa.com",
+    handle: "pricilla.ricapa@pricapa.com",
+    href: "pricilla.ricapa@pricapa.com",
     cardClass: "soc-mail",
   },
 ];

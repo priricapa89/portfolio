@@ -4,7 +4,7 @@ import { LogoBrand } from "../../ui/LogoBrand/LogoBrand";
 
 export function GalleryNav() {
   return (
-    <nav className="topnav">
+    <nav className="topnav" aria-label="Main">
       <Link to="/" className="nav-logo">
         <LogoBrand />
       </Link>

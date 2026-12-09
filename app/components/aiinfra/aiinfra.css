@@ -13,7 +13,7 @@
   --champ-dim: rgba(243, 230, 218, 0.72);
   --rose: #c68f71;
   --rose-lt: #e2c3af;
-  --rose-dk: #9c5b4e;
+  --rose-dk: #8f5246;
   --line-dark: rgba(226, 195, 175, 0.16);
   --line-light: rgba(156, 91, 78, 0.14);
   --mono: "DM Mono", ui-monospace, monospace;
@@ -1227,6 +1227,10 @@ dd > .aii-cite,
   grid-column: 1;
   color: var(--champ-dim);
   line-height: 1.75;
+}
+.aii-time-text a {
+  color: var(--rose-lt);
+  text-decoration: underline;
 }
 .aii-time .aii-ev {
   background: rgba(255, 255, 255, 0.06);

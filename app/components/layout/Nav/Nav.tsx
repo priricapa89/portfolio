@@ -4,6 +4,7 @@ import "./Nav.css";
 import { LogoBrand } from "../../ui/LogoBrand/LogoBrand";
 import { useContactModal } from "../../ui/ContactModal/ContactModalContext";
 import { useLang } from "~/i18n/LanguageContext";
+import { GALLERY_VISIBLE } from "~/data/gallery";
 
 interface MenuLink {
   en: string;
@@ -33,6 +34,7 @@ const MENU: MenuGroup[] = [
     en: "Work with me",
     es: "Trabaja conmigo",
     links: [
+      { en: "Home", es: "Inicio", href: "/" },
       { en: "Ways to work together", es: "Formas de colaborar", href: "/#services" },
       { en: "Pricing", es: "Precios", href: "/#pricing" },
             { en: "NEMBC 2026 resources", es: "Recursos NEMBC 2026", href: "/nembc", route: true },
@@ -44,11 +46,12 @@ const MENU: MenuGroup[] = [
     es: "Research",
     links: [
       { en: "AI Infrastructure", es: "Infraestructura de IA", href: "/AIinfra", route: true, featured: true },
+      { en: "AI Capital", es: "AI Capital", href: "/capital", route: true },
       { en: "Research & writing", es: "Investigación y escritura", href: "/#topics" },
       { en: "Substack", es: "Substack", href: "https://pricapa.substack.com", external: true },
       { en: "LinkedIn", es: "LinkedIn", href: "https://www.linkedin.com/in/pricilla-ricapa/", external: true },
       { en: "In the room", es: "En la sala", href: "/#events" },
-      { en: "Photo diary", es: "Diario de fotos", href: "/gallery", route: true },
+      { en: "Photo diary", es: "Diario de fotos", href: "/gallery", route: true, visible: GALLERY_VISIBLE },
     ],
   },
   {
@@ -73,7 +76,7 @@ const MENU: MenuGroup[] = [
   },
 ];
 
-export function Nav() {
+export function Nav({ mainId = "main" }: { mainId?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const { openContactModal } = useContactModal();
@@ -99,11 +102,18 @@ export function Nav() {
   const close = () => setMenuOpen(false);
 
   return (
+    <>
+    <a href={`#${mainId}`} className="skip-link">
+      {t("Skip to content", "Saltar al contenido")}
+    </a>
     <nav ref={navRef} aria-label="Main">
       <a href="/" className="nav-logo">
         <LogoBrand />
       </a>
       <ul className="nav-links">
+        <li><a href="/">{t("Home", "Inicio")}</a></li>
+        <li><a href="/#services">{t("Services", "Servicios")}</a></li>
+        <li><a href="/#pricing">{t("Pricing", "Precios")}</a></li>
         <li><Link to="/about">{t("About", "Sobre mí")}</Link></li>
         <li>
           <Link to="/AIinfra" viewTransition className="nav-top-featured">
@@ -111,10 +121,7 @@ export function Nav() {
             {t("AI Infrastructure", "Infraestructura de IA")}
           </Link>
         </li>
-        <li><a href="/#topics">{t("Research", "Investigación")}</a></li>
-        <li><a href="/#services">{t("Services", "Servicios")}</a></li>
-        <li><a href="/#pricing">{t("Pricing", "Precios")}</a></li>
-        <li><a href="/#events">{t("In the room", "En la sala")}</a></li>
+        <li><Link to="/capital">AI Capital</Link></li>
       </ul>
       <div className="nav-right">
         <div className="nav-lang" role="group" aria-label={t("Language", "Idioma")}>
@@ -179,5 +186,6 @@ export function Nav() {
         </div>
       </div>
     </nav>
+    </>
   );
 }

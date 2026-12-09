@@ -1,6 +1,5 @@
 import "./HumanistSISection.css";
 import { SectionHeader } from "../../ui/SectionHeader/SectionHeader";
-import { EmailSubscribeForm } from "../../ui/EmailSubscribeForm/EmailSubscribeForm";
 
 export function HumanistSISection() {
   return (
@@ -36,24 +35,6 @@ export function HumanistSISection() {
           <h3>✏️ Add upcoming work</h3>
           <p>A talk, essay, or project in progress — add a short teaser here to build anticipation.</p>
           <a href="#" className="hsi-link">More soon →</a>
-        </div>
-      </div>
-
-      <div className="hsi-subscribe">
-        <div className="hsi-subscribe-inner">
-          <div>
-            <div className="hsi-subscribe-title">Stay in the conversation</div>
-            <p className="hsi-subscribe-desc">
-              Get my latest thinking on AI, quantum, and Humanist Superintelligence — straight
-              to your inbox.
-            </p>
-          </div>
-          <div className="hsi-form">
-            <EmailSubscribeForm
-              buttonLabel="Subscribe"
-              confirmationMessage="✅ You're in! Watch your inbox."
-            />
-          </div>
         </div>
       </div>
     </section>

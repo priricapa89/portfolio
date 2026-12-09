@@ -8,7 +8,12 @@ export default [
   route("gallery", "routes/gallery.tsx"),
   route("claude-community-boston", "routes/claude-community-boston.tsx"),
   route("nembc", "routes/nembc.tsx"),
-  // Pricapa Capital (not linked from the main site until approved).
+  route("privacy", "routes/privacy.tsx"),
+  route("terms", "routes/terms.tsx"),
+  route("cookies", "routes/cookies.tsx"),
+  route("refunds", "routes/refunds.tsx"),
+  route("image-copyright", "routes/image-copyright.tsx"),
+  // Pricapa Capital (linked in the top menu; still marked noindex).
   route("capital", "routes/capital/layout.tsx", [
     index("routes/capital/home.tsx"),
     route("research", "routes/capital/research.tsx"),

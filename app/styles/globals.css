@@ -9,10 +9,10 @@
   --navy: #211e1c;
   --navy2: #3c2c26;
   --gray: #635952;
-  --gray-lt: #8d817a;
-  --magenta: #a8624f;
+  --gray-lt: #6c615b;
+  --magenta: #945241;
   --pink: #b97a5f;
-  --purple: #9c5b4e;
+  --purple: #8f5246;
   --purple2: #b06a4a;
   --coral: #c68f71;
   --peach: #dcae86;
@@ -21,8 +21,8 @@
   --rose: #c68f71;
   --rose-soft: #e2c3af;
   --grad-ai: linear-gradient(135deg, #dcae86, #c68f71, #9c5b4e);
-  --grad-warm: linear-gradient(135deg, #a85c3c, #c07a52);
-  --grad-soft: linear-gradient(135deg, #8a4b3c, #b97a5f);
+  --grad-warm: linear-gradient(135deg, #8f4a2e, #a85c3c);
+  --grad-soft: linear-gradient(135deg, #8a4b3c, #a8624f);
   --shadow-sm: 0 2px 16px rgba(140, 84, 61, 0.1);
   --shadow-md: 0 8px 40px rgba(140, 84, 61, 0.14);
   --shadow-lg: 0 20px 80px rgba(140, 84, 61, 0.18);
@@ -187,6 +187,41 @@ blockquote em {
   font-weight: 700;
 }
 
+/* ── KEYBOARD FOCUS AND SKIP LINK ── */
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+footer :focus-visible,
+.gfooter :focus-visible,
+.ticker-wrap :focus-visible,
+.page-hero :focus-visible,
+.lb :focus-visible {
+  outline-color: #e2c3af;
+}
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 960px) {
   section {
@@ -197,4 +232,38 @@ blockquote em {
   section {
     padding: 48px 16px;
   }
+}
+
+/* ── FORM CONSENT AND HONEYPOT ── */
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.form-consent input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 2px;
+  padding: 0;
+  accent-color: var(--purple);
+}
+.form-consent label {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.55;
+  color: var(--gray);
+}
+.form-consent a {
+  color: var(--purple);
+  text-decoration: underline;
+}
+.form-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

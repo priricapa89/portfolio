@@ -50,16 +50,6 @@ const PAGE_DESCRIPTION =
   "Pricilla Ricapa is an economist and AI strategist working on the economics of AI infrastructure: data centers, photonics, and compute in orbit. Formerly at Lumentum and Volvo Group.";
 const PAGE_IMAGE = "https://pricapa.com/pricapa-og.jpg";
 
-// Serif for the Claude Community Boston tile, close to the one Claude uses.
-export function links() {
-  return [
-    {
-      rel: "stylesheet",
-      href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500&display=swap",
-    },
-  ];
-}
-
 export function meta({}: Route.MetaArgs) {
   return [
     { title: PAGE_TITLE },
@@ -91,7 +81,7 @@ export function meta({}: Route.MetaArgs) {
         image: "https://pricapa.com/main-image.JPG",
         jobTitle: "Economist and AI Infrastructure Strategist",
         description: PAGE_DESCRIPTION,
-        email: "mailto:pricilla@pricapa.com",
+        email: "mailto:pricilla.ricapa@pricapa.com",
         homeLocation: {
           "@type": "Place",
           name: "Boston, Massachusetts",
@@ -133,6 +123,7 @@ export default function Home() {
   return (
     <>
       <Nav />
+      <main id="main">
       <HeroSection />
       <TickerBanner />
       <ThreadSection />
@@ -157,6 +148,7 @@ export default function Home() {
         duration={40}
       />
       <SocialSection />
+      </main>
       <Footer />
     </>
   );
