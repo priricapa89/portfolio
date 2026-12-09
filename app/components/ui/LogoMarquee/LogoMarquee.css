@@ -36,7 +36,8 @@
   padding: 6px 10px;
   animation: logo-marquee linear infinite;
 }
-.logo-marquee-window:hover .logo-marquee-track {
+.logo-marquee-window:hover .logo-marquee-track,
+.logo-marquee-window:focus-within .logo-marquee-track {
   animation-play-state: paused;
 }
 @keyframes logo-marquee {

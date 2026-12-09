@@ -4,7 +4,6 @@ import { Nav } from "~/components/layout/Nav/Nav";
 import { Footer } from "~/components/layout/Footer/Footer";
 import { useContactModal } from "~/components/ui/ContactModal/ContactModalContext";
 import { ABOUT_HTML } from "~/components/about/markup";
-import { MotionToggle } from "~/components/ui/MotionToggle/MotionToggle";
 import { initAbout } from "~/components/about/initAbout";
 // Linked only while /about is open, so these styles never reach other pages.
 import aboutCss from "~/components/about/about.css?url";
@@ -51,7 +50,6 @@ export default function About() {
     <>
       <Nav />
       <AboutBody contact={contact} />
-      <MotionToggle className="ab-motion" />
       <div className="ab-foot">
         <Footer />
       </div>

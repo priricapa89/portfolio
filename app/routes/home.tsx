@@ -2,7 +2,6 @@ import type { Route } from "./+types/home";
 import { Nav } from "~/components/layout/Nav/Nav";
 import { Footer } from "~/components/layout/Footer/Footer";
 import { HeroSection } from "~/components/sections/HeroSection/HeroSection";
-import { TickerBanner } from "~/components/sections/TickerBanner/TickerBanner";
 import { RoomSection } from "~/components/sections/RoomSection/RoomSection";
 // import { BookSection } from "~/components/sections/BookSection/BookSection";
 import { TopicsSection } from "~/components/sections/TopicsSection/TopicsSection";
@@ -125,7 +124,15 @@ export default function Home() {
       <Nav />
       <main id="main">
       <HeroSection />
-      <TickerBanner />
+      <RoomStrip
+        label={t("In the room with", "En la sala con")}
+        note={t(
+          "Events and communities I take part in as a participant or volunteer.",
+          "Eventos y comunidades donde participo o soy voluntaria.",
+        )}
+        items={ROOMS}
+        duration={40}
+      />
       <ThreadSection />
       <LogoMarquee label={t("Where I've worked", "Dónde he trabajado")} items={EMPLOYERS} duration={32} />
       <ServicesSection />
@@ -138,15 +145,6 @@ export default function Home() {
       <CommunitySection />
       <QuoteSection />
       <ContactSection />
-      <RoomStrip
-        label={t("In the room with", "En la sala con")}
-        note={t(
-          "Events and communities I take part in as a participant or volunteer.",
-          "Eventos y comunidades donde participo o soy voluntaria.",
-        )}
-        items={ROOMS}
-        duration={40}
-      />
       <SocialSection />
       </main>
       <Footer />

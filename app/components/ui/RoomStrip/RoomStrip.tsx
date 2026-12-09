@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router";
 import "../LogoMarquee/LogoMarquee.css";
 import "./RoomStrip.css";
-import { MotionToggle } from "../MotionToggle/MotionToggle";
 import { events, type OrgId } from "~/data/events";
 import { useLang } from "~/i18n/LanguageContext";
 
@@ -67,7 +66,6 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
       <div className="room-strip-head">
         <span className="room-strip-label">{label}</span>
         {note && <span className="room-strip-note">{note}</span>}
-        <MotionToggle />
       </div>
 
       <div className="logo-marquee-window room-strip-window">
