@@ -58,10 +58,10 @@ function Card({
 }
 
 /**
- * Photos drifting across the top of a page, like film. Nothing here is a link and
- * nothing needs a click or a drag. Scrolling the page makes the photos slide faster while someone
- * scrolls. It stops for "reduce motion", when it is off screen, and
- * when someone presses the small pause button.
+ * Photos drifting across the top of a page, like film. Nothing here is a link.
+ * A finger, a mouse or a trackpad can push the row left or right, and it glides on a little after
+ * the finger lifts. Scrolling the page makes the photos slide faster while someone scrolls.
+ * It stops for "reduce motion", when it is off screen, and when someone presses the small pause button.
  */
 export function PhotoReel({
   shots,
@@ -80,6 +80,7 @@ export function PhotoReel({
   const [paused, setPaused] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
+  const frontRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -96,7 +97,9 @@ export function PhotoReel({
   // The faster the scroll, the faster the photos slide.
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !onScreen || typeof window === "undefined") return;
+    // Not while the pause button is on: changing the speed of a paused animation every frame keeps it
+    // waiting to start, so the photos would stay frozen for a second or two after pressing play.
+    if (!root || !onScreen || paused || typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const slides = () =>
@@ -145,7 +148,154 @@ export function PhotoReel({
       if (raf) window.cancelAnimationFrame(raf);
       apply(1);
     };
-  }, [onScreen]);
+  }, [onScreen, paused]);
+
+  // A finger, mouse or trackpad moves the row. The slide is a CSS animation, so a push is a jump in
+  // the animation's clock: the same distance in time as the row would have drifted. Vertical swipes are
+  // left to the page (touch-action: pan-y in the CSS), so the page still scrolls from here.
+  useEffect(() => {
+    const root = rootRef.current;
+    const row = frontRef.current;
+    if (!root || !row || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let anims: Animation[] = [];
+    const collect = () => {
+      anims = root
+        .getAnimations({ subtree: true })
+        .filter((a) => (a as CSSAnimation).animationName === "photo-reel-slide");
+    };
+    // Moves the photos by dx pixels, in the direction of the finger.
+    const shift = (dx: number) => {
+      for (const a of anims) {
+        const eff = a.effect as KeyframeEffect | null;
+        const track = eff?.target as HTMLElement | null;
+        if (!eff || !track) continue;
+        const timing = eff.getComputedTiming();
+        const D = Number(timing.duration);
+        const loop = track.offsetWidth / COPIES; // one full set of photos, in pixels
+        if (!D || !loop) continue;
+        // The back row sits further away, so it follows more slowly. It already drifts the other way.
+        const far = !!track.closest(".photo-reel-row--back");
+        const sign = timing.direction === "reverse" ? 1 : -1;
+        const dt = sign * (far ? 0.45 : 1) * dx * (D / loop);
+        const now = Number(a.currentTime ?? 0);
+        // Keep the clock inside the running part of the loop, so it never falls before the start.
+        a.currentTime = ((((now + dt) % D) + D) % D) + D;
+      }
+    };
+
+    let raf = 0;
+    let wheelTimer = 0;
+    let pointer = -1;
+    let startX = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let vel = 0; // pixels per millisecond
+    let moved = false;
+
+    const settle = () => root.classList.remove("is-dragging", "is-grabbing");
+    const stopGlide = () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const glide = (v0: number) => {
+      let v = Math.max(-4, Math.min(4, v0));
+      let last = performance.now();
+      const step = (now: number) => {
+        const dt = Math.min(now - last, 50);
+        last = now;
+        shift(v * dt);
+        v *= Math.exp(-dt / 380);
+        if (Math.abs(v) > 0.03) {
+          raf = window.requestAnimationFrame(step);
+        } else {
+          raf = 0;
+          settle();
+        }
+      };
+      raf = window.requestAnimationFrame(step);
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if (pointer !== -1) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      stopGlide();
+      collect();
+      pointer = e.pointerId;
+      startX = lastX = e.clientX;
+      lastT = performance.now();
+      vel = 0;
+      moved = false;
+      try {
+        row.setPointerCapture(e.pointerId);
+      } catch {
+        /* the pointer may already be gone */
+      }
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerId !== pointer) return;
+      const now = performance.now();
+      if (!moved) {
+        // A small slop, so a tap does not count as a drag.
+        if (Math.abs(e.clientX - startX) < 4) return;
+        moved = true;
+        root.classList.add("is-dragging", "is-grabbing");
+      }
+      const dx = e.clientX - lastX;
+      const dt = Math.max(now - lastT, 1);
+      shift(dx);
+      vel = vel * 0.6 + (dx / dt) * 0.4;
+      lastX = e.clientX;
+      lastT = now;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId !== pointer) return;
+      pointer = -1;
+      root.classList.remove("is-grabbing");
+      if (!moved) {
+        // Only a tap, or the page took the touch for a vertical scroll. Nothing to glide.
+        settle();
+        return;
+      }
+      // Glide on only if the finger was still moving when it lifted.
+      if (e.type === "pointerup" && performance.now() - lastT < 80 && Math.abs(vel) > 0.05) {
+        glide(vel);
+      } else {
+        settle();
+      }
+    };
+
+    // Two fingers on a trackpad, or a sideways wheel: move the photos, leave the browser's back swipe alone.
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.deltaX === 0) return;
+      e.preventDefault();
+      stopGlide();
+      if (!root.classList.contains("is-dragging")) {
+        collect();
+        root.classList.add("is-dragging");
+      }
+      shift(-e.deltaX);
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(settle, 450);
+    };
+
+    row.addEventListener("pointerdown", onDown);
+    row.addEventListener("pointermove", onMove);
+    row.addEventListener("pointerup", onUp);
+    row.addEventListener("pointercancel", onUp);
+    row.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      row.removeEventListener("pointerdown", onDown);
+      row.removeEventListener("pointermove", onMove);
+      row.removeEventListener("pointerup", onUp);
+      row.removeEventListener("pointercancel", onUp);
+      row.removeEventListener("wheel", onWheel);
+      stopGlide();
+      window.clearTimeout(wheelTimer);
+      settle();
+    };
+  }, []);
 
   const stopped = paused || !onScreen;
 
@@ -173,6 +323,7 @@ export function PhotoReel({
       </div>
 
       <div
+        ref={frontRef}
         className="photo-reel-row photo-reel-row--front"
         role="group"
         aria-label={label}

@@ -6,7 +6,7 @@
   --gap: 26px;
   position: absolute;
   inset: 0;
-  pointer-events: none; /* nothing here is clickable, only the pause button */
+  pointer-events: none; /* only the front row and the pause button take touches */
 }
 
 /* Darkens the top so the title reads, and the bottom edge so the row settles into the page. */
@@ -39,6 +39,21 @@
 /* The photos run slightly off the bottom edge, so the title keeps its room. */
 .photo-reel-row--front {
   bottom: calc(var(--h) * -0.22);
+  /* A finger, mouse or trackpad can push the row. Up and down still scrolls the page. */
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .photo-reel-row--front {
+    cursor: grab;
+  }
+  .photo-reel.is-grabbing .photo-reel-row--front {
+    cursor: grabbing;
+  }
 }
 .photo-reel-row--back {
   --h: clamp(150px, 27vh, 250px);
@@ -112,7 +127,8 @@
   }
 }
 
-/* Paused by the button, or because the row is off screen. */
+/* Paused by the button, because the row is off screen, or while someone is pushing it. */
+.photo-reel.is-dragging .photo-reel-track,
 .photo-reel.is-stopped .photo-reel-track,
 .photo-reel.is-stopped .photo-reel-card,
 .photo-reel.is-stopped .photo-reel-card img {
