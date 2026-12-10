@@ -1,6 +1,6 @@
 import "./CredentialsSection.css";
 import { SectionHeader } from "../../ui/SectionHeader/SectionHeader";
-import { appointments, credentials, education } from "~/data/credentials";
+import { appointments, credentials, education, LINKEDIN_EDUCATION } from "~/data/credentials";
 
 export function CredentialsSection() {
   return (
@@ -18,14 +18,21 @@ export function CredentialsSection() {
       <h3 className="creds-sub">Education</h3>
       <div className="edu-grid">
         {education.map((e) => (
-          <div className="edu-card" key={e.school}>
+          <a
+            className="edu-card"
+            key={e.school}
+            href={LINKEDIN_EDUCATION}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <div className="edu-logo">
-              <img src={e.logo} alt={e.school} loading="lazy" />
+              <img src={e.logo} alt="" loading="lazy" />
             </div>
             <span className="cred-issuer">{e.school}</span>
             <h3 className="cred-name">{e.program}</h3>
             {e.detail && <span className="cred-meta">{e.detail}</span>}
-          </div>
+            <span className="cred-verify">See on LinkedIn →</span>
+          </a>
         ))}
       </div>
 

@@ -1,5 +1,5 @@
 import "./CCBHero.css";
-import { PricapaMark } from "../PricapaMark/PricapaMark";
+import { CCBCarousel } from "../CCBCarousel/CCBCarousel";
 
 export function CCBHero() {
   return (
@@ -38,18 +38,7 @@ export function CCBHero() {
           </div>
         </div>
 
-        <aside className="ccb-hero-card" aria-hidden="true">
-          <div className="ccb-hero-card-inner">
-            <PricapaMark size={72} withWordmark={false} />
-            <p className="ccb-hero-card-name">PRICAPA</p>
-            <p className="ccb-hero-card-strap">AI × Deep Tech × Community</p>
-            <hr className="ccb-hero-card-rule" />
-            <p className="ccb-hero-card-line">Claude Community Boston</p>
-            <p className="ccb-hero-card-meta">
-              Community curation · Boston, MA
-            </p>
-          </div>
-        </aside>
+        <CCBCarousel />
       </div>
     </section>
   );

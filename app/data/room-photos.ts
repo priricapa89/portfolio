@@ -1,4 +1,5 @@
 import type { Pair } from "~/data/legal";
+import { IG_POSTS, INSTAGRAM_PROFILE } from "~/data/instagram";
 
 /**
  * Extra photos for "More from the room" on the home page.
@@ -11,6 +12,10 @@ export interface RoomPhoto {
   place?: string;
   /** CSS object-position, so a crop keeps her in frame. */
   pos?: string;
+  /** Her Instagram post for this photo, or her profile when no post matches. */
+  href: string;
+  /** True when href is her profile, not a post. */
+  profile?: boolean;
 }
 
 export const ROOM_PHOTOS: RoomPhoto[] = [
@@ -23,6 +28,7 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     title: "MIT Future Fest",
     place: "Cambridge, MA",
     pos: "60% 30%",
+    href: IG_POSTS.mitFutureFest,
   },
   {
     src: "/events/massrobotics.webp",
@@ -33,6 +39,8 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     title: "MassRobotics",
     place: "Boston, MA",
     pos: "60% 55%",
+    href: INSTAGRAM_PROFILE,
+    profile: true,
   },
   {
     src: "/events/gai-world.webp",
@@ -42,6 +50,7 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     ],
     title: "GAI World",
     pos: "50% 45%",
+    href: IG_POSTS.gaiWorld,
   },
   {
     src: "/events/nembc-podium.webp",
@@ -52,6 +61,7 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     title: "NEMBC",
     place: "Newport, RI",
     pos: "40% 35%",
+    href: IG_POSTS.nembc,
   },
   {
     src: "/events/nembc-stage.webp",
@@ -62,6 +72,7 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     title: "NEMBC",
     place: "Newport, RI",
     pos: "70% 45%",
+    href: IG_POSTS.nembc,
   },
   {
     src: "/events/boston-rooftop.webp",
@@ -72,5 +83,7 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     title: "Above Boston",
     place: "Boston, MA",
     pos: "50% 55%",
+    href: INSTAGRAM_PROFILE,
+    profile: true,
   },
 ];

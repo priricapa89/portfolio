@@ -103,13 +103,29 @@ export function RoomSection() {
       <div className="room-more">
         {ROOM_PHOTOS.map((ph) => (
           <figure className="room-photo" key={ph.src}>
-            <img
-              src={ph.src}
-              alt={t(...ph.alt)}
-              loading="lazy"
-              decoding="async"
-              style={ph.pos ? { objectPosition: ph.pos } : undefined}
-            />
+            <a
+              className="room-photo-link"
+              href={ph.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src={ph.src}
+                alt={t(...ph.alt)}
+                loading="lazy"
+                decoding="async"
+                style={ph.pos ? { objectPosition: ph.pos } : undefined}
+              />
+              <span className="room-photo-ig" aria-hidden="true">
+                Instagram <span>↗</span>
+              </span>
+              <span className="room-photo-sr">
+                {" "}
+                {ph.profile
+                  ? t("(opens Pricilla's Instagram profile in a new tab)", "(abre el perfil de Instagram de Pricilla en una pestaña nueva)")
+                  : t("(opens the Instagram post in a new tab)", "(abre el post de Instagram en una pestaña nueva)")}
+              </span>
+            </a>
             <figcaption>
               <strong>{ph.title}</strong>
               {ph.place && <span>{ph.place}</span>}
