@@ -81,7 +81,7 @@
   outline: 3px solid var(--pr-rose-deep);
   outline-offset: 4px;
 }
-/* A small tag on the photo in front, so it reads as a link to Instagram. */
+/* A small tag on the photo in front, so it reads as a link to the post. */
 .ccb-car-ig {
   position: absolute;
   right: 16px;

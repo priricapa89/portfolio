@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./CCBCarousel.css";
-import { IG_POSTS } from "~/data/instagram";
+import { POSTS } from "~/data/posts";
 
 interface Moment {
   src: string;
@@ -8,7 +8,7 @@ interface Moment {
   caption: string;
   /** CSS object-position, so a crop keeps her in frame. */
   pos?: string;
-  /** Her Instagram post for this photo. */
+  /** Her LinkedIn post for this photo. */
   href: string;
 }
 
@@ -19,35 +19,35 @@ const MOMENTS: Moment[] = [
     alt: "Pricilla standing in front of a seated audience at a Claude Community workshop, with a slide about who is in the room on the screen behind her",
     caption: "Workshop, Boston",
     pos: "50% 35%",
-    href: IG_POSTS.ccbFirstWorkshop,
+    href: POSTS.ccbFirstWorkshop,
   },
   {
     src: "/events/ccb-workshop-workflow.webp",
     alt: "Pricilla speaking and gesturing beside a screen that shows a workflow slide",
     caption: "Presenting at the workshop",
     pos: "55% 30%",
-    href: IG_POSTS.ccbFirstWorkshop,
+    href: POSTS.ccbFirstWorkshop,
   },
   {
     src: "/events/ccb-workshop-stage.webp",
     alt: "Pricilla smiling as she speaks next to a screen that shows a Boston title slide",
     caption: "Hosting the workshop",
     pos: "45% 40%",
-    href: IG_POSTS.ccbFirstWorkshop,
+    href: POSTS.ccbFirstWorkshop,
   },
   {
     src: "/events/ccb-banner.webp",
     alt: "Pricilla smiling beside a red Claude Community Boston banner in a bookstore",
     caption: "Claude Community Boston",
     pos: "45% 40%",
-    href: IG_POSTS.ccbFirstWorkshop,
+    href: POSTS.ccbFirstWorkshop,
   },
   {
     src: "/events/ccb-ambassador-kit.webp",
     alt: "Pricilla holding a Claude Community Ambassador welcome box on a sunny rooftop, with a cap, laptops and a notebook on the table",
     caption: "Ambassador welcome kit",
     pos: "55% 35%",
-    href: IG_POSTS.ambassadorKit,
+    href: POSTS.ccbCouncil,
   },
 ];
 
@@ -66,7 +66,7 @@ function offsetOf(i: number, active: number) {
 
 /**
  * Photos from the events, in a 3D row at the top of the page. The photo in front is a link to
- * the matching Instagram post. It moves by itself, and people can swipe or drag it, use the
+ * the matching post. It moves by itself, and people can swipe or drag it, use the
  * arrows or the dots, or pause it. With "reduce motion" on it never moves by itself.
  */
 export function CCBCarousel() {
@@ -220,9 +220,9 @@ export function CCBCarousel() {
                   style={m.pos ? { objectPosition: m.pos } : undefined}
                 />
                 <span className="ccb-car-ig" aria-hidden="true">
-                  Instagram <span>↗</span>
+                  See the post <span>↗</span>
                 </span>
-                {isActive && <span className="ccb-sr-only"> (opens the Instagram post in a new tab)</span>}
+                {isActive && <span className="ccb-sr-only"> (opens the LinkedIn post in a new tab)</span>}
               </a>
             );
           })}

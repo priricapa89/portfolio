@@ -160,7 +160,7 @@
 .room-photo-link:focus-visible img {
   transform: scale(1.04);
 }
-/* A small "Instagram" tag that shows the photo is a link. */
+/* A small "See the post" tag that shows the photo is a link. */
 .room-photo-ig {
   position: absolute;
   top: 10px;

@@ -117,13 +117,13 @@ export function RoomSection() {
                 style={ph.pos ? { objectPosition: ph.pos } : undefined}
               />
               <span className="room-photo-ig" aria-hidden="true">
-                Instagram <span>↗</span>
+                {t("See the post", "Ver el post")} <span>↗</span>
               </span>
               <span className="room-photo-sr">
                 {" "}
                 {ph.profile
-                  ? t("(opens Pricilla's Instagram profile in a new tab)", "(abre el perfil de Instagram de Pricilla en una pestaña nueva)")
-                  : t("(opens the Instagram post in a new tab)", "(abre el post de Instagram en una pestaña nueva)")}
+                  ? t("(opens Pricilla's LinkedIn profile in a new tab)", "(abre el perfil de LinkedIn de Pricilla en una pestaña nueva)")
+                  : t("(opens the LinkedIn post in a new tab)", "(abre el post de LinkedIn en una pestaña nueva)")}
               </span>
             </a>
             <figcaption>
