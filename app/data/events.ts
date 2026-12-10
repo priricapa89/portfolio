@@ -1,3 +1,5 @@
+import { POSTS } from "~/data/posts";
+
 export type OrgId = "wef" | "mit" | "harvard" | "massai" | "claude" | "tedx" | "aiweek";
 
 export interface Event {
@@ -20,14 +22,14 @@ const PANELIST: [string, string] = ["Panelist", "Panelista"];
 
 // Newest first. Sourced from her own posts. Add a line to add an event.
 export const events: Event[] = [
-  { year: "2026", when: "Oct 2026", name: "TEDxBoston: Unlocking Longevity, at WHOOP", detail: "AI and early detection in preventive medicine and aging", href: "https://www.instagram.com/p/DeSipZVGv30/", orgs: ["tedx"] },
-  { year: "2026", when: "Oct 2026", name: "MIT FutureFest · Imagination in Action", detail: "Kresge Auditorium · Starcloud on compute in orbit, Cerebras", href: "https://www.instagram.com/p/DeH6YQalIJE/", orgs: ["mit"] },
-  { year: "2026", when: "Oct 2026", name: "GAI World · Hynes Convention Center", detail: "Enterprise AI transformation · invited by the GAI Insights team", href: "https://www.instagram.com/p/Dd9rqS7lBbT/" },
-  { year: "2026", when: "Sep 2026", name: "NuVert: Amplifying Human Potential Summit · Boston AI Week", detail: "Panel “Responsible Innovation at Scale” · Microsoft New England", role: PANELIST, href: "https://www.instagram.com/p/DdzaAKeFINZ/", orgs: ["aiweek"] },
-  { year: "2026", when: "Sep 2026", name: "Wasabi community night at Fenway · Boston AI Week", detail: "The Boston tech community at the ballpark", href: "https://www.instagram.com/p/Dd4cZSKlA2J/", orgs: ["aiweek"] },
-  { year: "2026", when: "Sep 2026", name: "Claude Community Boston Build Night · Boston AI Week kickoff", detail: "Harvard Business School · 650+ registrations for 96 seats, nine demos", role: HOST, href: "https://www.instagram.com/p/DdrtC8flJvK/", orgs: ["claude", "harvard", "aiweek"] },
-  { year: "2026", when: "Sep 2026", name: "NEMBC 2026 · Newport, Rhode Island", detail: "AI for mortgage leaders: agentic orchestration, context engineering, guardrails", role: SPEAKER, href: "https://www.instagram.com/p/DdXc0pqjToD/" },
-  { year: "2026", when: "Sep 2026", name: "Claude Community Boston: first workshop", detail: "Harvard Coop, Cambridge · 200+ registered", role: HOST, href: "https://www.instagram.com/p/DdCg3NDFB7n/", orgs: ["claude"] },
+  { year: "2026", when: "Oct 2026", name: "TEDxBoston: Unlocking Longevity, at WHOOP", detail: "AI and early detection in preventive medicine and aging", href: POSTS.tedxWhoop, orgs: ["tedx"] },
+  { year: "2026", when: "Oct 2026", name: "MIT FutureFest · Imagination in Action", detail: "Kresge Auditorium · Starcloud on compute in orbit, Cerebras", href: POSTS.mitFutureFest, orgs: ["mit"] },
+  { year: "2026", when: "Oct 2026", name: "GAI World · Hynes Convention Center", detail: "Enterprise AI transformation · invited by the GAI Insights team", href: POSTS.gaiWorld },
+  { year: "2026", when: "Sep 2026", name: "NuVert: Amplifying Human Potential Summit · Boston AI Week", detail: "Panel “Responsible Innovation at Scale” · Microsoft New England", role: PANELIST, href: POSTS.nuvert, orgs: ["aiweek"] },
+  { year: "2026", when: "Sep 2026", name: "Wasabi community night at Fenway · Boston AI Week", detail: "The Boston tech community at the ballpark", href: POSTS.fenway, orgs: ["aiweek"] },
+  { year: "2026", when: "Sep 2026", name: "Claude Community Boston Build Night · Boston AI Week kickoff", detail: "Harvard Business School · 650+ registrations for 96 seats, nine demos", role: HOST, href: POSTS.ccbBuildNight, orgs: ["claude", "harvard", "aiweek"] },
+  { year: "2026", when: "Sep 2026", name: "NEMBC 2026 · Newport, Rhode Island", detail: "AI for mortgage leaders: agentic orchestration, context engineering, guardrails", role: SPEAKER, href: POSTS.nembc },
+  { year: "2026", when: "Sep 2026", name: "Claude Community Boston: first workshop", detail: "Harvard Coop, Cambridge · 200+ registered", role: HOST, href: POSTS.ccbFirstWorkshop, orgs: ["claude"] },
   { year: "2026", when: "Aug 2026", name: "Massachusetts AI Coalition: 100th event celebration", detail: "One of the coalition’s 100 Voices", href: "https://www.instagram.com/p/DclbJD_Ea15/", orgs: ["massai"] },
   { year: "2026", when: "Aug 2026", name: "Inside Suno, Cambridge", detail: "A look inside the AI music company, through the Massachusetts AI Coalition", href: "https://www.instagram.com/reel/Dcb4ISvvCJp/", orgs: ["massai"] },
   { year: "2026", when: "Jul 2026", name: "Massachusetts AI Coalition: Summer Startup Block Party", detail: "Founders, researchers, investors and builders", href: "https://www.instagram.com/p/Dakm5wTEcYx/", orgs: ["massai"] },

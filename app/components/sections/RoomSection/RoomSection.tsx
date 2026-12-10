@@ -88,8 +88,8 @@ export function RoomSection() {
           />
           <span className="ep-more-scrim" aria-hidden="true" />
           <span className="ep-more-top">
-            <span className="ep-more-num">{events.length}</span>
-            <span className="ep-more-word">{t("events", "eventos")}</span>
+            <span className="ep-more-num">{t("All", "Todos")}</span>
+            <span className="ep-more-word">{t("the events", "los eventos")}</span>
           </span>
           <span className="ep-more-cta">
             {t("See them all", "Ver todos")} <span aria-hidden="true">→</span>
@@ -103,13 +103,29 @@ export function RoomSection() {
       <div className="room-more">
         {ROOM_PHOTOS.map((ph) => (
           <figure className="room-photo" key={ph.src}>
-            <img
-              src={ph.src}
-              alt={t(...ph.alt)}
-              loading="lazy"
-              decoding="async"
-              style={ph.pos ? { objectPosition: ph.pos } : undefined}
-            />
+            <a
+              className="room-photo-link"
+              href={ph.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src={ph.src}
+                alt={t(...ph.alt)}
+                loading="lazy"
+                decoding="async"
+                style={ph.pos ? { objectPosition: ph.pos } : undefined}
+              />
+              <span className="room-photo-ig" aria-hidden="true">
+                {t("See the post", "Ver el post")} <span>↗</span>
+              </span>
+              <span className="room-photo-sr">
+                {" "}
+                {ph.profile
+                  ? t("(opens Pricilla's LinkedIn profile in a new tab)", "(abre el perfil de LinkedIn de Pricilla en una pestaña nueva)")
+                  : t("(opens the LinkedIn post in a new tab)", "(abre el post de LinkedIn en una pestaña nueva)")}
+              </span>
+            </a>
             <figcaption>
               <strong>{ph.title}</strong>
               {ph.place && <span>{ph.place}</span>}
@@ -128,7 +144,7 @@ export function RoomSection() {
         >
           {open
             ? t("Hide the event list", "Ocultar la lista de eventos")
-            : t(`See all ${events.length} events`, `Ver los ${events.length} eventos`)}
+            : t("See all the events", "Ver todos los eventos")}
           <span className={`room-chevron${open ? " is-open" : ""}`} aria-hidden="true" />
         </button>
         {GALLERY_VISIBLE && (

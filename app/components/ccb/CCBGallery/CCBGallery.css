@@ -1,0 +1,89 @@
+/* A dark band of photos, like the stage at the top of the page. */
+.ccb section.ccb-gallery {
+  background: #1f1a18;
+  padding: 96px 40px 88px;
+}
+.ccb .ccb-gallery-head {
+  max-width: 620px;
+  margin-bottom: 40px;
+}
+.ccb .ccb-gallery .ccb-eyebrow {
+  color: var(--pr-rose-soft);
+}
+.ccb .ccb-gallery h2 {
+  color: #fbf7f4;
+}
+.ccb .ccb-gallery h2 em {
+  color: var(--pr-rose-soft);
+}
+
+.ccb-gallery-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 118px;
+  gap: 14px;
+}
+.ccb-gallery-tile {
+  position: relative;
+  overflow: hidden;
+  background: #2a2522;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  grid-column: var(--col);
+  grid-row: var(--row);
+}
+.ccb-gallery-tile img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ccb .ccb-gallery-note {
+  max-width: 62ch;
+  margin: 32px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: rgba(251, 247, 244, 0.7);
+}
+.ccb .ccb-gallery-note a {
+  color: var(--pr-rose-soft);
+}
+
+/* Tablet: the same grid with shorter rows. */
+@media (max-width: 900px) {
+  .ccb-gallery-grid {
+    grid-auto-rows: 86px;
+    gap: 10px;
+  }
+}
+
+/* Phone: two columns. Tall photos take two rows, the group photo takes the full width. */
+@media (max-width: 640px) {
+  .ccb section.ccb-gallery {
+    padding: 64px 20px 60px;
+  }
+  .ccb-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 118px;
+    grid-auto-flow: dense;
+    gap: 8px;
+  }
+  .ccb-gallery-tile {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .ccb-gallery-tile--wide {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .ccb-gallery-tile--tall {
+    grid-row: span 2;
+  }
+}

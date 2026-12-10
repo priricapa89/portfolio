@@ -1,0 +1,5 @@
+/* Claude Community Boston colors for the shared photo reel. */
+.ccb .photo-reel {
+  --reel-ink: 25, 21, 19;
+  --reel-accent: var(--pr-rose-soft);
+}

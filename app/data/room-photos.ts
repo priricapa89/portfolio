@@ -1,7 +1,8 @@
 import type { Pair } from "~/data/legal";
+import { LINKEDIN_PROFILE, POSTS } from "~/data/posts";
 
 /**
- * Extra photos for "More from the room" on the home page.
+ * Three photos for "More from the room" on the home page.
  * Every picture needs alt text in both languages. Captions use only what is visible in the photo.
  */
 export interface RoomPhoto {
@@ -11,6 +12,10 @@ export interface RoomPhoto {
   place?: string;
   /** CSS object-position, so a crop keeps her in frame. */
   pos?: string;
+  /** Her LinkedIn post for this photo, or her profile when no post matches. */
+  href: string;
+  /** True when href is her profile, not a post. */
+  profile?: boolean;
 }
 
 export const ROOM_PHOTOS: RoomPhoto[] = [
@@ -23,45 +28,7 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     title: "MIT Future Fest",
     place: "Cambridge, MA",
     pos: "60% 30%",
-  },
-  {
-    src: "/events/massrobotics.webp",
-    alt: [
-      "Pricilla seated on a sofa beside a small humanoid robot, under a MassRobotics sign",
-      "Pricilla sentada en un sofá junto a un pequeño robot humanoide, bajo el letrero de MassRobotics",
-    ],
-    title: "MassRobotics",
-    place: "Boston, MA",
-    pos: "60% 55%",
-  },
-  {
-    src: "/events/gai-world.webp",
-    alt: [
-      "Pricilla wearing a conference badge in front of a GAI World backdrop",
-      "Pricilla con la credencial de la conferencia frente a un panel de GAI World",
-    ],
-    title: "GAI World",
-    pos: "50% 45%",
-  },
-  {
-    src: "/events/nembc-podium.webp",
-    alt: [
-      "Pricilla speaking at a wooden podium at the New England Mortgage Bankers Conference",
-      "Pricilla hablando en un podio de madera en la New England Mortgage Bankers Conference",
-    ],
-    title: "NEMBC",
-    place: "Newport, RI",
-    pos: "40% 35%",
-  },
-  {
-    src: "/events/nembc-stage.webp",
-    alt: [
-      "Pricilla presenting from a podium on stage at the New England Mortgage Bankers Conference",
-      "Pricilla presentando desde un podio en el escenario de la New England Mortgage Bankers Conference",
-    ],
-    title: "NEMBC",
-    place: "Newport, RI",
-    pos: "70% 45%",
+    href: POSTS.mitFutureFest,
   },
   {
     src: "/events/boston-rooftop.webp",
@@ -72,5 +39,18 @@ export const ROOM_PHOTOS: RoomPhoto[] = [
     title: "Above Boston",
     place: "Boston, MA",
     pos: "50% 55%",
+    href: POSTS.tedxWhoop,
+  },
+  {
+    src: "/events/massrobotics.webp",
+    alt: [
+      "Pricilla seated on a sofa beside a small humanoid robot, under a MassRobotics sign",
+      "Pricilla sentada en un sofá junto a un pequeño robot humanoide, bajo el letrero de MassRobotics",
+    ],
+    title: "MassRobotics",
+    place: "Boston, MA",
+    pos: "60% 55%",
+    href: LINKEDIN_PROFILE,
+    profile: true,
   },
 ];

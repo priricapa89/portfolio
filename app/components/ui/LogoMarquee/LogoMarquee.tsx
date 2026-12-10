@@ -1,4 +1,5 @@
 import "./LogoMarquee.css";
+import { MARQUEE_COPIES, useMarquee } from "./useMarquee";
 
 export interface MarqueeItem {
   name: string;
@@ -16,18 +17,23 @@ interface LogoMarqueeProps {
   duration?: number;
 }
 
-/** A slow moving strip of logos. Logo files are shown as supplied, never recolored. */
+/**
+ * A slow moving strip of logos. People can also drag or swipe it.
+ * Logo files are shown as supplied, never recolored.
+ */
 export function LogoMarquee({ label, note, items, duration = 40 }: LogoMarqueeProps) {
-  const renderItems = (hidden: boolean) =>
+  const windowRef = useMarquee<HTMLDivElement>(duration);
+
+  const renderItems = (copy: number) =>
     items.map((item) => (
       <li
         className="logo-tile"
-        key={`${item.name}-${hidden}`}
+        key={`${item.name}-${copy}`}
         style={item.bg ? { background: item.bg } : undefined}
-        aria-hidden={hidden || undefined}
+        aria-hidden={copy > 0 || undefined}
       >
         {item.src ? (
-          <img src={item.src} alt={hidden ? "" : item.name} loading="lazy" />
+          <img src={item.src} alt={copy > 0 ? "" : item.name} loading="lazy" draggable={false} />
         ) : (
           <span>{item.name}</span>
         )}
@@ -40,10 +46,9 @@ export function LogoMarquee({ label, note, items, duration = 40 }: LogoMarqueePr
         <span className="logo-marquee-label">{label}</span>
         {note && <span className="logo-marquee-note">{note}</span>}
       </div>
-      <div className="logo-marquee-window">
-        <ul className="logo-marquee-track" style={{ animationDuration: `${duration}s` }}>
-          {renderItems(false)}
-          {renderItems(true)}
+      <div className="logo-marquee-window" ref={windowRef} role="group" aria-label={label} tabIndex={0}>
+        <ul className="logo-marquee-track">
+          {Array.from({ length: MARQUEE_COPIES }, (_, copy) => renderItems(copy))}
         </ul>
       </div>
     </div>

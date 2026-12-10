@@ -243,3 +243,150 @@
     transform: none;
   }
 }
+
+/* ───────── Dark strip: the logos along the bottom of the photos at the top of the home page ───────── */
+.room-strip.room-strip--dark {
+  background: transparent;
+  border: 0;
+  padding: 0 0 18px;
+  color: #fbf7f4;
+}
+.room-strip--dark .room-strip-head {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-bottom: 22px;
+  padding: 0 16px;
+}
+.room-strip--dark .room-strip-label {
+  font: 500 0.68rem "DM Mono", monospace;
+  letter-spacing: 0.3em;
+  color: #e2c3af;
+}
+.room-strip--dark .room-strip-note {
+  font-size: 0.78rem;
+  color: rgba(251, 247, 244, 0.55);
+}
+/* No boxes: the marks stand on the black, with room between them. A line appears on hover. */
+.room-strip--dark .logo-marquee-track {
+  gap: 34px;
+}
+.room-strip--dark .room-tile {
+  height: 62px;
+  min-width: 132px;
+  padding: 0 22px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  opacity: 0.82;
+  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.room-strip--dark .room-tile:hover {
+  transform: none;
+  opacity: 1;
+  background: rgba(251, 247, 244, 0.04);
+  border-color: rgba(251, 247, 244, 0.28);
+  box-shadow: none;
+}
+.room-strip--dark .room-tile:focus-visible {
+  outline: 2px solid #f1d9cf;
+}
+.room-strip--dark .room-tile.is-open {
+  opacity: 1;
+  border-color: rgba(251, 247, 244, 0.7);
+  box-shadow: none;
+}
+.room-strip--dark .room-tile img {
+  height: 32px;
+  max-width: 170px;
+}
+.room-strip--dark .room-tile-name {
+  color: #fbf7f4;
+  font-size: 1.05rem;
+}
+.room-strip--dark .room-tile--claude {
+  background: transparent;
+}
+.room-strip--dark .room-tile--claude.is-open {
+  border-color: #eba283;
+  box-shadow: 0 0 0 1px #eba283;
+}
+.room-strip--dark .room-tile .room-claude-mark {
+  height: 26px;
+  width: 26px;
+}
+.room-strip--dark .room-claude-name {
+  color: #f0a98a;
+  font-size: 1.08rem;
+}
+.room-strip--dark .room-strip-hint {
+  max-width: none;
+  margin: 12px 0 0;
+  padding: 0 16px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(251, 247, 244, 0.64);
+}
+
+/* The list of events opens under the logos, in the page flow. */
+.room-strip--dark .room-strip-window {
+  margin: 0;
+}
+.room-strip--dark .room-strip-panel {
+  width: min(860px, calc(100% - 32px));
+  margin: 24px auto 0;
+  background: rgba(251, 247, 244, 0.05);
+  border: 1px solid rgba(251, 247, 244, 0.16);
+  box-shadow: none;
+  color: #fbf7f4;
+}
+.room-strip--dark .room-panel-head h3,
+.room-strip--dark .room-panel-name {
+  color: #fbf7f4;
+}
+.room-strip--dark .room-panel-close,
+.room-strip--dark .room-panel-detail {
+  color: rgba(251, 247, 244, 0.72);
+}
+.room-strip--dark .room-panel-list li {
+  border-bottom-color: rgba(251, 247, 244, 0.12);
+}
+.room-strip--dark .room-panel-when,
+.room-strip--dark .room-panel-link {
+  color: #e9b6a2;
+}
+.room-strip--dark .room-panel-role {
+  background: rgba(251, 247, 244, 0.1);
+  color: #f1d9cf;
+}
+.room-strip--dark .room-panel-page {
+  color: #f0a98a;
+}
+.room-strip--dark .room-panel-close:focus-visible,
+.room-strip--dark .room-panel-link:focus-visible,
+.room-strip--dark .room-panel-page:focus-visible {
+  outline: 2px solid #f1d9cf;
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .room-strip--dark .room-tile {
+    height: 54px;
+    min-width: 124px;
+    padding: 0 16px;
+  }
+  .room-strip--dark .room-tile img {
+    height: 28px;
+  }
+  .room-strip--dark .room-strip-panel {
+    padding: 18px 16px;
+  }
+  .room-strip--dark .room-strip-note {
+    font-size: 0.72rem;
+  }
+  .room-strip--dark .room-strip-hint {
+    margin-top: 8px;
+    font-size: 0.66rem;
+  }
+}

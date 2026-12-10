@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import "../LogoMarquee/LogoMarquee.css";
 import "./RoomStrip.css";
+import { MARQUEE_COPIES, useMarquee } from "../LogoMarquee/useMarquee";
 import { events, type OrgId } from "~/data/events";
 import { useLang } from "~/i18n/LanguageContext";
 
@@ -10,6 +11,9 @@ export interface RoomItem {
   name: string;
   /** Logo file in /public/logos, shown as supplied. Without it the name is shown as text. */
   src?: string;
+  /** White version of the logo, for the dark strip. Used when the supplied file carries its own white square. */
+  srcDark?: string;
+  /** Tile background on the light strip. Ignored on the dark one. */
   bg?: string;
   /** Logo height in px, for logos that need more room. */
   imgH?: number;
@@ -23,24 +27,34 @@ interface RoomStripProps {
   items: RoomItem[];
   /** Seconds for one full loop. */
   duration?: number;
+  /** "dark" sits in the black band under the photos at the top of the home page: no white tiles. */
+  variant?: "light" | "dark";
+  /** Slide to the right instead of the left, so it moves against the photos above it. */
+  reverse?: boolean;
 }
 
-/** A slow moving strip of logos. Each tile opens the events tied to it. Logos are shown as supplied. */
-export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps) {
+/**
+ * A slow moving strip of logos that people can also drag or swipe.
+ * Each tile opens the events tied to it. Logos are shown as supplied.
+ */
+export function RoomStrip({ label, note, items, duration = 40, variant = "light", reverse = false }: RoomStripProps) {
+  const dark = variant === "dark";
   const [open, setOpen] = useState<OrgId | null>(null);
+  const windowRef = useMarquee<HTMLDivElement>(duration, reverse);
   const { t, lang } = useLang();
   const current = items.find((i) => i.id === open);
   const list = current ? events.filter((e) => e.orgs?.includes(current.id)) : [];
 
-  const renderTiles = (copy: boolean) =>
+  const renderTiles = (copyIndex: number) =>
     items.map((item) => {
+      const copy = copyIndex > 0;
       const isOpen = open === item.id;
       return (
-        <li key={`${item.id}-${copy}`} aria-hidden={copy || undefined}>
+        <li key={`${item.id}-${copyIndex}`} aria-hidden={copy || undefined}>
           <button
             type="button"
             className={`room-tile${item.id === "claude" ? " room-tile--claude" : ""}${isOpen ? " is-open" : ""}`}
-            style={item.bg ? { background: item.bg } : undefined}
+            style={item.bg && !dark ? { background: item.bg } : undefined}
             aria-expanded={copy ? undefined : isOpen}
             aria-controls="room-strip-panel"
             tabIndex={copy ? -1 : undefined}
@@ -48,11 +62,16 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
           >
             {item.id === "claude" ? (
               <>
-                <img src="/logos/claude-mark.svg" alt="" className="room-claude-mark" />
+                <img src="/logos/claude-mark.svg" alt="" className="room-claude-mark" draggable={false} />
                 <span className="room-claude-name">{item.name}</span>
               </>
             ) : item.src ? (
-              <img src={item.src} alt={copy ? "" : item.name} style={item.imgH ? { height: item.imgH } : undefined} />
+              <img
+                src={dark && item.srcDark ? item.srcDark : item.src}
+                alt={copy ? "" : item.name}
+                draggable={false}
+                style={item.imgH ? { height: item.imgH } : undefined}
+              />
             ) : (
               <span className="room-tile-name">{item.name}</span>
             )}
@@ -62,19 +81,20 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
     });
 
   return (
-    <div className="room-strip">
+    <div className={`room-strip${dark ? " room-strip--dark" : ""}`}>
       <div className="room-strip-head">
         <span className="room-strip-label">{label}</span>
         {note && <span className="room-strip-note">{note}</span>}
       </div>
 
-      <div className="logo-marquee-window room-strip-window">
-        <ul className="logo-marquee-track" style={{ animationDuration: `${duration}s` }}>
-          {renderTiles(false)}
-          {renderTiles(true)}
+      <div className="logo-marquee-window room-strip-window" ref={windowRef} role="group" aria-label={label} tabIndex={0}>
+        <ul className="logo-marquee-track">
+          {Array.from({ length: MARQUEE_COPIES }, (_, copy) => renderTiles(copy))}
         </ul>
       </div>
-      <p className="room-strip-hint">{t("Select a name to see the events.", "Elige un nombre para ver los eventos.")}</p>
+      <p className="room-strip-hint">
+        {t("Select a name to see the events. Drag or swipe the row to move it.", "Elige un nombre para ver los eventos. Arrastra o desliza la fila para moverla.")}
+      </p>
 
       <div id="room-strip-panel" className="room-strip-panel" hidden={!current} aria-live="polite">
         {current && (
