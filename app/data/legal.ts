@@ -933,16 +933,16 @@ export const IMAGE_COPYRIGHT: LegalDoc = {
               "Sentada en un evento, con una etiqueta de nombre (servicios): tomada en el evento.",
             ],
             [
-              "By the river in Boston (home, \"26 events\" card): taken in Boston.",
-              "Junto al río en Boston (inicio, tarjeta \"26 events\"): tomada en Boston.",
+              "By the river in Boston (home, \"All the events\" card, and the moving photos at the top): taken in Boston.",
+              "Junto al río en Boston (inicio, tarjeta \"Todos los eventos\", y las fotos en movimiento de arriba): tomada en Boston.",
             ],
             [
-              "More from the room (home): taken at MIT Future Fest, MassRobotics, GAI World and the New England Mortgage Bankers Conference, and on a Boston rooftop.",
-              "Más desde la sala (inicio): tomadas en MIT Future Fest, MassRobotics, GAI World y la New England Mortgage Bankers Conference, y en una azotea de Boston.",
+              "More from the room (home): taken at MIT Future Fest and MassRobotics, and on a Boston rooftop.",
+              "Más desde la sala (inicio): tomadas en MIT Future Fest y MassRobotics, y en una azotea de Boston.",
             ],
             [
-              "Home page (the moving photos at the top): taken at the World Economic Forum in Davos, MIT Future Fest, TEDxBoston, MIT Imagination in Action, MassRobotics and GAI World.",
-              "Página de inicio (las fotos en movimiento de arriba): tomadas en el Foro Económico Mundial en Davos, MIT Future Fest, TEDxBoston, MIT Imagination in Action, MassRobotics y GAI World.",
+              "Home page (the moving photos at the top): taken at the World Economic Forum in Davos, MIT Future Fest, TEDxBoston, MIT Imagination in Action, and at Claude Community Boston events, with the attendees' agreement. Names on badges are blurred. To ask for a photo to be removed, write to pricilla.ricapa@pricapa.com.",
+              "Página de inicio (las fotos en movimiento de arriba): tomadas en el Foro Económico Mundial en Davos, MIT Future Fest, TEDxBoston, MIT Imagination in Action, y en eventos de Claude Community Boston, con el acuerdo de las personas asistentes. Los nombres de las credenciales están difuminados. Para pedir que se retire una foto, escribe a pricilla.ricapa@pricapa.com.",
             ],
             [
               "Claude Community Boston page (the moving photos at the top): taken at the Boston workshop, at a Claude Community banner and with an ambassador welcome kit.",

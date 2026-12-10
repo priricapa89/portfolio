@@ -14,6 +14,8 @@ export interface ReelShot {
   delay: number;
   /** Resting angle in degrees. */
   turn: number;
+  /** Shape of the card, as a CSS aspect-ratio. Portrait 3 / 4 unless set. Wide photos use "3 / 2". */
+  ratio?: string;
 }
 
 /** The row is built three times in a line, so the slide can loop without a gap. */
@@ -37,6 +39,7 @@ function Card({
           "--fd": `${shot.float}s`,
           "--fl": `${shot.delay}s`,
           "--ry": `${shot.turn}deg`,
+          aspectRatio: shot.ratio,
         } as React.CSSProperties
       }
     >
@@ -56,8 +59,8 @@ function Card({
 
 /**
  * Photos drifting across the top of a page, like film. Nothing here is a link and
- * nothing needs a click or a drag. Scrolling the page pushes the photos sideways, so they move
- * faster while someone scrolls. It stops for "reduce motion", when it is off screen, and
+ * nothing needs a click or a drag. Scrolling the page makes the photos slide faster while someone
+ * scrolls. It stops for "reduce motion", when it is off screen, and
  * when someone presses the small pause button.
  */
 export function PhotoReel({
@@ -89,24 +92,58 @@ export function PhotoReel({
     return () => io.disconnect();
   }, []);
 
-  // Scrolling pushes the rows sideways. The value is written straight to the element, not to state.
+  // Scrolling the page speeds the drift up while someone scrolls, then it eases back to normal.
+  // The faster the scroll, the faster the photos slide.
   useEffect(() => {
-    if (!onScreen || typeof window === "undefined") return;
+    const root = rootRef.current;
+    if (!root || !onScreen || typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const slides = () =>
+      root
+        .getAnimations({ subtree: true })
+        .filter((a) => (a as CSSAnimation).animationName === "photo-reel-slide");
+    const apply = (rate: number) => {
+      for (const a of slides()) a.playbackRate = rate;
+    };
+
     let raf = 0;
-    const update = () => {
-      raf = 0;
-      const y = Math.min(Math.max(window.scrollY, 0), 1400);
-      rootRef.current?.style.setProperty("--scroll", String(y));
+    let rate = 1;
+    let vel = 0; // pixels per second, taken from the scroll events
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+
+    const tick = (now: number) => {
+      const idle = now - lastT > 90; // no scroll event for a moment
+      const speed = idle ? 0 : vel;
+      // Up to about five times faster. Quick to speed up, slow to settle.
+      const target = 1 + Math.min(speed / 340, 4);
+      rate += (target - rate) * (target > rate ? 0.3 : 0.035);
+      if (idle && rate < 1.02) {
+        rate = 1;
+        apply(1);
+        raf = 0;
+        return;
+      }
+      apply(rate);
+      raf = window.requestAnimationFrame(tick);
     };
     const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
+      const now = performance.now();
+      const y = window.scrollY;
+      const dt = now - lastT;
+      // The first event after a pause has no speed yet.
+      vel = dt > 0 && dt < 200 ? (Math.abs(y - lastY) / dt) * 1000 : 0;
+      lastY = y;
+      lastT = now;
+      if (!raf) raf = window.requestAnimationFrame(tick);
     };
-    update();
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (raf) window.cancelAnimationFrame(raf);
+      apply(1);
     };
   }, [onScreen]);
 

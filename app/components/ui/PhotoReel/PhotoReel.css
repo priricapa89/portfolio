@@ -48,16 +48,6 @@
   filter: blur(2.5px);
 }
 
-/* Scrolling the page pushes the photos sideways, on top of their own drift. */
-.photo-reel-shift {
-  --k: -0.9;
-  transform: translate3d(calc(var(--scroll, 0) * var(--k) * 1px), 0, 0);
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.photo-reel-row--back .photo-reel-shift {
-  --k: -0.35;
-}
-
 .photo-reel-track {
   display: flex;
   align-items: flex-start;
@@ -107,10 +97,10 @@
 }
 @keyframes photo-reel-float {
   from {
-    transform: perspective(900px) translate3d(0, -12px, 0) rotateY(calc(var(--ry, 0deg) - 3deg));
+    transform: perspective(900px) translate3d(0, calc(var(--amp, 12px) * -1), 0) rotateY(calc(var(--ry, 0deg) - var(--sway, 3deg)));
   }
   to {
-    transform: perspective(900px) translate3d(0, 12px, 0) rotateY(calc(var(--ry, 0deg) + 3deg));
+    transform: perspective(900px) translate3d(0, var(--amp, 12px), 0) rotateY(calc(var(--ry, 0deg) + var(--sway, 3deg)));
   }
 }
 @keyframes photo-reel-zoom {
@@ -118,7 +108,7 @@
     transform: scale(1.02);
   }
   to {
-    transform: scale(1.14);
+    transform: scale(var(--zoom-to, 1.14));
   }
 }
 
@@ -178,10 +168,6 @@
   .photo-reel-copy,
   .photo-reel-pause {
     display: none;
-  }
-  .photo-reel-shift {
-    transform: none;
-    transition: none;
   }
   .photo-reel-track,
   .photo-reel-card,

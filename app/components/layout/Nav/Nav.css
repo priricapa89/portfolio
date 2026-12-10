@@ -9,7 +9,7 @@ nav {
   justify-content: space-between;
   padding: 0 48px;
   height: 68px;
-  background: rgba(251, 247, 244, 0.76);
+  background: rgba(251, 247, 244, 0.94);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(156, 91, 78, 0.1);
 }

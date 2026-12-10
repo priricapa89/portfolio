@@ -88,8 +88,8 @@ export function RoomSection() {
           />
           <span className="ep-more-scrim" aria-hidden="true" />
           <span className="ep-more-top">
-            <span className="ep-more-num">{events.length}</span>
-            <span className="ep-more-word">{t("events", "eventos")}</span>
+            <span className="ep-more-num">{t("All", "Todos")}</span>
+            <span className="ep-more-word">{t("the events", "los eventos")}</span>
           </span>
           <span className="ep-more-cta">
             {t("See them all", "Ver todos")} <span aria-hidden="true">→</span>
@@ -144,7 +144,7 @@ export function RoomSection() {
         >
           {open
             ? t("Hide the event list", "Ocultar la lista de eventos")
-            : t(`See all ${events.length} events`, `Ver los ${events.length} eventos`)}
+            : t("See all the events", "Ver todos los eventos")}
           <span className={`room-chevron${open ? " is-open" : ""}`} aria-hidden="true" />
         </button>
         {GALLERY_VISIBLE && (

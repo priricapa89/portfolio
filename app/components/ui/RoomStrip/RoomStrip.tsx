@@ -27,18 +27,20 @@ interface RoomStripProps {
   items: RoomItem[];
   /** Seconds for one full loop. */
   duration?: number;
-  /** "dark" sits on the black stage at the top of the home page: no white tiles. */
+  /** "dark" sits in the black band under the photos at the top of the home page: no white tiles. */
   variant?: "light" | "dark";
+  /** Slide to the right instead of the left, so it moves against the photos above it. */
+  reverse?: boolean;
 }
 
 /**
  * A slow moving strip of logos that people can also drag or swipe.
  * Each tile opens the events tied to it. Logos are shown as supplied.
  */
-export function RoomStrip({ label, note, items, duration = 40, variant = "light" }: RoomStripProps) {
+export function RoomStrip({ label, note, items, duration = 40, variant = "light", reverse = false }: RoomStripProps) {
   const dark = variant === "dark";
   const [open, setOpen] = useState<OrgId | null>(null);
-  const windowRef = useMarquee<HTMLDivElement>(duration);
+  const windowRef = useMarquee<HTMLDivElement>(duration, reverse);
   const { t, lang } = useLang();
   const current = items.find((i) => i.id === open);
   const list = current ? events.filter((e) => e.orgs?.includes(current.id)) : [];

@@ -132,7 +132,8 @@ export default function Home() {
             "Eventos y comunidades donde participo o soy voluntaria.",
           )}
           items={ROOMS}
-          duration={40}
+          duration={44}
+          reverse
         />
       </HeroSection>
       <ThreadSection />

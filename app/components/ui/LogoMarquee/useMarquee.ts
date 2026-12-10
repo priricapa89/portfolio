@@ -10,6 +10,7 @@ export const MARQUEE_COPIES = 6;
 
 /**
  * Makes a row of tiles slide by itself and lets people move it by hand.
+ * The row slides to the left. With `reverse` it slides to the right.
  * The element it is attached to is the scrolling window. Its first child is
  * the list of tiles (MARQUEE_COPIES copies of the same items).
  *
@@ -18,7 +19,7 @@ export const MARQUEE_COPIES = 6;
  * With "reduce motion" on, nothing moves by itself (the CSS shows the list
  * wrapped instead).
  */
-export function useMarquee<T extends HTMLElement>(secondsPerLoop: number) {
+export function useMarquee<T extends HTMLElement>(secondsPerLoop: number, reverse = false) {
   const ref = useRef<T>(null);
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function useMarquee<T extends HTMLElement>(secondsPerLoop: number) {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!period || !visible || hovering || focused || dragging || now < idleUntil || document.hidden) return;
-      pos += speed * dt;
+      pos += (reverse ? -speed : speed) * dt;
       wrap();
       el.scrollLeft = pos;
     };
@@ -202,7 +203,7 @@ export function useMarquee<T extends HTMLElement>(secondsPerLoop: number) {
       el.removeEventListener("focusin", onFocusIn);
       el.removeEventListener("focusout", onFocusOut);
     };
-  }, [secondsPerLoop]);
+  }, [secondsPerLoop, reverse]);
 
   return ref;
 }

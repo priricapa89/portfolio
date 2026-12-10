@@ -257,39 +257,46 @@
   justify-content: center;
   align-items: baseline;
   gap: 2px 16px;
-  margin-bottom: 14px;
+  margin-bottom: 22px;
   padding: 0 16px;
 }
 .room-strip--dark .room-strip-label {
-  font: 500 0.7rem "DM Mono", monospace;
-  letter-spacing: 0.22em;
+  font: 500 0.68rem "DM Mono", monospace;
+  letter-spacing: 0.3em;
   color: #e2c3af;
 }
 .room-strip--dark .room-strip-note {
   font-size: 0.78rem;
-  color: rgba(251, 247, 244, 0.68);
+  color: rgba(251, 247, 244, 0.55);
+}
+/* No boxes: the marks stand on the black, with room between them. A line appears on hover. */
+.room-strip--dark .logo-marquee-track {
+  gap: 34px;
 }
 .room-strip--dark .room-tile {
   height: 62px;
-  min-width: 150px;
-  padding: 0 24px;
-  background: rgba(10, 8, 7, 0.66);
-  border: 1px solid rgba(251, 247, 244, 0.16);
+  min-width: 132px;
+  padding: 0 22px;
+  background: transparent;
+  border: 1px solid transparent;
   box-shadow: none;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  opacity: 0.82;
+  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 .room-strip--dark .room-tile:hover {
-  transform: translateY(-2px);
-  border-color: rgba(251, 247, 244, 0.5);
+  transform: none;
+  opacity: 1;
+  background: rgba(251, 247, 244, 0.04);
+  border-color: rgba(251, 247, 244, 0.28);
   box-shadow: none;
 }
 .room-strip--dark .room-tile:focus-visible {
   outline: 2px solid #f1d9cf;
 }
 .room-strip--dark .room-tile.is-open {
-  border-color: #fbf7f4;
-  box-shadow: 0 0 0 1px #fbf7f4;
+  opacity: 1;
+  border-color: rgba(251, 247, 244, 0.7);
+  box-shadow: none;
 }
 .room-strip--dark .room-tile img {
   height: 32px;
@@ -300,7 +307,7 @@
   font-size: 1.05rem;
 }
 .room-strip--dark .room-tile--claude {
-  background: rgba(10, 8, 7, 0.66);
+  background: transparent;
 }
 .room-strip--dark .room-tile--claude.is-open {
   border-color: #eba283;
@@ -320,29 +327,20 @@
   padding: 0 16px;
   font-size: 0.72rem;
   line-height: 1.5;
-  color: rgba(251, 247, 244, 0.6);
+  color: rgba(251, 247, 244, 0.64);
 }
 
-/* The list of events opens above the strip, over the photos, so nothing on the page jumps. */
-.room-strip--dark {
-  position: relative;
+/* The list of events opens under the logos, in the page flow. */
+.room-strip--dark .room-strip-window {
+  margin: 0;
 }
 .room-strip--dark .room-strip-panel {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  bottom: calc(100% + 6px);
   width: min(860px, calc(100% - 32px));
-  max-height: min(58vh, 440px);
-  margin: 0;
-  overflow-y: auto;
-  transform: translateX(-50%);
-  background: rgba(12, 9, 8, 0.94);
-  border: 1px solid rgba(251, 247, 244, 0.18);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  margin: 24px auto 0;
+  background: rgba(251, 247, 244, 0.05);
+  border: 1px solid rgba(251, 247, 244, 0.16);
+  box-shadow: none;
   color: #fbf7f4;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 .room-strip--dark .room-panel-head h3,
 .room-strip--dark .room-panel-name {
@@ -383,7 +381,6 @@
   }
   .room-strip--dark .room-strip-panel {
     padding: 18px 16px;
-    bottom: calc(100% + 4px);
   }
   .room-strip--dark .room-strip-note {
     font-size: 0.72rem;
