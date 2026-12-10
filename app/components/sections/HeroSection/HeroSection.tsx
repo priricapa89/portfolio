@@ -146,8 +146,8 @@ export function HeroSection({ children }: { children?: ReactNode }) {
       <div className="hero-after">
         <p className="hero-desc">
           {t(
-            "Pricapa helps companies navigate AI transformation through strategic advisory, executive workshops and agentic AI solutions, connecting business priorities with practical execution.",
-            "Pricapa ayuda a las empresas a navegar su transformación con IA mediante asesoría estratégica, talleres ejecutivos y soluciones de IA agéntica, conectando las prioridades del negocio con la ejecución práctica.",
+            "I help companies navigate AI transformation through strategic advisory, executive workshops and agentic AI solutions, connecting business priorities with practical execution.",
+            "Ayudo a empresas a navegar su transformación con IA mediante asesoría estratégica, talleres ejecutivos y soluciones de IA agéntica, conectando las prioridades del negocio con la ejecución práctica.",
           )}
         </p>
       </div>

@@ -148,7 +148,7 @@ export default function AIInfra() {
             <>
               <p>Artificial intelligence is becoming one of the most infrastructure-intensive industries in history.</p>
               <p>
-                From energy and data centers to semiconductors, photonics and potentially computing beyond Earth, we investigate the economics and technologies shaping the next generation of intelligence.
+                From energy and data centers to semiconductors, photonics and potentially computing beyond Earth, I investigate the economics and technologies shaping the next generation of intelligence.
               </p>
             </>
           }

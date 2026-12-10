@@ -63,24 +63,24 @@ export function ThreadSection() {
           </h2>
           <p className="thread-lead">
             {t(
-              "Founded by a Peruvian-born economist with an operator’s perspective. Based in Boston.",
-              "Fundada por una economista nacida en Perú, con mirada de operadora. Con base en Boston.",
+              "Peruvian-born. Boston-based. An economist with an operator’s perspective.",
+              "Nacida en Perú. Con base en Boston. Una economista con mirada de operadora.",
             )}
           </p>
           <p>
             {t(
-              "Our founder started in banking and credit rating, including Peru’s central bank. She then ran investor relations at Repsol Peru and managed treasury across several markets at Belcorp.",
-              "Nuestra fundadora empezó en banca y clasificación de riesgo, incluido el banco central del Perú. Luego dirigió relación con inversionistas en Repsol Perú y gestionó la tesorería de varios mercados en Belcorp.",
+              "I started in banking and credit rating, including Peru’s central bank. I then ran investor relations at Repsol Peru and managed treasury across several markets at Belcorp.",
+              "Empecé en banca y clasificación de riesgo, incluido el banco central del Perú. Luego dirigí relación con inversionistas en Repsol Perú y gestioné la tesorería de varios mercados en Belcorp.",
             )}
           </p>
           <p>
             {t(
-              "At Volvo Group she was Chief of Staff and originated Dr. Volvo, the company’s first AI diagnostic product. At Lumentum she led enterprise AI strategy, including a RAG system rolled out to teams across the company.",
-              "En Volvo Group fue Chief of Staff y originó Dr. Volvo, el primer producto de diagnóstico con IA de la empresa. En Lumentum lideró la estrategia de IA empresarial, incluido un sistema RAG desplegado en equipos de toda la empresa.",
+              "At Volvo Group, I was Chief of Staff and originated Dr. Volvo, the company’s first AI diagnostic product. At Lumentum, I led enterprise AI strategy, including a RAG system rolled out to teams across the company.",
+              "En Volvo Group fui Chief of Staff y originé Dr. Volvo, el primer producto de diagnóstico con IA de la empresa. En Lumentum lideré la estrategia de IA empresarial, incluido un sistema RAG desplegado en equipos de toda la empresa.",
             )}
           </p>
           <Link className="btn-ghost thread-more" to="/about">
-            {t("More about us →", "Más sobre nosotros →")}
+            {t("More about me →", "Más sobre mí →")}
           </Link>
         </div>
         <div className="thread-photo">

@@ -12,7 +12,7 @@ export function CommunitySection() {
           </h2>
           <p>
             Workshops, conversations, and gatherings for builders, founders,
-            operators and curious minds across Boston. Hosted by our founder in
+            operators and curious minds across Boston. Curated by Pricilla in
             her independent volunteer role as a Claude Community Ambassador.
           </p>
           <span className="community-cta">Visit the community page →</span>
