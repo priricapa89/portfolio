@@ -941,7 +941,7 @@ export const IMAGE_COPYRIGHT: LegalDoc = {
               "Más desde la sala (inicio): tomadas en MIT Future Fest, MassRobotics, GAI World y la New England Mortgage Bankers Conference, y en una azotea de Boston.",
             ],
             [
-              "Claude Community Boston page (the moving photo row at the top): taken at the Boston workshop, at a Claude Community banner and with an ambassador welcome kit.",
+              "Claude Community Boston page (the moving photos at the top): taken at the Boston workshop, at a Claude Community banner and with an ambassador welcome kit.",
               "Página de Claude Community Boston: tomadas en el taller de Boston, junto a un banner de Claude Community y con un kit de bienvenida de embajadora.",
             ],
           ],
