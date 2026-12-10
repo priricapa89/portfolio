@@ -31,8 +31,8 @@ interface MenuGroup {
 // The whole business in one place. Add a line to add a link.
 const MENU: MenuGroup[] = [
   {
-    en: "Work with us",
-    es: "Trabaja con nosotros",
+    en: "Advisory and speaking",
+    es: "Asesoría y conferencias",
     links: [
       { en: "Home", es: "Inicio", href: "/" },
       { en: "Ways to work together", es: "Formas de colaborar", href: "/#services" },

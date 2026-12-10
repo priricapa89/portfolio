@@ -22,7 +22,7 @@ export function Footer() {
           </a>
         </div>
         <div className="footer-col">
-          <h2>{t("Work with us", "Trabaja con nosotros")}</h2>
+          <h2>{t("Advisory and speaking", "Asesoría y conferencias")}</h2>
           <a href="/#services">{t("Services", "Servicios")}</a>
           <a href="/#pricing">{t("Pricing", "Precios")}</a>
           <a href="/#services">{t("Speaking", "Conferencias")}</a>
