@@ -11,10 +11,10 @@ export function CCBIntro() {
           </h2>
           <figure className="ccb-intro-photo">
             <img
-              src="/events/ccb-room-pink-slide.webp"
-              alt="Two women standing side by side in front of a screen showing a pink slide, in a bookstore event room"
-              width={750}
-              height={1000}
+              src="/events/ccb-room-hands.webp"
+              alt="A full room of attendees at a Claude Community Boston session, laptops open, one person raising a hand"
+              width={1000}
+              height={667}
               loading="lazy"
               decoding="async"
               draggable={false}

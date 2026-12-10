@@ -92,10 +92,10 @@ export function CCBEvents() {
               ))}
               <figure className="ccb-events-photo">
                 <img
-                  src="/events/ccb-room-boston-slide.webp"
-                  alt="A man and a woman smiling together in front of a screen that shows a Boston title slide"
-                  width={750}
-                  height={1000}
+                  src="/events/ccb-room-phones.webp"
+                  alt="Attendees seated in a bookstore, some holding up their phones toward the front of the room"
+                  width={1000}
+                  height={667}
                   loading="lazy"
                   decoding="async"
                   draggable={false}
