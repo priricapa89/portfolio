@@ -344,3 +344,171 @@
     margin-bottom: 20px;
   }
 }
+
+
+/* ───────── Moving photo stage (current hero) ─────────
+   A dark stage: the title on top, event photos drifting behind it, logos along the bottom. */
+.hero.hero--reel {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  background: var(--bg);
+}
+.hero-stage {
+  --hero-fs: clamp(2.4rem, min(6.8vw, 10.6vh), 5.2rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(660px, 100svh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: calc(68px + clamp(26px, 5.5vh, 64px)) 24px 0;
+  background: radial-gradient(90% 70% at 50% 0%, #2b211d 0%, #0c0908 72%);
+}
+.hero-stage .photo-reel {
+  --reel-ink: 12, 9, 8;
+  --reel-accent: #f1d9cf;
+  --h: clamp(280px, 52vh, 520px);
+}
+/* The photos start a little under the buttons, whatever the height of the screen. */
+.hero-stage .photo-reel-row--front {
+  top: calc(68px + clamp(26px, 5.5vh, 64px) + 2.04 * var(--hero-fs) + 132px);
+  bottom: auto;
+}
+.hero-stage-text {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero.hero--reel h1 {
+  font-size: var(--hero-fs);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #fbf7f4;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+  margin: 0 0 16px;
+}
+.hero.hero--reel h1 .hl {
+  background: linear-gradient(135deg, #f6d4c4, #e2a98d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+.hero.hero--reel .hero-sub {
+  max-width: none;
+  margin: 0 0 22px;
+  font-size: clamp(1.15rem, 2.3vw, 1.6rem);
+  color: #e2c3af;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+.hero.hero--reel .hero-btns {
+  justify-content: center;
+}
+.hero.hero--reel .btn-ghost {
+  color: #fbf7f4;
+  border-color: rgba(251, 247, 244, 0.5);
+  background: rgba(12, 9, 8, 0.35);
+}
+.hero.hero--reel .btn-ghost:hover {
+  border-color: #fbf7f4;
+  background: rgba(251, 247, 244, 0.12);
+}
+.hero.hero--reel .btn-primary:focus-visible,
+.hero.hero--reel .btn-ghost:focus-visible {
+  outline: 2px solid #f1d9cf;
+  outline-offset: 3px;
+}
+
+/* The pause button stays above the logo strip so it can always be pressed. */
+.hero-stage .photo-reel-pause {
+  z-index: 4;
+}
+
+/* The logos sit along the bottom edge of the photos. */
+.hero-dock {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-top: auto;
+}
+.hero-dock::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -130px -24px 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(8, 6, 5, 0.96) 0%, rgba(8, 6, 5, 0.86) 50%, rgba(8, 6, 5, 0) 100%);
+}
+
+/* The sentence under the stage, on the page's own color. */
+.hero-after {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 8px;
+  text-align: center;
+}
+.hero.hero--reel .hero-desc {
+  max-width: none;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero.hero--reel {
+    min-height: 0;
+    align-items: initial;
+    justify-content: initial;
+  }
+  .hero-stage {
+    min-height: max(640px, 100svh);
+    padding-top: calc(68px + 22px);
+  }
+  .hero-stage {
+    --hero-fs: clamp(2.05rem, 9.4vw, 2.6rem);
+  }
+  .hero-stage .photo-reel {
+    --h: clamp(260px, 42vh, 380px);
+  }
+  /* On a phone the photos start right under the buttons instead of running off the bottom. */
+  .hero-stage .photo-reel-row--front {
+    top: 296px;
+    bottom: auto;
+  }
+  .hero.hero--reel .hero-btns {
+    gap: 10px;
+  }
+  .hero.hero--reel .hero-btns .btn-primary,
+  .hero.hero--reel .hero-btns .btn-ghost {
+    padding: 12px 20px;
+  }
+  .hero-after {
+    padding: 40px 20px 0;
+  }
+  .hero.hero--reel .hero-desc {
+    font-size: 0.96rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage-text {
+    animation: none;
+  }
+}

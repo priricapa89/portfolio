@@ -3,9 +3,30 @@
   border-top: 1px solid var(--pr-line);
 }
 
+.ccb-vision-top {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 300px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 40px;
+  margin-bottom: 52px;
+}
 .ccb-vision-head {
   max-width: 640px;
-  margin-bottom: 52px;
+}
+.ccb-vision-photo {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--pr-cream-3);
+  border: 1px solid var(--pr-line-strong);
+}
+.ccb-vision-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
 }
 .ccb .ccb-vision-head h2 {
   margin-bottom: 18px;
@@ -69,6 +90,13 @@
 }
 
 @media (max-width: 900px) {
+  .ccb-vision-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .ccb-vision-photo {
+    width: min(100%, 280px);
+  }
   .ccb-vision-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -59,8 +59,8 @@ export function CCBEvents() {
           <h2 id="ccb-events-h">Upcoming events</h2>
           <p className="ccb-events-sub">
             Sessions are free. Registration, which may need host approval,
-            always happens on the official Claude Community Luma calendar,
-            never here.
+            always happens on the official Claude Community Luma calendar, never
+            here.
           </p>
         </div>
 
@@ -90,6 +90,17 @@ export function CCBEvents() {
               {past.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
+              <figure className="ccb-events-photo">
+                <img
+                  src="/events/ccb-room-boston-slide.webp"
+                  alt="A man and a woman smiling together in front of a screen that shows a Boston title slide"
+                  width={750}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
+              </figure>
             </div>
           </>
         )}

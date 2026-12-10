@@ -11,6 +11,9 @@ export interface RoomItem {
   name: string;
   /** Logo file in /public/logos, shown as supplied. Without it the name is shown as text. */
   src?: string;
+  /** White version of the logo, for the dark strip. Used when the supplied file carries its own white square. */
+  srcDark?: string;
+  /** Tile background on the light strip. Ignored on the dark one. */
   bg?: string;
   /** Logo height in px, for logos that need more room. */
   imgH?: number;
@@ -24,13 +27,16 @@ interface RoomStripProps {
   items: RoomItem[];
   /** Seconds for one full loop. */
   duration?: number;
+  /** "dark" sits on the black stage at the top of the home page: no white tiles. */
+  variant?: "light" | "dark";
 }
 
 /**
  * A slow moving strip of logos that people can also drag or swipe.
  * Each tile opens the events tied to it. Logos are shown as supplied.
  */
-export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps) {
+export function RoomStrip({ label, note, items, duration = 40, variant = "light" }: RoomStripProps) {
+  const dark = variant === "dark";
   const [open, setOpen] = useState<OrgId | null>(null);
   const windowRef = useMarquee<HTMLDivElement>(duration);
   const { t, lang } = useLang();
@@ -46,7 +52,7 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
           <button
             type="button"
             className={`room-tile${item.id === "claude" ? " room-tile--claude" : ""}${isOpen ? " is-open" : ""}`}
-            style={item.bg ? { background: item.bg } : undefined}
+            style={item.bg && !dark ? { background: item.bg } : undefined}
             aria-expanded={copy ? undefined : isOpen}
             aria-controls="room-strip-panel"
             tabIndex={copy ? -1 : undefined}
@@ -58,7 +64,12 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
                 <span className="room-claude-name">{item.name}</span>
               </>
             ) : item.src ? (
-              <img src={item.src} alt={copy ? "" : item.name} draggable={false} style={item.imgH ? { height: item.imgH } : undefined} />
+              <img
+                src={dark && item.srcDark ? item.srcDark : item.src}
+                alt={copy ? "" : item.name}
+                draggable={false}
+                style={item.imgH ? { height: item.imgH } : undefined}
+              />
             ) : (
               <span className="room-tile-name">{item.name}</span>
             )}
@@ -68,7 +79,7 @@ export function RoomStrip({ label, note, items, duration = 40 }: RoomStripProps)
     });
 
   return (
-    <div className="room-strip">
+    <div className={`room-strip${dark ? " room-strip--dark" : ""}`}>
       <div className="room-strip-head">
         <span className="room-strip-label">{label}</span>
         {note && <span className="room-strip-note">{note}</span>}

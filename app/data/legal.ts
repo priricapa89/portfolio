@@ -941,8 +941,16 @@ export const IMAGE_COPYRIGHT: LegalDoc = {
               "Más desde la sala (inicio): tomadas en MIT Future Fest, MassRobotics, GAI World y la New England Mortgage Bankers Conference, y en una azotea de Boston.",
             ],
             [
+              "Home page (the moving photos at the top): taken at the World Economic Forum in Davos, MIT Future Fest, TEDxBoston, MIT Imagination in Action, MassRobotics and GAI World.",
+              "Página de inicio (las fotos en movimiento de arriba): tomadas en el Foro Económico Mundial en Davos, MIT Future Fest, TEDxBoston, MIT Imagination in Action, MassRobotics y GAI World.",
+            ],
+            [
               "Claude Community Boston page (the moving photos at the top): taken at the Boston workshop, at a Claude Community banner and with an ambassador welcome kit.",
-              "Página de Claude Community Boston: tomadas en el taller de Boston, junto a un banner de Claude Community y con un kit de bienvenida de embajadora.",
+              "Página de Claude Community Boston (las fotos en movimiento de arriba): tomadas en el taller de Boston, junto a un banner de Claude Community y con un kit de bienvenida de embajadora.",
+            ],
+            [
+              "Claude Community Boston page (the photo gallery and the photos beside the text): taken at Claude Community Boston events, with the attendees' agreement. Names on badges are blurred. To ask for a photo to be removed, write to pricilla.ricapa@pricapa.com.",
+              "Página de Claude Community Boston (la galería y las fotos junto al texto): tomadas en eventos de Claude Community Boston, con el acuerdo de las personas asistentes. Los nombres de las credenciales están difuminados. Para pedir que se retire una foto, escribe a pricilla.ricapa@pricapa.com.",
             ],
           ],
         },

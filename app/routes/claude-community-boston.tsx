@@ -5,8 +5,10 @@ import { CCBNav } from "~/components/ccb/CCBNav/CCBNav";
 import { CCBHero } from "~/components/ccb/CCBHero/CCBHero";
 import { CCBIntro } from "~/components/ccb/CCBIntro/CCBIntro";
 import { CCBEvents } from "~/components/ccb/CCBEvents/CCBEvents";
+import { CCBGallery } from "~/components/ccb/CCBGallery/CCBGallery";
 import { CCBShape } from "~/components/ccb/CCBShape/CCBShape";
 import { CCBVision } from "~/components/ccb/CCBVision/CCBVision";
+import { CCBStrip } from "~/components/ccb/CCBStrip/CCBStrip";
 import { CCBConnect } from "~/components/ccb/CCBConnect/CCBConnect";
 import { CCBFooter } from "~/components/ccb/CCBFooter/CCBFooter";
 
@@ -82,8 +84,10 @@ export default function ClaudeCommunityBoston() {
         <CCBHero />
         <CCBIntro />
         <CCBEvents />
+        <CCBGallery />
         <CCBShape />
         <CCBVision />
+        <CCBStrip />
         <CCBConnect />
       </main>
       <CCBFooter />
