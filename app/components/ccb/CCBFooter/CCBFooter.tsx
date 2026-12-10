@@ -21,7 +21,7 @@ export function CCBFooter() {
             <PricapaMark size={40} strapline="AI × Deep Tech × Community" />
           </Link>
           <p className="ccb-footer-copy">
-            © {new Date().getFullYear()} Pricilla Ricapa. All rights reserved.
+            © {new Date().getFullYear()} Pricapa. All rights reserved.
           </p>
         </div>
       </div>
@@ -29,7 +29,7 @@ export function CCBFooter() {
       <div className="ccb-wrap ccb-footer-disclaimer">
         <p>
           Claude Community is an Anthropic community program. This site is
-          independently maintained by Pricilla Ricapa and is not an official
+          independently maintained by Pricapa and is not an official
           Anthropic website.
         </p>
         <p>

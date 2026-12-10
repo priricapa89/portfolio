@@ -902,15 +902,15 @@ export const IMAGE_COPYRIGHT: LegalDoc = {
           list: [
             [
               "Davos, on a walkway (home and About pages): taken with a phone.",
-              "Davos, en una pasarela (inicio y Sobre mí): tomada con un celular.",
+              "Davos, en una pasarela (inicio y Acerca de): tomada con un celular.",
             ],
             [
               "Davos, \"Architects of the Global Future\" backdrop (home, About and link previews): taken at the event, January 2025.",
-              "Davos, panel \"Architects of the Global Future\" (inicio, Sobre mí y vistas previas de enlaces): tomada en el evento, enero de 2025.",
+              "Davos, panel \"Architects of the Global Future\" (inicio, Acerca de y vistas previas de enlaces): tomada en el evento, enero de 2025.",
             ],
             [
               "Studio portrait on a grey background (home, AI Infrastructure and About): taken by a professional photographer at an event, April 2025.",
-              "Retrato de estudio con fondo gris (inicio, Infraestructura de IA y Sobre mí): tomado por un fotógrafo profesional en un evento, abril de 2025.",
+              "Retrato de estudio con fondo gris (inicio, Infraestructura de IA y Acerca de): tomado por un fotógrafo profesional en un evento, abril de 2025.",
             ],
             [
               "Imagination in Action, on stage (home): taken with a phone.",
@@ -918,15 +918,15 @@ export const IMAGE_COPYRIGHT: LegalDoc = {
             ],
             [
               "Imagination in Action, seated beside a screen (About): taken at the event.",
-              "Imagination in Action, sentada junto a una pantalla (Sobre mí): tomada en el evento.",
+              "Imagination in Action, sentada junto a una pantalla (Acerca de): tomada en el evento.",
             ],
             [
               "Beside a large handmade globe (home and About): taken with a camera at TEDxBoston, November 2025.",
-              "Junto a un gran globo hecho a mano (inicio y Sobre mí): tomada con una cámara en TEDxBoston, noviembre de 2025.",
+              "Junto a un gran globo hecho a mano (inicio y Acerca de): tomada con una cámara en TEDxBoston, noviembre de 2025.",
             ],
             [
               "Claude Community Boston workshop (services and About): taken at the workshop, 2026.",
-              "Taller de Claude Community Boston (servicios y Sobre mí): tomadas en el taller, 2026.",
+              "Taller de Claude Community Boston (servicios y Acerca de): tomadas en el taller, 2026.",
             ],
             [
               "Seated at an event, wearing a name tag (services): taken at the event.",
@@ -967,7 +967,7 @@ export const IMAGE_COPYRIGHT: LegalDoc = {
             ],
             [
               "Sky, mountain town and world map (About): digital illustrations made with design and AI tools.",
-              "Cielo, pueblo de montaña y mapa del mundo (Sobre mí): ilustraciones digitales hechas con herramientas de diseño e IA.",
+              "Cielo, pueblo de montaña y mapa del mundo (Acerca de): ilustraciones digitales hechas con herramientas de diseño e IA.",
             ],
             [
               "PriFit page: some images were created with AI.",

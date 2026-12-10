@@ -184,7 +184,7 @@ export async function action({ request }: ActionFunctionArgs) {
     return {
       success: false,
       error:
-        "Something went wrong saving your answers. Please email pricilla.ricapa@pricapa.com and I'll add you.",
+        "Something went wrong saving your answers. Please email pricilla.ricapa@pricapa.com and we'll add you.",
     };
   }
 

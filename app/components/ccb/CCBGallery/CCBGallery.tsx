@@ -15,16 +15,19 @@ interface Tile {
   shape: "wide" | "tall" | "std";
 }
 
-// Photos taken at the events. Reading order is the order below.
+// Photos taken at the events. The big crowd shots are in the moving photos at the top of the page.
+// Reading order is the order below. On a laptop: the wide band is 6 x 4, the two side photos are 2 x 4 and the
+// two in the middle are 2 x 2, so rows 5 to 8 fill with no gap. On a phone the shapes change to 2 x 2 (band and
+// table), 1 x 2 (thumbs) and 1 x 1 (the other two): 12 cells in 2 columns, so no corner is empty.
 const TILES: Tile[] = [
   {
-    src: "/events/ccb-room-group.webp",
-    alt: "A large group of attendees standing in rows in a bookstore event room, most wearing orange lanyards, looking at the camera",
-    w: 1800,
-    h: 1013,
-    pos: "50% 55%",
+    src: "/events/ccb-room-audience.webp",
+    alt: "Attendees seated close together in a bookstore, smiling and looking toward the front of the room",
+    w: 1000,
+    h: 667,
+    pos: "50% 45%",
     col: "1 / span 6",
-    row: "1 / span 5",
+    row: "1 / span 4",
     shape: "wide",
   },
   {
@@ -34,36 +37,16 @@ const TILES: Tile[] = [
     h: 1000,
     pos: "50% 30%",
     col: "1 / span 2",
-    row: "6 / span 4",
+    row: "5 / span 4",
     shape: "tall",
-  },
-  {
-    src: "/events/ccb-room-audience.webp",
-    alt: "Attendees seated close together in a bookstore, smiling and looking toward the front of the room",
-    w: 1000,
-    h: 667,
-    pos: "50% 50%",
-    col: "3 / span 4",
-    row: "6 / span 2",
-    shape: "wide",
-  },
-  {
-    src: "/events/ccb-room-applause.webp",
-    alt: "A packed room of seated attendees, several of them clapping",
-    w: 1000,
-    h: 667,
-    pos: "50% 45%",
-    col: "3 / span 4",
-    row: "8 / span 2",
-    shape: "wide",
   },
   {
     src: "/events/ccb-room-four.webp",
     alt: "Four attendees standing together and smiling, wearing orange lanyards, in a bookstore",
     w: 1000,
     h: 667,
-    col: "1 / span 2",
-    row: "10 / span 2",
+    col: "3 / span 2",
+    row: "5 / span 2",
     shape: "std",
   },
   {
@@ -72,7 +55,7 @@ const TILES: Tile[] = [
     w: 1000,
     h: 667,
     col: "3 / span 2",
-    row: "10 / span 2",
+    row: "7 / span 2",
     shape: "std",
   },
   {
@@ -80,28 +63,10 @@ const TILES: Tile[] = [
     alt: "Three attendees standing around a small high table with drinks and snacks, in front of a red and navy backdrop",
     w: 750,
     h: 1000,
-    pos: "50% 40%",
+    pos: "50% 42%",
     col: "5 / span 2",
-    row: "10 / span 4",
-    shape: "tall",
-  },
-  {
-    src: "/events/ccb-room-chat.webp",
-    alt: "Two attendees talking, one gesturing with her hand, with drinks on the table beside them",
-    w: 1000,
-    h: 667,
-    col: "1 / span 2",
-    row: "12 / span 2",
-    shape: "std",
-  },
-  {
-    src: "/events/ccb-room-banner-four.webp",
-    alt: "Four people standing beside a red Claude Community Boston banner in a bookstore",
-    w: 1000,
-    h: 667,
-    col: "3 / span 2",
-    row: "12 / span 2",
-    shape: "std",
+    row: "5 / span 4",
+    shape: "wide",
   },
 ];
 
@@ -147,11 +112,11 @@ export function CCBGallery() {
         <p className="ccb-gallery-note">
           Photos from Claude Community Boston events. Everyone in them agreed to
           be photographed at the event. If you are in one and would like it
-          taken down, write to{" "}
+          taken down, write to us at{" "}
           <a href="mailto:pricilla.ricapa@pricapa.com">
             pricilla.ricapa@pricapa.com
           </a>{" "}
-          and I will remove it.
+          and we will remove it.
         </p>
       </div>
     </section>

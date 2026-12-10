@@ -85,8 +85,8 @@ export function ContactForm({ idPrefix, className, groupClass, sentClass, errorC
       {submitted ? (
         <div className={sentClass} ref={sentRef} tabIndex={-1} role="status">
           {t(
-            "Message sent. I'll get back to you within 48 hours. You can also email ",
-            "Mensaje enviado. Te responderé en 48 horas. También puedes escribir a ",
+            "Message sent. We'll get back to you within 48 hours. You can also write to us at ",
+            "Mensaje enviado. Te responderemos en 48 horas. También puedes escribirnos a ",
           )}
           <a href="mailto:pricilla.ricapa@pricapa.com">pricilla.ricapa@pricapa.com</a>.
         </div>
