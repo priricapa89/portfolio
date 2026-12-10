@@ -17,15 +17,10 @@ export function CCBHero() {
       </div>
 
       <div className="ccb-hero-after">
-        <p className="ccb-hero-curator">
-          Curated by Pricilla Ricapa, Claude Community Ambassador.
-          <span>An independent volunteer role.</span>
-        </p>
         <p className="ccb-hero-body">
-          This page exists so I can understand the Boston Claude community
-          properly: who is here, what you are building, and what would
-          actually be worth your evening. What you share here decides what
-          gets programmed next.
+          Hands-on workshops and build days for people in Boston who are
+          building with Claude. Tell us what you are working on and what would
+          be worth your evening, and it shapes what we run next.
         </p>
         <div className="ccb-hero-actions">
           <a href="#shape" className="ccb-btn ccb-btn--solid">

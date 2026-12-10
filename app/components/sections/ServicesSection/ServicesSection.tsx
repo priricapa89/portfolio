@@ -32,7 +32,7 @@ export function ServicesSection() {
   return (
     <section className="services" id="services">
       <SectionHeader
-        pill={t("Work with me", "Trabaja conmigo")}
+        pill={t("Work with us", "Trabaja con nosotros")}
         heading={
           lang === "es" ? (
             <>Convirtamos el entendimiento <span className="warm-hl">en acción</span></>

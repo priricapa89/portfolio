@@ -33,14 +33,14 @@ export function RoomSection() {
         pill={t("In the room", "En la sala")}
         heading={
           lang === "es" ? (
-            <>Dónde he estado <em>en la sala</em></>
+            <>Dónde hemos estado <em>en la sala</em></>
           ) : (
-            <>Where I’ve been <em>in the room</em></>
+            <>Where we’ve been <em>in the room</em></>
           )
         }
         intro={t(
-          "Events and conversations on the future of AI and quantum that I have taken part in.",
-          "Eventos y conversaciones sobre el futuro de la IA y la computación cuántica en los que he participado.",
+          "Events and conversations on the future of AI and quantum that our founder has taken part in.",
+          "Eventos y conversaciones sobre el futuro de la IA y la computación cuántica en los que ha participado nuestra fundadora.",
         )}
       />
 

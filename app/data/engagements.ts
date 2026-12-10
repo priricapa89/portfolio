@@ -45,8 +45,8 @@ export const CATEGORIES: Category[] = [
         step: START,
         name: ["Strategy Conversation", "Conversación estratégica"],
         desc: [
-          "One hour on your most pressing question, with a written summary of where I would go next.",
-          "Una hora sobre tu pregunta más urgente, con un resumen escrito de hacia dónde iría yo.",
+          "One hour on your most pressing question, with a written summary of where we would go next.",
+          "Una hora sobre tu pregunta más urgente, con un resumen escrito de hacia dónde iríamos.",
         ],
         items: [
           ["60 minutes, one topic", "60 minutos, un tema"],

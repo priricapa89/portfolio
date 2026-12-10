@@ -147,11 +147,11 @@ export function CCBGallery() {
         <p className="ccb-gallery-note">
           Photos from Claude Community Boston events. Everyone in them agreed to
           be photographed at the event. If you are in one and would like it
-          taken down, write to{" "}
+          taken down, write to us at{" "}
           <a href="mailto:pricilla.ricapa@pricapa.com">
             pricilla.ricapa@pricapa.com
           </a>{" "}
-          and I will remove it.
+          and we will remove it.
         </p>
       </div>
     </section>

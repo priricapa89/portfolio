@@ -33,7 +33,7 @@ export const topics: Topic[] = [
   {
     num: "05 · Capital & Investment",
     title: "Where the real AI money is moving",
-    body: "Chips, data centers and national programs. I track where capital is going in AI and why.",
+    body: "Chips, data centers and national programs. We track where capital is going in AI and why.",
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7422040661215883264?updateEntityUrn=urn%3Ali%3Afs_updateV2%3A%28urn%3Ali%3Aactivity%3A7422040661215883264%2CFEED_DETAIL%2CEMPTY%2CDEFAULT%2Cfalse%29&originTrackingId=%2BTSdTzQgSjuXaael16zm8Q%3D%3D&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BFULodG6BR%2FK6KO4NxWeFZg%3D%3D",
   },
   {

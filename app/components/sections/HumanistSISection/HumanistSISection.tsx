@@ -7,7 +7,7 @@ export function HumanistSISection() {
       <SectionHeader
         pill="Announcements"
         heading={<>Towards <em>Humanist Superintelligence</em></>}
-        intro="What happens to humanity when machines surpass us cognitively — and how do we make sure that transition serves human flourishing, not just efficiency? This is the thread I'm pulling on. A growing body of work at the intersection of AI capabilities, ethics, and what I call humanist design."
+        intro="What happens to humanity when machines surpass us cognitively — and how do we make sure that transition serves human flourishing, not just efficiency? This is the thread we are pulling on. A growing body of work at the intersection of AI capabilities, ethics, and what we call humanist design."
       />
 
       <div className="hsi-grid">
@@ -16,7 +16,7 @@ export function HumanistSISection() {
           <h3>Intelligence without wisdom is just optimization</h3>
           <p>
             The defining question of our decade isn&apos;t &ldquo;how powerful can AI get?&rdquo; It&apos;s
-            &ldquo;what are we optimizing for, and who decides?&rdquo; Humanist Superintelligence is my
+            &ldquo;what are we optimizing for, and who decides?&rdquo; Humanist Superintelligence is our
             framework for thinking about AI development that centers human dignity, agency, and
             meaning — not just capability.
           </p>

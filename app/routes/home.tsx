@@ -128,8 +128,8 @@ export default function Home() {
           variant="dark"
           label={t("In the room with", "En la sala con")}
           note={t(
-            "Events and communities I take part in as a participant or volunteer.",
-            "Eventos y comunidades donde participo o soy voluntaria.",
+            "Events and communities our founder takes part in as a participant or volunteer.",
+            "Eventos y comunidades donde participa nuestra fundadora, como asistente o voluntaria.",
           )}
           items={ROOMS}
           duration={44}
@@ -137,7 +137,7 @@ export default function Home() {
         />
       </HeroSection>
       <ThreadSection />
-      <LogoMarquee label={t("Where I've worked", "Dónde he trabajado")} items={EMPLOYERS} duration={32} />
+      <LogoMarquee label={t("Where our founder has worked", "Dónde ha trabajado nuestra fundadora")} items={EMPLOYERS} duration={32} />
       <ServicesSection />
       <PricingSection />
       <RoomSection />

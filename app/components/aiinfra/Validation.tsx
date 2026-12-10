@@ -58,7 +58,7 @@ export function Collaborate() {
       </Reveal>
       <div className="aii-collab-grid">
         <Reveal className="aii-collab-col">
-          <h3>I am interested in connecting with</h3>
+          <h3>We are interested in connecting with</h3>
           <ul>
             {COLLAB_PEOPLE.map((p) => (
               <li key={p}>{p}</li>

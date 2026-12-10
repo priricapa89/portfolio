@@ -15,9 +15,9 @@ export function TopicsSection() {
         pill={t("Research & writing", "Investigación y escritura")}
         heading={
           lang === "es" ? (
-            <>Lo que investigo <em>y escribo</em></>
+            <>Lo que investigamos <em>y escribimos</em></>
           ) : (
-            <>What I research <em>and write about</em></>
+            <>What we research <em>and write about</em></>
           )
         }
       />
