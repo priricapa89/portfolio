@@ -13,6 +13,13 @@ export interface Publication {
 
 export const listPublications = (): Publication[] => [
   {
+    title: "Who is actually holding AI's debt?",
+    kind: "Research report, 14 charts",
+    status: "Published",
+    date: "2026-12-11",
+    to: "/research/ai-debt",
+  },
+  {
     title: "AI infrastructure claims ledger",
     kind: `Evidence tracker, ${CLAIMS.length} claims`,
     status: "Preview",

@@ -37,7 +37,7 @@ export default function Research() {
           <ul className="pcx-list">
             {publications.map((p) => (
               <li key={p.to}>
-                <Link to={p.to}>{p.title}</Link>
+                <Link to={p.to} reloadDocument={p.to.startsWith("/research/")}>{p.title}</Link>
                 <small>{p.status} · {formatDate(p.date)}</small>
               </li>
             ))}
