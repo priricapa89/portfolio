@@ -1,6 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { Resend } from "resend";
 import { clean, cleanLine, escapeHtml, isEmail } from "~/utils/forms.server";
+import { looksLikeBot, turnstileSiteKey, verifyTurnstile } from "~/utils/antispam.server";
 
 /** Handles the contact form and the PriFit waitlist. Collects only what is needed to reply. */
 
@@ -19,6 +20,14 @@ function row(label: string, value: string) {
     </tr>`;
 }
 
+/** GET: tells the static PriFit page whether to show the Turnstile check, and with which public key. */
+export function loader() {
+  return Response.json(
+    { turnstileSiteKey: turnstileSiteKey() },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
+
 export async function action({ request }: ActionFunctionArgs) {
   if (request.method !== "POST") {
     return Response.json({ success: false, error: "Method not allowed." }, { status: 405 });
@@ -26,8 +35,8 @@ export async function action({ request }: ActionFunctionArgs) {
 
   const formData = await request.formData();
 
-  // Honeypot: people never see this field.
-  if (clean(formData.get("hp_field"), 200)) return { success: true };
+  // Hidden trap fields and the time check. Bots get a normal "sent" reply so they learn nothing.
+  if (looksLikeBot(formData)) return { success: true };
 
   const name =
     cleanLine(formData.get("name")) ||
@@ -48,6 +57,13 @@ export async function action({ request }: ActionFunctionArgs) {
     return fail(
       "Please tick the consent box so your details can be used to reply.",
       "Marca la casilla de consentimiento para poder usar tus datos y responderte.",
+    );
+  }
+
+  if (!(await verifyTurnstile(formData, request))) {
+    return fail(
+      "The security check did not pass. Please wait for it to finish and try again.",
+      "La verificación de seguridad no pasó. Espera a que termine e inténtalo de nuevo.",
     );
   }
 

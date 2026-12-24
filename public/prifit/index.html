@@ -693,6 +693,8 @@
         </div>
         </fieldset>
         <label class="agree"><input type="checkbox" id="wlConsent" required><span><span class="en">I agree to receive PriFit news by email and to the <a href="/privacy">privacy policy</a>. I can unsubscribe at any time.</span><span class="es">Acepto recibir novedades de PriFit por correo y la <a href="/privacy">política de privacidad</a>. Puedo darme de baja cuando quiera.</span></span></label>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="wlWebsite">Website</label><input type="text" id="wlWebsite" tabindex="-1" autocomplete="off"></div>
+        <div id="wlTurnstile" style="margin:12px 0"></div>
         <div class="err" id="wlErr" aria-live="polite"></div>
         <button class="btn p" type="submit"><span class="en">Join the waitlist</span><span class="es">Únete a la lista</span></button>
       </div>
@@ -853,7 +855,25 @@
     if (e.key === "Tab") { e.preventDefault(); reader.querySelector(".x").focus(); }
   });
 
-  // waitlist: sent to the site's contact endpoint, which emails the sign-up
+  // waitlist: sent to the site's contact endpoint, which emails the sign-up.
+  // Bot protection: a hidden trap field, the time the form was open, and Cloudflare Turnstile
+  // when the site has its keys (the endpoint says so; with no keys the check stays off).
+  var wlOpenedAt = Date.now(), wlWidget = null;
+  fetch("/api/contact", { headers: { Accept: "application/json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.turnstileSiteKey) return;
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = function () {
+        if (!window.turnstile) return;
+        wlWidget = window.turnstile.render(document.getElementById("wlTurnstile"), { sitekey: d.turnstileSiteKey, language: lang, theme: "light", size: "flexible" });
+      };
+      document.head.appendChild(s);
+    })
+    .catch(function () {});
+  function wlResetCheck() { if (wlWidget !== null && window.turnstile) window.turnstile.reset(wlWidget); }
   document.getElementById("wlForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var email = document.getElementById("wlEmail").value.trim(), err = document.getElementById("wlErr");
@@ -868,6 +888,9 @@
     fd.append("email", email);
     fd.append("interest", "PriFit waitlist");
     fd.append("message", "PriFit waitlist sign-up.\nInterested in: " + (picks.length ? picks.join(", ") : "not specified") + "\nLanguage: " + lang.toUpperCase());
+    fd.append("website", document.getElementById("wlWebsite").value);
+    fd.append("form_elapsed", String(Date.now() - wlOpenedAt));
+    if (wlWidget !== null && window.turnstile) fd.append("cf-turnstile-response", window.turnstile.getResponse(wlWidget) || "");
     btn.disabled = true; btn.style.opacity = "0.6";
     fetch("/api/contact", { method: "POST", body: fd })
       .then(function (r) { return r.json(); })
@@ -877,6 +900,7 @@
       })
       .catch(function () {
         err.textContent = lang === "en" ? "Something went wrong. Please try again in a moment." : "Algo salió mal. Inténtalo de nuevo en un momento.";
+        wlResetCheck();
         btn.disabled = false; btn.style.opacity = "";
       });
   });

@@ -56,7 +56,7 @@ export const PRIVACY: LegalDoc = {
   title: ["Privacy policy", "Política de privacidad"],
   description:
     "What pricapa.com collects, why, the legal basis, who handles it, how long it is kept, and how to use your rights.",
-  updated: NAME_UPDATE,
+  updated: ["December 24, 2026", "24 de diciembre de 2026"],
   intro: [
     `Pricapa is the short form of my name, Pricilla Ricapa. I run this independent advisory practice from Boston, Massachusetts, United States. This policy explains what information pricapa.com collects about you, why, who else handles it, how long I keep it and what you can do about it. I am responsible for the information described here. You can reach me at ${MAIL}.`,
     `Pricapa es la forma corta de mi nombre, Pricilla Ricapa. Dirijo esta práctica independiente de asesoría desde Boston, Massachusetts, Estados Unidos. Esta política explica qué información recoge pricapa.com sobre ti, para qué, quién más la maneja, cuánto tiempo la guardo y qué puedes hacer al respecto. Soy responsable de la información descrita aquí. Puedes escribirme a ${MAIL}.`,
@@ -302,6 +302,10 @@ export const PRIVACY: LegalDoc = {
           list: [
             ["Netlify hosts the site and keeps its server logs.", "Netlify aloja el sitio y guarda sus registros del servidor."],
             ["Resend delivers form messages to my inbox.", "Resend entrega los mensajes de los formularios en mi correo."],
+            [
+              "Cloudflare Turnstile checks that the contact and waitlist forms are sent by a person, not a bot. It runs only on pages with those forms.",
+              "Cloudflare Turnstile comprueba que los formularios de contacto y de lista de espera los envía una persona y no un bot. Solo funciona en las páginas con esos formularios.",
+            ],
             [
               "Google provides the inbox those messages arrive in, the spreadsheet that keeps community form answers, and Google Analytics if you accept it.",
               "Google provee el correo donde llegan esos mensajes, la hoja de cálculo donde se guardan las respuestas del formulario de la comunidad y Google Analytics si la aceptas.",
