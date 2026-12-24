@@ -1,35 +1,77 @@
 .ccb section.ccb-hero {
-  background:
-    radial-gradient(
-      120% 90% at 15% 0%,
-      var(--pr-cream-2) 0%,
-      var(--pr-cream) 62%
-    );
+  padding: 0;
+  background: var(--pr-cream);
   border-bottom: 1px solid var(--pr-line);
-  padding-top: 76px;
 }
 
-.ccb-hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 64px;
+/* The top of the page: a dark stage with the title on top and photos drifting behind it. */
+.ccb-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(680px, calc(100svh - 76px), 880px);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  padding: clamp(34px, 7vh, 84px) 24px 0;
+  background: radial-gradient(90% 70% at 50% 0%, #3b2d27 0%, #1f1a18 72%);
 }
 
-.ccb-hero-h1 {
+.ccb-stage-text {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  animation: ccb-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ccb .ccb-stage .ccb-eyebrow {
+  color: var(--pr-rose-soft);
+  margin-bottom: 18px;
+}
+.ccb .ccb-stage .ccb-hero-h1 {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  font-size: clamp(2.5rem, min(7.2vw, 11.5vh), 5.4rem);
   font-weight: 500;
-  line-height: 1.03;
-  letter-spacing: -0.025em;
-  margin: 0 0 18px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fbf7f4;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.55);
+  margin: 0 0 20px;
+}
+.ccb .ccb-stage .ccb-hero-lede {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  line-height: 1.25;
+  color: var(--pr-rose-soft);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+  margin: 0;
 }
 
+@keyframes ccb-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* The words under the photos, on the page's own cream. */
+.ccb-hero-after {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 68px 24px 96px;
+  text-align: center;
+}
 .ccb .ccb-hero-curator {
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--pr-ink-2);
-  margin: 0 0 34px;
+  margin: 0 auto 30px;
   padding-bottom: 26px;
   border-bottom: 1px solid var(--pr-line);
   max-width: 46ch;
@@ -40,108 +82,41 @@
   font-size: 0.82rem;
   margin-top: 3px;
 }
-
-.ccb .ccb-hero-lede {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-  line-height: 1.25;
-  color: var(--pr-rose-ink);
-  margin: 0 0 18px;
-}
-
 .ccb .ccb-hero-body {
   font-size: 1.02rem;
   line-height: 1.75;
-  max-width: 52ch;
-  margin: 0 0 34px;
+  max-width: 56ch;
+  margin: 0 auto 34px;
 }
-
 .ccb-hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   margin-bottom: 34px;
 }
-
 .ccb-hero-note {
-  max-width: 52ch;
+  max-width: 56ch;
+  margin: 0 auto;
+  text-align: left;
 }
 
-/* ── Identity card ── */
-.ccb-hero-card {
-  background: var(--pr-cream);
-  border: 1px solid var(--pr-line-strong);
-  border-radius: 0;
-  padding: 12px;
-  box-shadow: 0 24px 60px rgba(33, 30, 28, 0.07);
-}
-.ccb-hero-card-inner {
-  border: 1px solid var(--pr-line);
-  padding: 40px 30px 34px;
-  text-align: center;
-}
-.ccb-hero-card-name {
-  font-family: "DM Sans", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.3em;
-  color: var(--pr-ink) !important;
-  margin: 24px 0 8px;
-}
-.ccb .ccb-hero-card-strap {
-  font-family: "DM Mono", ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin: 0;
-}
-.ccb-hero-card-rule {
-  border: 0;
-  height: 1px;
-  background: var(--pr-line);
-  margin: 26px 0;
-}
-.ccb-hero-card-line {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.2rem;
-  color: var(--pr-ink) !important;
-  margin: 0 0 8px;
-}
-.ccb .ccb-hero-card-meta {
-  font-family: "DM Mono", ui-monospace, monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-@media (max-width: 980px) {
-  .ccb-hero-inner {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-  .ccb .ccb-hero-body,
-  .ccb .ccb-hero-curator,
-  .ccb-hero-note {
-    max-width: none;
-  }
-  .ccb-hero-card {
-    max-width: 380px;
-  }
-}
 @media (max-width: 600px) {
-  .ccb section.ccb-hero {
-    padding-top: 44px;
+  .ccb-stage {
+    min-height: 620px;
+    padding-top: 40px;
+  }
+  .ccb-hero-after {
+    padding: 48px 20px 72px;
   }
   .ccb-hero-actions {
     flex-direction: column;
     align-items: stretch;
   }
-  .ccb-hero-card {
-    padding: 9px;
-  }
-  .ccb-hero-card-inner {
-    padding: 30px 20px 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccb-stage-text {
+    animation: none;
   }
 }

@@ -1,0 +1,53 @@
+.ccb section.ccb-strip {
+  background: var(--pr-cream);
+  padding: 0 40px 104px;
+}
+.ccb-strip-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ccb-strip-grid li {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--pr-cream-3);
+  border: 1px solid var(--pr-line-strong);
+}
+.ccb-strip-grid img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 700px) {
+  .ccb section.ccb-strip {
+    padding: 0 20px 72px;
+  }
+  /* Three tall photos in a row would be tiny, so they scroll sideways by hand. */
+  .ccb-strip-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -20px;
+    padding: 0 20px;
+  }
+  .ccb-strip-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .ccb-strip-grid li {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}

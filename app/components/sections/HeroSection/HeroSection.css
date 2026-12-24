@@ -344,3 +344,196 @@
     margin-bottom: 20px;
   }
 }
+
+
+/* ───────── Moving photo stage (current hero) ─────────
+   A dark stage: the title on top and event photos drifting below it. The logos sit in their own dark band
+   under the photos, with space between the two. */
+.hero.hero--reel {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  background: var(--bg);
+}
+.hero-stage {
+  --hero-fs: clamp(2rem, min(4.4vw, 7.2vh), 3.6rem);
+  --top: calc(68px + clamp(18px, 3.6vh, 40px));
+  /* Where the photos start: under the title, the line below it and the buttons. */
+  --photos-top: calc(var(--top) + 1.04 * var(--hero-fs) + 130px);
+  --stage-h: clamp(620px, 100svh, 880px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--stage-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--top) 24px 0;
+  background: radial-gradient(90% 70% at 50% 0%, #2b211d 0%, #0c0908 72%);
+}
+.hero-stage .photo-reel {
+  --reel-ink: 12, 9, 8;
+  --reel-accent: #f1d9cf;
+  /* The photos fill what is left under the buttons, so every one is whole on a laptop screen. */
+  --h: clamp(220px, calc(var(--stage-h) - var(--photos-top) - 92px), 470px);
+  /* A gentle push in, so faces are never cropped away. Calm float and tilt. */
+  --zoom-to: 1.04;
+  --amp: 7px;
+  --sway: 2deg;
+}
+.hero-stage .photo-reel-card {
+  border-radius: 2px;
+  border-color: rgba(251, 247, 244, 0.1);
+  box-shadow: 0 50px 70px -36px rgba(0, 0, 0, 0.85);
+}
+.hero-stage .photo-reel-row--front {
+  top: var(--photos-top);
+  bottom: auto;
+}
+/* Dark only behind the title. The photos themselves are never dimmed. */
+.hero-stage .photo-reel::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(var(--reel-ink), 0.92) 0%,
+      rgba(var(--reel-ink), 0.78) calc(var(--photos-top) - 90px),
+      rgba(var(--reel-ink), 0) var(--photos-top)
+    ),
+    linear-gradient(0deg, rgba(var(--reel-ink), 0.85) 0%, rgba(var(--reel-ink), 0) 56px);
+}
+.hero-stage-text {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero.hero--reel h1 {
+  font-size: var(--hero-fs);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  color: #fbf7f4;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+  margin: 0 0 14px;
+}
+.hero.hero--reel h1 .hl {
+  background: linear-gradient(135deg, #f6d4c4, #e2a98d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+.hero.hero--reel .hero-sub {
+  max-width: none;
+  margin: 0 0 20px;
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+  line-height: 1.4;
+  color: #e2c3af;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+.hero.hero--reel .hero-btns {
+  justify-content: center;
+}
+.hero.hero--reel .btn-ghost {
+  color: #fbf7f4;
+  border-color: rgba(251, 247, 244, 0.5);
+  background: rgba(12, 9, 8, 0.35);
+}
+.hero.hero--reel .btn-ghost:hover {
+  border-color: #fbf7f4;
+  background: rgba(251, 247, 244, 0.12);
+}
+.hero.hero--reel .btn-primary:focus-visible,
+.hero.hero--reel .btn-ghost:focus-visible {
+  outline: 2px solid #f1d9cf;
+  outline-offset: 3px;
+}
+
+.hero-stage .photo-reel-pause {
+  z-index: 4;
+}
+
+/* The logos: their own dark band under the photos, with room between the two. */
+.hero-rooms {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 22px;
+  background: #0c0908;
+}
+.hero-rooms::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(560px, 60%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(251, 247, 244, 0.22), transparent);
+}
+
+/* The sentence under the stage, on the page's own color. */
+.hero-after {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 8px;
+  text-align: center;
+}
+.hero.hero--reel .hero-desc {
+  max-width: none;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero.hero--reel {
+    min-height: 0;
+    align-items: initial;
+    justify-content: initial;
+  }
+  .hero-stage {
+    --hero-fs: clamp(2.05rem, 9.4vw, 2.6rem);
+    --top: calc(68px + 22px);
+    --photos-top: 296px;
+    --h: clamp(240px, 38vh, 340px);
+    min-height: calc(var(--photos-top) + var(--h) + 76px);
+  }
+  .hero-stage .photo-reel {
+    --h: clamp(240px, 38vh, 340px);
+  }
+  .hero.hero--reel .hero-btns {
+    gap: 10px;
+  }
+  .hero.hero--reel .hero-btns .btn-primary,
+  .hero.hero--reel .hero-btns .btn-ghost {
+    padding: 12px 20px;
+  }
+  .hero-rooms {
+    padding-top: 40px;
+  }
+  .hero-after {
+    padding: 40px 20px 0;
+  }
+  .hero.hero--reel .hero-desc {
+    font-size: 0.96rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage-text {
+    animation: none;
+  }
+}

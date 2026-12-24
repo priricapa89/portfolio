@@ -200,7 +200,6 @@ textarea:focus-visible {
 }
 footer :focus-visible,
 .gfooter :focus-visible,
-.ticker-wrap :focus-visible,
 .page-hero :focus-visible,
 .lb :focus-visible {
   outline-color: #e2c3af;

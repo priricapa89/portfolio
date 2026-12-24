@@ -81,6 +81,9 @@ export interface Education {
   logo: string;
 }
 
+/** The Education section of her LinkedIn profile. LinkedIn has no public link for each school. */
+export const LINKEDIN_EDUCATION = "https://www.linkedin.com/in/pricilla-ricapa/details/education/";
+
 export const education: Education[] = [
   {
     school: "Simon Business School, University of Rochester",

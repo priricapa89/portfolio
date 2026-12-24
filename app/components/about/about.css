@@ -257,7 +257,3 @@
   .ab #rail { top: auto; }
   .ab-spacer { display: block; height: 48px; }
 }
-
-/* Pause motion control: stays in reach in the lower left corner. */
-.ab-motion { position: fixed; left: 16px; bottom: 16px; z-index: 30; box-shadow: 0 4px 16px rgba(33, 30, 28, 0.12); }
-@media (max-width: 880px) { .ab-motion { bottom: 60px; } }

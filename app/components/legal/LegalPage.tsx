@@ -75,9 +75,25 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
             {t("Effective", "Vigente desde")}: {say(doc.updated)}
           </p>
           <p>{rich(say(doc.intro))}</p>
-          {doc.sections.map((s) => (
+          {doc.sections.length > 6 && (
+            <details className="legal-toc">
+              <summary>
+                {t("Contents", "Contenido")} ({doc.sections.length})
+              </summary>
+              <ol>
+                {doc.sections.map((s, i) => (
+                  <li key={s.heading[0]}>
+                    <a href={`#${doc.slug}-${i + 1}`}>{say(s.heading)}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+          {doc.sections.map((s, i) => (
             <div key={s.heading[0]}>
-              <h2>{say(s.heading)}</h2>
+              <h2 id={`${doc.slug}-${i + 1}`}>
+                {i + 1}. {say(s.heading)}
+              </h2>
               {s.blocks.map(render)}
             </div>
           ))}

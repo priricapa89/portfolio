@@ -4,7 +4,7 @@
 
 ## Background
 - Peruvian-born economist and MBA (Simon Business School), fluent in English, Spanish, and Portuguese.
-- Career: investor relations at JRC and Repsol Peru, consumer goods at Belcorp, Chief of Staff at Volvo Group (originated Dr. Volvo, the company's first AI diagnostic product), enterprise AI strategy at Lumentum Holdings (including a RAG system rolled out to more than 1,000 people).
+- Career: investor relations at JRC and Repsol Peru, consumer goods at Belcorp, Chief of Staff at Volvo Group (originated Dr. Volvo, the company's first AI diagnostic product), enterprise AI strategy at Lumentum Holdings (including a RAG system rolled out to teams across the company).
 - Co-founder of Prifit, an early-stage fitness and apparel startup.
 - Has attended events connected to WEF Davos, MIT, Harvard, TEDxMIT, TEDxBoston, IEEE, and Dassault Systèmes. Attending does not mean these organizations employ or endorse her.
 

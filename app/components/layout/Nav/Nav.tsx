@@ -107,7 +107,7 @@ export function Nav({ mainId = "main" }: { mainId?: string }) {
       {t("Skip to content", "Saltar al contenido")}
     </a>
     <nav ref={navRef} aria-label="Main">
-      <a href="/" className="nav-logo">
+      <a href="/" className="nav-logo" aria-label={t("PRicapa.com, home", "PRicapa.com, inicio")}>
         <LogoBrand />
       </a>
       <ul className="nav-links">
@@ -122,6 +122,7 @@ export function Nav({ mainId = "main" }: { mainId?: string }) {
           </Link>
         </li>
         <li><Link to="/capital">AI Capital</Link></li>
+        <li><Link to="/claude-community-boston" className="nav-community">{t("Claude Community", "Claude Community")}</Link></li>
       </ul>
       <div className="nav-right">
         <div className="nav-lang" role="group" aria-label={t("Language", "Idioma")}>

@@ -9,7 +9,7 @@ nav {
   justify-content: space-between;
   padding: 0 48px;
   height: 68px;
-  background: rgba(251, 247, 244, 0.76);
+  background: rgba(251, 247, 244, 0.94);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(156, 91, 78, 0.1);
 }
@@ -180,16 +180,16 @@ nav.topnav {
 }
 
 
-/* Six links: keep them on one line, also in Spanish, on smaller laptops. */
+/* Seven links: keep them on one line, also in Spanish, on smaller laptops. */
 .nav-links li {
   white-space: nowrap;
 }
-@media (max-width: 1340px) {
+@media (max-width: 1400px) {
   .nav-links {
-    gap: 20px;
+    gap: 16px;
   }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .nav-links {
     display: none;
   }

@@ -2,7 +2,6 @@ import type { Route } from "./+types/home";
 import { Nav } from "~/components/layout/Nav/Nav";
 import { Footer } from "~/components/layout/Footer/Footer";
 import { HeroSection } from "~/components/sections/HeroSection/HeroSection";
-import { TickerBanner } from "~/components/sections/TickerBanner/TickerBanner";
 import { RoomSection } from "~/components/sections/RoomSection/RoomSection";
 // import { BookSection } from "~/components/sections/BookSection/BookSection";
 import { TopicsSection } from "~/components/sections/TopicsSection/TopicsSection";
@@ -31,8 +30,8 @@ const EMPLOYERS: MarqueeItem[] = [
 
 // Not employers: events and communities I take part in. Each tile lists its events from app/data/events.ts.
 const ROOMS: RoomItem[] = [
-  { id: "wef", name: "World Economic Forum", src: "/logos/wef.png" },
-  { id: "mit", name: "MIT", src: "/logos/mit.png", bg: "#f2f4f8" },
+  { id: "wef", name: "World Economic Forum", src: "/logos/wef.png", srcDark: "/logos/wef-white.png" },
+  { id: "mit", name: "MIT", src: "/logos/mit.png", srcDark: "/logos/mit-white.png", bg: "#f2f4f8" },
   { id: "harvard", name: "Harvard" },
   {
     id: "claude",
@@ -40,7 +39,7 @@ const ROOMS: RoomItem[] = [
     page: { to: "/claude-community-boston", label: ["Visit Claude Community Boston", "Visitar Claude Community Boston"] },
   },
   { id: "massai", name: "Massachusetts AI Coalition", src: "/logos/mass-ai-coalition.png" },
-  { id: "aiweek", name: "Boston AI Week", src: "/logos/boston-ai-week.png", imgH: 62 },
+  { id: "aiweek", name: "Boston AI Week", src: "/logos/boston-ai-week.png", srcDark: "/logos/boston-ai-week-white.png", imgH: 62 },
   { id: "tedx", name: "TEDxBoston", src: "/logos/tedxboston.png", bg: "#000" },
 ];
 
@@ -124,8 +123,19 @@ export default function Home() {
     <>
       <Nav />
       <main id="main">
-      <HeroSection />
-      <TickerBanner />
+      <HeroSection>
+        <RoomStrip
+          variant="dark"
+          label={t("In the room with", "En la sala con")}
+          note={t(
+            "Events and communities I take part in as a participant or volunteer.",
+            "Eventos y comunidades donde participo o soy voluntaria.",
+          )}
+          items={ROOMS}
+          duration={44}
+          reverse
+        />
+      </HeroSection>
       <ThreadSection />
       <LogoMarquee label={t("Where I've worked", "Dónde he trabajado")} items={EMPLOYERS} duration={32} />
       <ServicesSection />
@@ -138,15 +148,6 @@ export default function Home() {
       <CommunitySection />
       <QuoteSection />
       <ContactSection />
-      <RoomStrip
-        label={t("In the room with", "En la sala con")}
-        note={t(
-          "Events and communities I take part in as a participant or volunteer.",
-          "Eventos y comunidades donde participo o soy voluntaria.",
-        )}
-        items={ROOMS}
-        duration={40}
-      />
       <SocialSection />
       </main>
       <Footer />
