@@ -19,7 +19,7 @@ export function Wire({ publications, wire }: { publications: Publication[]; wire
           <li key={p.to}>
             <time>{shortDate(p.date)}</time>
             <abbr title="PRICAPA research">PRI</abbr>
-            <Link to={p.to}>{p.title}</Link>
+            <Link to={p.to} reloadDocument={p.to.startsWith("/research/")}>{p.title}</Link>
           </li>
         ))}
       {wire.map((w) => (
