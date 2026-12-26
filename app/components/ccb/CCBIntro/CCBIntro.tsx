@@ -33,7 +33,7 @@ export function CCBIntro() {
             week. The point is the exchange, not the credential.
           </p>
           <p>
-            Curation is the whole job. Rather than filling a room and hoping, I
+            Curation is the whole job. Rather than filling a room and hoping, we
             want to know what people here are actually working on, so each
             session is built for the people who show up to it.
           </p>
@@ -43,7 +43,7 @@ export function CCBIntro() {
             <p className="ccb-intro-attrib-note">
               An independent volunteer role. Claude Community is an Anthropic
               community program. This page is independently maintained by
-              Pricilla Ricapa and is not an official Anthropic website.
+              Pricapa and is not an official Anthropic website.
             </p>
           </div>
         </div>

@@ -31,8 +31,8 @@ interface MenuGroup {
 // The whole business in one place. Add a line to add a link.
 const MENU: MenuGroup[] = [
   {
-    en: "Work with me",
-    es: "Trabaja conmigo",
+    en: "Advisory and speaking",
+    es: "Asesoría y conferencias",
     links: [
       { en: "Home", es: "Inicio", href: "/" },
       { en: "Ways to work together", es: "Formas de colaborar", href: "/#services" },
@@ -56,9 +56,9 @@ const MENU: MenuGroup[] = [
   },
   {
     en: "About",
-    es: "Sobre mí",
+    es: "Acerca de",
     links: [
-      { en: "About me", es: "Quién soy", href: "/about", route: true },
+      { en: "About us", es: "Quiénes somos", href: "/about", route: true },
       { en: "Credentials", es: "Credenciales", href: "/#credentials" },
     ],
   },
@@ -114,7 +114,7 @@ export function Nav({ mainId = "main" }: { mainId?: string }) {
         <li><a href="/">{t("Home", "Inicio")}</a></li>
         <li><a href="/#services">{t("Services", "Servicios")}</a></li>
         <li><a href="/#pricing">{t("Pricing", "Precios")}</a></li>
-        <li><Link to="/about">{t("About", "Sobre mí")}</Link></li>
+        <li><Link to="/about">{t("About", "Acerca de")}</Link></li>
         <li>
           <Link to="/AIinfra" viewTransition className="nav-top-featured">
             <span className="nav-featured-dot" aria-hidden="true" />

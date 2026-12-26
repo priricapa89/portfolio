@@ -70,7 +70,7 @@ export function CCBShape() {
               Thank you for sharing
             </h2>
             <p>
-              This is exactly what makes the next session worth attending. I
+              This is exactly what makes the next session worth attending. We
               read every response, and what you wrote will feed into what gets
               programmed.
             </p>
@@ -97,7 +97,7 @@ export function CCBShape() {
             What are you building with Claude?
           </h2>
           <p className="ccb-shape-sub">
-            Tell me what you are working on and what you would actually want to
+            Tell us what you are working on and what you would actually want to
             spend an evening on. This is how the next session gets designed.
           </p>
         </div>
@@ -263,7 +263,7 @@ export function CCBShape() {
           <div className="ccb-optin">
             <input type="checkbox" id="ccb-updates" name="updates" value="yes" />
             <label htmlFor="ccb-updates">
-              Yes, I&apos;d like to receive updates from Pricilla about future
+              Yes, I&apos;d like to receive updates from Pricapa about future
               Claude Community Boston events and community activities.
             </label>
           </div>
@@ -271,7 +271,7 @@ export function CCBShape() {
           <div className="ccb-optin">
             <input type="checkbox" id="ccb-consent" name="consent" value="yes" required />
             <label htmlFor="ccb-consent">
-              I agree that Pricilla Ricapa may keep what I send here to plan
+              I agree that Pricapa may keep what I send here to plan
               community events, as described in the{" "}
               <a href="/privacy" target="_blank" rel="noopener">
                 privacy policy (opens in a new tab)
@@ -297,7 +297,7 @@ export function CCBShape() {
           <div className="ccb-form-legal">
             <p>
               By submitting this form, you are voluntarily sharing your
-              information with Pricilla Ricapa for the purpose of understanding
+              information with Pricapa for the purpose of understanding
               community interests and improving future community events and
               updates.
             </p>

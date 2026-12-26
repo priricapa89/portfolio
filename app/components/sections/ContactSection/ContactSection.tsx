@@ -17,8 +17,8 @@ export function ContactSection() {
           </h2>
           <p>
             {t(
-              "Whether you're booking a talk, exploring advisory work, or collaborating on content, I'd love to hear from you. I typically respond within 48 hours.",
-              "Si quieres reservar una charla, explorar una asesoría o colaborar en contenido, me encantará saber de ti. Suelo responder en 48 horas.",
+              "Whether you're booking a talk, exploring advisory work, or collaborating on content, we'd love to hear from you. We typically reply within 48 hours.",
+              "Si quieres reservar una charla, explorar una asesoría o colaborar en contenido, nos encantará saber de ti. Solemos responder en 48 horas.",
             )}
           </p>
         </div>
